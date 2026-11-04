@@ -27,4 +27,4 @@ The historical RyDArab/RamzArab packages were retained as design and provenance 
 - Six rendered pages covering both titles, both internal section covers, and the first appended content page in each profile passed visual inspection.
 - The PDFs are fixed-layout and untagged; no PDF/UA claim is made.
 
-Prior GitHub releases and Zenodo versions remain preserved in their existing public histories.
+Prior GitHub releases remain preserved in their existing public histories.
