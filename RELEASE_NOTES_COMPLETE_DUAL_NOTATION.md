@@ -16,7 +16,7 @@ The ordinary upstream book graph reaches 642 of the translated units. The other 
 - International: mathematical digits display as `0–9`.
 - Machrek: mathematical digits display with Arabic-Indic glyphs `٠–٩`. Formula order remains LTR; source digit tokens remain U+0030–U+0039; Latin/Greek variables, symbols, citations, identifiers, URLs, and prose are unchanged.
 
-The historical RyDArab/RamzArab packages were retained as design and provenance evidence. They were not used as the production backend because their global token reversal, ArabTeX dependency, legacy encodings, and restricted-embedding font are incompatible with a source-faithful modern LuaLaTeX build.
+The historical RyDArab/RamzArab packages were retained as design and provenance evidence. They were not used as the production backend because their global token reversal, ArabTeX dependency and legacy encodings are incompatible with this source-faithful modern LuaLaTeX build. The earlier embedding-flag interpretation was incorrect: RamzArab's fsType=8 denotes editable embedding, not restricted embedding.
 
 ## Verification
 

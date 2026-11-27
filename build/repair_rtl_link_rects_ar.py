@@ -28,6 +28,7 @@ PAGE_HEIGHT = 540.0
 EXPECTED_INFLATIONS = (659.128, 659.129, 702.166, 702.167,
                        727.990, 745.205, 745.206, 751.024)
 COLOUR_TOLERANCE = 0.01
+COMPANION_BASELINE_TOLERANCE = 0.5
 
 # Independent visual/text extraction established these nine discontiguous
 # bidi spans in the closure supplement.  They are keyed to the exact page,
@@ -215,13 +216,21 @@ def infer_mapping(page_number: int, annotation_index: int, annot: Any,
 
     key = target_key(annot)
     companions: list[list[float]] = []
+    old_centre_y = (old_rect[1] + old_rect[3]) / 2.0
     for other_index, other in enumerate(page_annots):
         if other_index == annotation_index or str(other.get("/Subtype")) != "/Link":
             continue
         other_rect = rect_values(other)
         if other_rect[2] > width + 0.01 or target_key(other) != key:
             continue
-        if min(old_rect[3], other_rect[3]) - max(old_rect[1], other_rect[1]) > 0.5:
+        other_centre_y = (other_rect[1] + other_rect[3]) / 2.0
+        # Adjacent compact lines can overlap by a fraction of a point.  A
+        # true split BiDi link has the same baseline (the audited corpus is
+        # exact to the emitted PDF coordinates), so do not treat a link on an
+        # adjacent line as the companion whose complement must be selected.
+        if (abs(other_centre_y - old_centre_y) <= COMPANION_BASELINE_TOLERANCE and
+                min(old_rect[3], other_rect[3]) -
+                max(old_rect[1], other_rect[1]) > 0.5):
             companions.append(other_rect)
 
     uncovered = [char for char in coloured

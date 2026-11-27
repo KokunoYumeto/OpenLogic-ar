@@ -1,31 +1,41 @@
-# نص المنطق المفتوح — نسختان عربيتان كاملتان (722/722)
+# نص المنطق المفتوح — الطبعات العربية الثلاث
 
-> هذا الإصدار مدرج في [الفهرس المركزي لترجمات مشروع المنطق المفتوح](https://github.com/KokunoYumeto/OpenLogic-translations)، الذي يفصل بين اكتمال المصادر المترجمة واكتمال ملف القراءة المستقل.
+يتيح هذا المستودع محتوى «مشروع المنطق المفتوح» المثبت في ثلاث طبعات عربية كاملة. تضم كل طبعة جميع وحدات المصدر البالغ عددها ٧٢٢: مسار الكتاب الاعتيادي ذو ٦٤٢ وحدة، والوحدات الثمانون الأخرى في قسم تقني داخل القارئ نفسه. لا يحتاج ملف PDF الكامل إلى ملف مرافق للقراءة.
 
-يقدّم هذا المستودع ترجمة عربية كاملة لمحتوى «مشروع المنطق المفتوح» المثبّت، في ملفين مستقلين مكتملين لا يحتاج أيّ منهما إلى ملف مرافق:
+## القراءة والمصادر
 
-- [النسخة الكاملة بالترميز الرياضي الدولي — 1153 صفحة](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-complete-dual-notation-r2-20260903/00_OPENLOGIC_ar_COMPLETE_722_UNIT_READER_INTERNATIONAL_NOTATION_OLP-0722.pdf)
-- [النسخة الكاملة بترميز المشرق للأرقام الرياضية — 1154 صفحة](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-complete-dual-notation-r2-20260903/01_OPENLOGIC_ar_COMPLETE_722_UNIT_READER_MACHREK_NOTATION_OLP-0722.pdf)
-- [المصادر وأدلة البناء والتحقق](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-complete-dual-notation-r2-20260903/02_OPENLOGIC_ar_COMPLETE_DUAL_NOTATION_SOURCES_AND_EVIDENCE_OLP-0722.zip)
-- [بيان SHA-256](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-complete-dual-notation-r2-20260903/03_OPENLOGIC_ar_COMPLETE_DUAL_NOTATION_SHA256_OLP-0722.txt)
+الطبعة المعيارية بالترميز الدولي:
 
-## معنى الاكتمال
+1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf)
+2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex)
+3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip)
 
-يحتوي كل ملف PDF على جميع ملفات المحتوى الإنجليزي المتتبّعة البالغ عددها 722 ملفًا في صورة عربية. يصل مسار الكتاب الاعتيادي في المصدر إلى 642 وحدة؛ أما الوحدات الثمانون الأخرى، ومنها مشغلات وفصول بديلة، فأُدرجت داخل كل ملف في قسم تقني لاحق. لذلك لا توجد «نسخة ناقصة» ولا حاجة إلى تنزيل ملحق منفصل.
+الطبعة المعيارية بترميز المشرق:
 
-الملفان لهما النص العربي والمصادر وصيغ الرياضيات نفسها. الفرق عرضي فقط:
+1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf)
+2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex)
+3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip)
 
-- **الدولي:** تظهر أرقام الصيغ الرياضية بالأشكال `0–9`.
-- **المشرقي:** تظهر أرقام الصيغ الرياضية بالأشكال العربية الهندية `٠–٩`، مع إبقاء ترتيب الصيغ من اليسار إلى اليمين، والمتغيرات اللاتينية واليونانية، والرموز، وعناوين URL، والرموز المصدرية بلا تغيير دلالي.
+الطبعة العربية التراثية بالرموز والأرقام المشرقية واتجاه الصيغ من اليمين إلى اليسار، المحفوظة من إصدار ٢٨ سبتمبر:
 
-تثبت بوابات التحقق إغلاق 722/722، وسلامة UTF-8 وUnicode، والمحافظة على تيارات صفحات المكوّنات والنص المستخرج، ووجود 3154 رابطًا في كل ملف مع عدم وجود روابط خارجية بين ملفات أو أهداف داخلية مكسورة. أُعيد تجميع الملفين مستقلاً وتطابقت البايتات تطابقًا تامًا، كما فُحصت بصريًا صفحات العنوان والانتقال والنهاية في الملفين.
+1. [القارئ الكامل — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-classical-eastern-rtl-fn-unicode-20260928/00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf)
+2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-classical-eastern-rtl-fn-unicode-20260928/00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex)
+3. [حزمة المصدر الدقيقة](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-classical-eastern-rtl-fn-unicode-20260928/00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip)
 
-المقاس US Letter عمودي. الملفان ثابتَا التخطيط وغير موسومين بنيويًا، ولا يُقدَّمان على أنهما متوافقان مع PDF/UA. حُفظت الإصدارات السابقة في سجل الإصدارات.
+المعياريتان لهما المتن والصيغ المصدرية نفسها. تظهر أرقام الرياضيات الدولية بالأشكال `0–9`، وفي المشرق بالأشكال `٠–٩`، مع بقاء الصيغ من اليسار إلى اليمين. أما التراثية فلها إعادة صياغة عربية مستقلة وعرض رياضي من اليمين إلى اليسار؛ لا تعني هذه التسمية أن عالمًا تراثيًا كتب النص الحديث.
 
-المؤلف والمنشئ: Open Logic Project. حُفظت هوية المصدر المثبّت في حزمة الأدلة التقنية. المعرّف المفهومي الثابت: [10.5281/zenodo.21921850](https://doi.org/10.5281/zenodo.21921850).
+## التصحيح والمراجعة
 
-## English
+تتضمن ملفات PDF المعيارية الحالية تصحيحي قواعد المكممات: استثناء الفرض المؤقت الذي يسقطه حذف الوجودي، وإغلاق حد الاستبدال. عُرّبت وصلات الإحالات ولفظ بنودها. لم يعاد بناء PDF التراثية في هذه الدفعة. لكل ملف قراءة مصدره الدقيق الخاص؛ لا يُقدم مصدر طبعة أو تاريخ آخر بوصفه مصدر ذلك الملف.
 
-This repository publishes two standalone complete Arabic editions of the pinned Open Logic Project content: one with international mathematical digits and one with Machrek Arabic-Indic mathematical digits. Each PDF contains Arabic coverage for all 722 tracked English content `.tex` files; no companion download is required. The ordinary upstream book graph reaches 642 units, so the remaining 80 tracked units are appended inside each PDF as a technical section.
+[ابدأ مراجعة الاختيارات هنا](expert-review/2026-09-26-final-page-review/INDEX_AR.md)، ثم [ابحث في القائمة الكاملة ذات الصفحات القصيرة](expert-review/2026-09-26-final-page-review/DIRECTORY_READABLE_AR.md). يحفظ الدليل جميع القرارات المسجلة الـ١٠٩٥ ووقوعاتها وأسبابها وحدود شواهدها وأسئلة المراجع. اكتمال السجل لا يعني أن كل اختيار صائب أو أن إعادة فحص عمل GPT-6 Sol كله قد انتهت. كل اختيار مفتوح للتصحيح، ولا تنتظر عملية الإنتاج موافقة بشرية.
 
-Both profiles use the same Arabic prose and formula-token source. The Machrek profile changes only the displayed glyphs of mathematical digits to `٠–٩`; it retains LTR formula order, identifiers, Latin/Greek variables, symbols, URLs, and source semantics. Both final PDFs passed structural, link, Unicode, font, deterministic-replay, and rendered-page QA.
+[كتب EPUB الثلاثة ومصادرها الدقيقة](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-epub-quantifier-corrections-20260930): تتضمن المعياريتان الآن تصحيحي قواعد المكممات وهامش التصحيح، مع ملف لاتخ تراكمي مباشر وحزمة مصدر كاملة لكل منهما. بقي EPUB التراثي ومصدراه المحفوظان بلا تغيير؛ لا يُقدم مصدر PDF التراثي اللاحق بوصفه مصدر هذا EPUB. أعادت الحزمة المشتركة إنتاج الكتب الثلاثة بايتًا ببايت. اجتازت بايتات الكتابين الجديدين EPUBCheck 5.3.0 بلا خطأ أو إنذار وAce 1.4.6 دون إخفاق، وفُحص القسم المصحح بصريًا والانتقال إلى هامشه. ليست هذه شهادة على كل جهاز قراءة أو على جميع اختيارات الترجمة. روابط EPUB في لقطة فهرس المراجعة السابقة محفوظة لتاريخها؛ الإصدار المرتبط هنا هو الحالي.
+
+## المنشأ والحدود
+
+المؤلف الأصلي: Open Logic Project، ورخصة الأصل CC BY 4.0. الترجمة والصياغة الموروثتان: OpenAI Codex — GPT-5.6 Sol، جهد Ultra. التعليلات والفهرسة اللاحقة وإكمال EPUB السابق: OpenAI Codex — GPT-6 Sol، جهد Ultra. التصحيح المحدد والمقابلة الجديدة وإعادة بناء القارئين المعياريين ونقل تصحيحيهما إلى EPUB والتحقق منهما: OpenAI Codex — GPT-6.1 Sol، جهد Ultra. لإصلاح أسماء الدوال وخرائط Unicode في التراثية نسبه التفصيلية إلى GPT-6 Astra وGPT-6 Sol، كلاهما بجهد Ultra، في وصف إصدارها؛ لا تنسب هذه الأعمال إلى محرر بشري.
+
+لم تقع مراجعة بشرية شاملة. ملفات PDF ثابتة التخطيط وليست شهادة توافق PDF/UA؛ كتب EPUB تخضع لاختبارات بنيتها وروابطها دون ادعاء اختبار كل جهاز قراءة. صفحات الفهرس الموروثة مرتبطة بالنسخ المحددة في بطاقاتها، لا بقياس جديد لكل صفحة من قارئ أعيد بناؤه.
+
+[سلسلة الحفظ العامة على Zenodo](https://doi.org/10.5281/zenodo.21921850) · [الفهرس المركزي للترجمات](https://github.com/KokunoYumeto/OpenLogic-translations). تبقى جميع الإصدارات السابقة ومصادرها وروابطها العامة متاحة.

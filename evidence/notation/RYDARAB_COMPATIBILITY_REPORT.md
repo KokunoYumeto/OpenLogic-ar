@@ -8,7 +8,8 @@ The preserved packages are valuable design evidence, but they are not a safe pro
 
 - `ramzarab-wayback-20060526001937.zip`: 520,455 bytes; SHA-256 `10BAC213CB217049C9557071400C6822E0B89A41CF643643977A270887B71F6E`; 13 extracted files; LPPL 1.2-or-later material; legacy 8-bit font encoding.
 - `sys90334-wayback-20060620150906.zip`: 1,759,718 bytes; SHA-256 `ACF0F5BB003D0FFE54E9898A3B328A987F04C7D86C9F8FC1D73E706D5F3B7BA9`; 211 extracted files; `rydarab.sty` identifies version 1.4 dated 2003-03-03 and requires ArabTeX.
-- W3C public-math message dated 2013-11-18: `w3c-2013-0017.html`, 15,033 bytes; SHA-256 `14DD89B245CF52F690EB318B4EF4ED840EED3955F14BEFF348C18DBBBF97F170`. It links a later v1.7 RAR on the vanished original host. One bounded original/Wayback retrieval established that those exact RAR bytes are unavailable.
+- W3C public-math message dated 2013-11-18: `w3c-2013-0017.html`, 15,033 bytes; SHA-256 `14DD89B245CF52F690EB318B4EF4ED840EED3955F14BEFF348C18DBBBF97F170`. It links a later v1.7 RAR on the vanished original host. The attempted recent-capture RAR endpoints returned 404; this does not establish that all historical captures or older ZIP releases are unavailable.
+- On 2026-09-04, eight older package ZIPs were successfully recovered through the visible in-app Wayback browser: antisym, arrows, dadzilla, dadzilla1_1, dadzilla_fonts, ramzarab, rumi and sys90334. Total 31,968,554 bytes; every ZIP passes its CRC check and matches its Wayback content digest. The preserved RamzArab and sys90334 bytes match the two independently hashed archives above. No obsolete software was executed or installed.
 
 ## Incompatibilities
 
@@ -17,7 +18,7 @@ The preserved packages are valuable design evidence, but they are not a safe pro
 3. The package depends on ArabTeX transliteration and METAFONT/8-bit symbol fonts rather than the repository's UTF-8, HarfBuzz, and Unicode Arabic source architecture.
 4. The archived manual documents display-mode and argument-bracing restrictions that the frozen 722-file corpus does not satisfy.
 5. The manual contains overlapping copyright prose, while its package headers specify LPPL. Reusing only the independently implemented numeral-profile idea avoids copying ambiguous implementation material.
-6. RamzArab's bundled TrueType font declares OS/2 `fsType=8` (restricted embedding), so it must not be embedded in a public PDF.
+6. RamzArab's bundled TrueType font declares OS/2 `fsType=8`. The earlier local report incorrectly called this restricted embedding: OpenType defines value 8 as **editable embedding** (restricted embedding is value 2). This flag is therefore not a reason to reject PDF embedding. Legacy encoding and shaping compatibility remain separate technical questions. Source: https://learn.microsoft.com/en-us/typography/opentype/spec/os2#fstype (checked 2026-09-04). Existing public access remains unchanged.
 
 ## Modern digit-face provenance
 
