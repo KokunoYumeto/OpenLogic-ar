@@ -35,6 +35,11 @@ PROOF_BEFORE = (4709, "4a35f7a7a408828a889a9df3233addcc625b4ff2551af04ad4d8f0b24
 PROOF_AFTER = (5135, "703474b299636221bb5da83487d565cc39619c79e9156274fe91ea60e45b666f")
 PROOF_CLASSICAL = "source/locale/ar-classical/content/first-order-logic/natural-deduction/quantifier-rules.tex"
 PROOF_CLASSICAL_ID = (4876, "594bad6dd0327dcbe88ad702bc95adbbdb6fb56c4aa56e9d7ed3213362546fbe")
+# The English sync of 30 Nov 2026 (upstream 2e19d095 and the corrections proposed upstream on 29 Nov 2026): one pinned
+# ledger of exact unit transitions, chained after the OLP-0087 successor, whose published bytes are kept beside it.
+SYNC_LEDGER = "evidence/msa-source-successor-20261130/ENGLISH_SYNC_SUCCESSOR_LEDGER.json"
+SYNC_LEDGER_SHA256 = "7ff2dd1ef0cf3ac42cf505f2531083b834ce8b33df83b10be94d31be2024e33c"
+SYNC_PREDECESSOR_0087 = "evidence/msa-source-successor-20261130/predecessors/first-order-logic/natural-deduction/quantifier-rules.tex"
 
 
 class RebindError(RuntimeError):
@@ -101,7 +106,7 @@ def read_csv(raw: bytes) -> tuple[list[str], list[dict]]:
     return fieldnames, rows
 
 
-def proof_successor(repo: Path, ledger_path: Path, unit: dict) -> tuple[dict, dict]:
+def proof_successor(repo: Path, ledger_path: Path, unit: dict, raw: bytes | None = None) -> tuple[dict, dict]:
     """Admit one published, inverse-proved MSA change; never rewrite old audits.
 
     This is a current MSA build overlay, not retrospective Classical acceptance
@@ -125,7 +130,8 @@ def proof_successor(repo: Path, ledger_path: Path, unit: dict) -> tuple[dict, di
             (t.get("after_bytes"), t.get("after_sha256")) != PROOF_AFTER or
             len(t.get("edits", [])) != 2):
         raise RebindError("MSA successor endpoints differ from the exact OLP-0087 correction")
-    raw = (repo / PROOF_SOURCE).read_bytes()
+    if raw is None:  # the English sync passes the published successor bytes kept beside its ledger
+        raw = (repo / PROOF_SOURCE).read_bytes()
     if (len(raw), sha256_bytes(raw).lower()) != PROOF_AFTER:
         raise RebindError("MSA successor current source drifted")
     text = raw.decode("utf-8")
@@ -195,7 +201,55 @@ def proof_successor(repo: Path, ledger_path: Path, unit: dict) -> tuple[dict, di
     }
 
 
-def authority_units(repo: Path, path: Path, successor_ledger: Path | None = None) -> tuple[dict, list[dict], dict | None]:
+def sync_successor(repo: Path, ledger_path: Path, units: list[dict]) -> tuple[list[dict], dict]:
+    """Admit the English sync of 30 Nov 2026: one pinned ledger of exact unit transitions.
+
+    Each transition's predecessor must be the unit's effective authority (the historical closure, with the OLP-0087
+    successor already applied) and its successor the live file; nothing else is admitted, and the historical closure
+    and the earlier receipts are not rewritten. Each change and its checks are recorded in evidence/sync-20261130.
+    """
+    if ledger_path.resolve() != (repo / SYNC_LEDGER).resolve():
+        raise RebindError("English sync ledger is not the single supported sync ledger")
+    if sha256_path(ledger_path).lower() != SYNC_LEDGER_SHA256:
+        raise RebindError("English sync ledger identity changed")
+    ledger = load_json(ledger_path)
+    transitions = ledger.get("transitions")
+    if (ledger.get("schema") != "openlogic-arabic-english-sync-successor-v1" or ledger.get("status") != "PASS" or
+            not isinstance(transitions, list) or not transitions):
+        raise RebindError("English sync ledger is not a PASS list of transitions")
+    index = {str(u["msa"]["path"]).replace("\\", "/"): i for i, u in enumerate(units)}
+    seen = set()
+    units = copy.deepcopy(units)
+    for t in transitions:
+        rel = str(t.get("logical_path", ""))
+        if rel not in index or rel in seen:
+            raise RebindError(f"English sync transition names no unit or repeats one: {rel}")
+        seen.add(rel)
+        unit = units[index[rel]]
+        if unit["id"] != t.get("unit_id"):
+            raise RebindError(f"English sync transition unit differs: {rel}")
+        if ((unit["msa"].get("bytes"), str(unit["msa"].get("sha256", "")).lower()) !=
+                (t.get("before_bytes"), str(t.get("before_sha256", "")).lower())):
+            raise RebindError(f"{unit['id']}: English sync predecessor is not the effective authority")
+        raw = (repo / rel).read_bytes()
+        if (len(raw), sha256_bytes(raw).lower()) != (t.get("after_bytes"), str(t.get("after_sha256", "")).lower()):
+            raise RebindError(f"{unit['id']}: live MSA bytes differ from the English sync successor")
+        unit["msa"].update(bytes=len(raw), sha256=sha256_bytes(raw).lower(), identity_mode="english-sync-20261130-successor")
+    return units, {
+        "schema": "openlogic-exact-msa-english-sync-successor-v1", "status": "PASS",
+        "ledger": {"path": SYNC_LEDGER, "bytes": ledger_path.stat().st_size, "sha256": SYNC_LEDGER_SHA256},
+        "olp_0087_predecessor_copy": {"path": SYNC_PREDECESSOR_0087, "bytes": PROOF_AFTER[0], "sha256": PROOF_AFTER[1]},
+        "transitions": len(transitions),
+        "unit_ids": sorted(t["unit_id"] for t in transitions),
+        "checks": {"every_predecessor_equals_effective_authority": True, "every_successor_equals_live_bytes": True,
+                   "olp_0087_successor_proved_on_its_published_bytes_first": True},
+        "record": str(ledger.get("record", "")),
+        "ai_work": str(ledger.get("ai_work", "")),
+    }
+
+
+def authority_units(repo: Path, path: Path, successor_ledger: Path | None = None,
+                    sync_ledger: Path | None = None) -> tuple[dict, list[dict], dict | None]:
     authority = load_json(path)
     if authority.get("schema") != "openlogic-classical-source-closure-manifest-v1":
         raise RebindError("source authority schema is not the canonical closure manifest v1")
@@ -210,7 +264,14 @@ def authority_units(repo: Path, path: Path, successor_ledger: Path | None = None
         raise RebindError("source authority unit IDs are not exact ordered OLP-0001--0722")
     units = copy.deepcopy(units)
     successor = None
-    if successor_ledger is not None:
+    if sync_ledger is not None:
+        if successor_ledger is None:
+            raise RebindError("the English sync chains after the OLP-0087 successor: give both ledgers")
+        predecessor = (repo / SYNC_PREDECESSOR_0087).read_bytes()
+        units[86], successor = proof_successor(repo, successor_ledger, units[86], raw=predecessor)
+        units, sync = sync_successor(repo, sync_ledger, units)
+        successor = dict(successor, english_sync_successor=sync)
+    elif successor_ledger is not None:
         units[86], successor = proof_successor(repo, successor_ledger, units[86])
     for unit in units:
         msa = unit.get("msa")
@@ -230,10 +291,10 @@ def authority_units(repo: Path, path: Path, successor_ledger: Path | None = None
 
 
 def derive(repo: Path, manifest_path: Path, authority_path: Path,
-           successor_ledger: Path | None = None) -> dict:
+           successor_ledger: Path | None = None, sync_ledger: Path | None = None) -> dict:
     before = manifest_path.read_bytes()
     fieldnames, rows = read_csv(before)
-    authority, units, successor = authority_units(repo, authority_path, successor_ledger)
+    authority, units, successor = authority_units(repo, authority_path, successor_ledger, sync_ledger)
     expected_ids = [f"OLP-{number:04d}" for number in range(1, 723)]
     if [row["closure_id"] for row in rows] != expected_ids:
         raise RebindError("CSV unit IDs are not exact ordered OLP-0001--0722")
@@ -343,13 +404,18 @@ def receipt_payload(repo: Path, manifest_path: Path, authority_path: Path, resul
             del payload["invariants"][old]
             payload["invariants"][f"all_live_msa_{kind}_equal_effective_build_authority"] = True
         payload["invariants"]["historical_closure_bytes_not_rewritten"] = True
+        if "english_sync_successor" in result["msa_source_successor"]:
+            payload["scope"] = ("Current MSA ar_sha256 cells; historical closure, one exact published successor and the "
+                                "English sync of 30 Nov 2026 as one pinned ledger of exact transitions; all Farsi and "
+                                "other cells preserved")
+            payload["invariants"]["english_sync_transitions_bound_to_live_bytes"] = True
     return payload
 
 
 def verify_receipt(repo: Path, manifest_path: Path, authority_path: Path, receipt_path: Path,
-                   successor_ledger: Path | None = None) -> dict:
+                   successor_ledger: Path | None = None, sync_ledger: Path | None = None) -> dict:
     receipt = load_json(receipt_path)
-    result = derive(repo, manifest_path, authority_path, successor_ledger)
+    result = derive(repo, manifest_path, authority_path, successor_ledger, sync_ledger)
     if result["changed"]:
         raise RebindError(f"manifest still has {len(result['changed'])} stale Arabic hashes")
     if receipt.get("schema") != SCHEMA or receipt.get("status") != "PASS":
@@ -392,22 +458,26 @@ def main() -> int:
     parser.add_argument("--authority", default=DEFAULT_AUTHORITY)
     parser.add_argument("--receipt", default=DEFAULT_RECEIPT)
     parser.add_argument("--successor-ledger", help="one exact published OLP-0087 MSA correction; historical closure is preserved")
+    parser.add_argument("--sync-ledger", help="the English sync of 30 Nov 2026 (chained after --successor-ledger)")
     args = parser.parse_args()
     repo = args.repo.resolve()
     manifest_path = (repo / args.manifest).resolve()
     authority_path = (repo / args.authority).resolve()
     receipt_path = (repo / args.receipt).resolve()
     successor_ledger = (repo / args.successor_ledger).resolve() if args.successor_ledger else None
+    sync_ledger = (repo / args.sync_ledger).resolve() if args.sync_ledger else None
     try:
         if args.action == "verify":
-            receipt = verify_receipt(repo, manifest_path, authority_path, receipt_path, successor_ledger)
+            receipt = verify_receipt(repo, manifest_path, authority_path, receipt_path, successor_ledger, sync_ledger)
             print(json.dumps({"status": "PASS", "action": "verify", "receipt": receipt_path.relative_to(repo).as_posix(), "manifest_sha256": sha256_path(manifest_path)}, sort_keys=True))
             return 0
-        result = derive(repo, manifest_path, authority_path, successor_ledger)
+        result = derive(repo, manifest_path, authority_path, successor_ledger, sync_ledger)
         payload = receipt_payload(repo, manifest_path, authority_path, result)
         if args.action == "write":
             if successor_ledger is not None and receipt_path == (repo / DEFAULT_RECEIPT).resolve():
                 raise RebindError("new MSA successor needs a new receipt; historical receipt must be preserved")
+            if sync_ledger is not None and receipt_path.name == "MSA_CLOSURE_MANIFEST_REBIND_20260930_FORMULA_ANNOTATED.json":
+                raise RebindError("the English sync needs a new receipt; the 30 Sep receipt must be preserved")
             manifest_tmp = manifest_path.with_name(manifest_path.name + f".tmp-{os.getpid()}")
             receipt_tmp = receipt_path.with_name(receipt_path.name + f".tmp-{os.getpid()}")
             manifest_tmp.write_bytes(result["after"])
@@ -415,7 +485,7 @@ def main() -> int:
             receipt_tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             os.replace(manifest_tmp, manifest_path)
             os.replace(receipt_tmp, receipt_path)
-            verify_receipt(repo, manifest_path, authority_path, receipt_path, successor_ledger)
+            verify_receipt(repo, manifest_path, authority_path, receipt_path, successor_ledger, sync_ledger)
         print(json.dumps({"status": "PASS", "action": args.action, "changed": len(result["changed"]), "before_sha256": sha256_bytes(result["before"]), "after_sha256": sha256_bytes(result["after"])}, sort_keys=True))
         return 0
     except RebindError as exc:

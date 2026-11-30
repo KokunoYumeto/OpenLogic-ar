@@ -64,7 +64,10 @@ $\cheight{\pi}>0$ أو $\cutrank{\pi}>0$ (أو كليهما). ويمكننا ا�
 بــ\CutCS{} واحدة، وتكون إما رتبة قطعه $=\cutrank{\pi}$ و!!{height} قطعه
 $<\cheight{\pi}$، وإما رتبة قطعه $<\cutrank{\pi}$. والحالة التي يكون فيها
 $\cheight{\pi}=0$ (أي المقدمتان مسلّمتان) تغطيها الحالتان A وB، والحالات
-التي يكون فيها $\cheight{\pi}>0$ تغطيها الحالات C--D.
+التي يكون فيها $\cheight{\pi}>0$ تغطيها الحالات C--E.
+
+تفترض الصيغ الأولى للحالتين A وB أن المسلّمات مسلّمات هوية ذرية؛
+أما الصيغ البديلة أدناه فتشمل مسلّمات الكذب أيضًا.
 
 \paragraph{الحالة A:}
 ترد~$!B$ في كل من~$\Gamma$ و$\Delta$.
@@ -341,7 +344,8 @@ $\Gamma \fCenter \Delta', !B \land !C, !B$ و$\Gamma \fCenter \Delta',
 ممكن لــ$!A$.
 
 في كل حالة، نحوّل \CutCS{} ذات !!{formula} القطع~$!A$ إلى قطع واحد أو أكثر
-على !!{formula}s فرعية لــ$!A$، وهي تحديدًا !!{formula}s الفعالة في
+على !!{formula}s فرعية حقيقية لــ$!A$ أو أمثلة تعويض في متنها المكمم،
+وكلها أصغر عمقًا، وهي تحديدًا !!{formula}s الفعالة في
 الاستدلالات التي تكون $!A$ هي !!{formula}ها الرئيسة. ولذلك تسمى هذه
 الحالات في الغالب «اختزال» استدلال القطع أو «تحويله».
 
@@ -458,8 +462,8 @@ $\Gamma \fCenter \Delta', !B \land !C, !B$ و$\Gamma \fCenter \Delta',
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''$}
-\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''[!B \Sequent {}]$}
+\Deduce$!C, !B, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
@@ -518,7 +522,9 @@ $\Gamma \fCenter \Delta', !B \land !C, !B$ و$\Gamma \fCenter \Delta',
 $c$ في~$!B(x)$ أو $\Gamma$ أو~$\Delta$. نفترض أن !!{proof}~$\pi$ منتظم،
 ومن ثم لا يكون $c$ المتغير المميز إلا لاستدلال~$\RightR{\lforall}$ الآتي،
 ولا يرد إلا فوقه، أي لا يرد إلا في~$\pi_1'$، وليس متغيرًا مميزًا لاستدلال
-في~$\pi_1'$. ولما كان $c$ لا يرد في~$\pi_2$، فلا يمكن أن يرد في~$t$.
+في~$\pi_1'$. إذا لم يكن~$x$ حرًا في~$!B(x)$، فاختر~$t$ ثابتًا جديدًا؛
+فذلك لا يغير~$!B(t)$. وأعد تسمية كل متغير مميز في~$\pi_1'$ يرد في~$t$
+بثابت جديد، من غير تغيير المتتالية النهائية أو الارتفاع.
 وبحسب \olref[seq][qua]{lem:subst-regular} يكون
 !!{proof}~$\Subst{\pi_1'}{t}{c}$ هو !!a{proof} لــ$\Gamma \Sequent
 \Delta, !B(t)$. ونطبّق الآن فرض الاستقراء على !!{proof}
@@ -576,8 +582,8 @@ $\pi$ إلى !!a{proof} يتضمن استدلالي \CutCS{}،
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''$}
-\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''[!B \Sequent {}]$}
+\Deduce$!C, !B, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \RightSubproofLabel{$\pi_1''$}
@@ -586,8 +592,8 @@ $\pi$ إلى !!a{proof} يتضمن استدلالي \CutCS{}،
 \DisplayProof
 \]
 استدلال \CutCS{} العلوي بين $\pi_1'$ و$\pi_2''$ أدنى من~$\pi$ في كل من
-رتبة القطع و!!{height} القطع. لكن !!{proof}~$\pi_1''$---وهو نتيجة تطبيق
-فرض الاستقراء---لم يعد أدنى من~$\pi$ في !!{height} القطع. غير أن
+رتبة القطع و!!{height} القطع. غير أن !!{proof} الناتج عن حذف القطع العلوي قد يكون أكبر !!{height}،
+فلا يلزم أن يكون القطع السفلي المستعمل له أدنى من~$\pi$ في !!{height} القطع. غير أن
 !!{formula} القطع في استدلال \CutCS{} السفلي هي $!B$، ولذلك تكون
 \emph{رتبته} أدنى من رتبة القطع في~$\pi$.
 

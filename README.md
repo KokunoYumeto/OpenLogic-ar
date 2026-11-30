@@ -6,15 +6,15 @@
 
 الطبعة المعيارية بالترميز الدولي:
 
-1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf)
-2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex)
-3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip)
+1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf)
+2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex)
+3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip)
 
 الطبعة المعيارية بترميز المشرق:
 
-1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf)
-2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex)
-3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-current-msa-and-review-20260930/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip)
+1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf)
+2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex)
+3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip)
 
 الطبعة العربية التراثية بالرموز والأرقام المشرقية واتجاه الصيغ من اليمين إلى اليسار، المحفوظة من إصدار ٢٨ سبتمبر:
 
@@ -23,6 +23,10 @@
 3. [حزمة المصدر الدقيقة](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-olp-0722-classical-eastern-rtl-fn-unicode-20260928/00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip)
 
 المعياريتان لهما المتن والصيغ المصدرية نفسها. تظهر أرقام الرياضيات الدولية بالأشكال `0–9`، وفي المشرق بالأشكال `٠–٩`، مع بقاء الصيغ من اليسار إلى اليمين. أما التراثية فلها إعادة صياغة عربية مستقلة وعرض رياضي من اليمين إلى اليسار؛ لا تعني هذه التسمية أن عالمًا تراثيًا كتب النص الحديث.
+
+## تحديث 30 نوفمبر 2026
+
+نُقلت إلى الطبعتين المعياريتين تغييرات النص الإنجليزي منذ المراجعة التي تُرجمتا عنها: ما عدّله مشروع المنطق المفتوح حتى [المراجعة 2e19d095](https://github.com/OpenLogicProject/OpenLogic/tree/2e19d0957dca5effe1e739efb13018573bbc41ce) (24 نوفمبر 2026)، والتصحيحات المئة والأربعة والخمسون التي اقتُرحت على المشروع في 29 نوفمبر 2026 (طلبات الدمج [451](https://github.com/OpenLogicProject/OpenLogic/pull/451) إلى [460](https://github.com/OpenLogicProject/OpenLogic/pull/460)). الإصدار: [ar-openlogic-english-sync-20261130](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-english-sync-20261130)؛ والسجل الكامل في [`evidence/sync-20261130/`](evidence/sync-20261130/README.md). لم تُبنَ الطبعة التراثية ولا كتب EPUB من جديد في هذا التحديث، فهي على النص السابق. ولم تعد صفحات العنوان تذكر معرّف DOI لسجل Zenodo المحذوف.
 
 ## التصحيح والمراجعة
 
@@ -34,7 +38,7 @@
 
 ## المنشأ والحدود
 
-المؤلف الأصلي: Open Logic Project، ورخصة الأصل CC BY 4.0. الترجمة والصياغة الموروثتان: OpenAI Codex — GPT-5.6 Sol، جهد Ultra. التعليلات والفهرسة اللاحقة وإكمال EPUB السابق: OpenAI Codex — GPT-6 Sol، جهد Ultra. التصحيح المحدد والمقابلة الجديدة وإعادة بناء القارئين المعياريين ونقل تصحيحيهما إلى EPUB والتحقق منهما: OpenAI Codex — GPT-6.1 Sol، جهد Ultra. لإصلاح أسماء الدوال وخرائط Unicode في التراثية نسبه التفصيلية إلى GPT-6 Astra وGPT-6 Sol، كلاهما بجهد Ultra، في وصف إصدارها؛ لا تنسب هذه الأعمال إلى محرر بشري.
+المؤلف الأصلي: Open Logic Project، ورخصة الأصل CC BY 4.0. الترجمة والصياغة الموروثتان: OpenAI Codex — GPT-5.6 Sol، جهد Ultra. التعليلات والفهرسة اللاحقة وإكمال EPUB السابق: OpenAI Codex — GPT-6 Sol، جهد Ultra. التصحيح المحدد والمقابلة الجديدة وإعادة بناء القارئين المعياريين ونقل تصحيحيهما إلى EPUB والتحقق منهما: OpenAI Codex — GPT-6.1 Sol، جهد Ultra. لإصلاح أسماء الدوال وخرائط Unicode في التراثية نسبه التفصيلية إلى GPT-6 Astra وGPT-6 Sol، كلاهما بجهد Ultra، في وصف إصدارها؛ لا تنسب هذه الأعمال إلى محرر بشري. نقل تغييرات النص الإنجليزي في 30 نوفمبر 2026: GPT-6.0 Astra (OpenAI)، وضع ChatGPT Pro؛ والدمج والبناء والتحقق: Claude Opus 5.5 (Anthropic)، جهد max.
 
 لم تقع مراجعة بشرية شاملة. ملفات PDF ثابتة التخطيط وليست شهادة توافق PDF/UA؛ كتب EPUB تخضع لاختبارات بنيتها وروابطها دون ادعاء اختبار كل جهاز قراءة. صفحات الفهرس الموروثة مرتبطة بالنسخ المحددة في بطاقاتها، لا بقياس جديد لكل صفحة من قارئ أعيد بناؤه.
 

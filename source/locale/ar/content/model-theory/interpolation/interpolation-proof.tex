@@ -12,7 +12,7 @@
 
 \begin{thm}[مبرهنة كريغ في الاستيفاء]
 \ollabel{thm:interpol}
-إذا كان $\Entails !A \lif !B$، وجدت !!a{sentence}~$!C$ بحيث
+إذا كانت~$!A$ و$!B$ جملتين وكان $\Entails !A \lif !B$، وجدت !!a{sentence}~$!C$ بحيث
 $\Entails !A \lif !C$ و$\Entails !C \lif !B$، وكان كل !!{constant}
 و!!{function} و!!{predicate} (عدا~$\eq$) في $!C$ واقعًا في $!A$ و$!B$
 معًا. وتسمى الـ!!{sentence}~$!C$ \emph{مستوفية} لـ$!A$ و$!B$.
@@ -89,14 +89,14 @@ $(\Gamma_n,\Delta_n)$ قد عرّف، عرّف $\Gamma_{n+1}$ و$\Delta_{n+1}$
   $\Delta_0$ غير قابلتين للفصل أيضًا.
 \end{enumerate}
 وهذا يتم أساس الاستقراء لـ\olref{part-a} و\olref{part-b} أعلاه. ننتقل
-إلى خطوة الاستقراء. لأجل \olref{part-a}، إذا كان
-$\Delta_{n+1}=\Delta_n \cup \{!B_n\}$، كانت $\Gamma_{n+1}$ و
+إلى خطوة الاستقراء. لأجل \olref{part-a}، إذا كانت
+$\Gamma_{n+1}$ و$\Delta_n \cup \{!B_n\}$ غير قابلتين للفصل، كانت $\Gamma_{n+1}$ و
 $\Delta_{n+1}$ غير قابلتين للفصل بحسب البناء (حتى إذا كانت $!B_n$
 وجودية، بفضل \olref[sep]{lem:sep2}). وإذا كان
 $\Delta_{n+1}=\Delta_n$ (لأن $\Gamma_{n+1}$ و
 $\Delta_n \cup \{!B_n\}$ قابلتان للفصل)، استعملنا فرض الاستقراء في
-\olref{part-b}. ولأجل خطوة الاستقراء في \olref{part-b}، إذا كان
-$\Gamma_{n+2}=\Gamma_{n+1} \cup \{!A_{n+1}\}$، كانت $\Gamma_{n+2}$
+\olref{part-b}. ولأجل خطوة الاستقراء في \olref{part-b}، إذا كانت
+$\Gamma_{n+1} \cup \{!A_{n+1}\}$ و$\Delta_{n+1}$ غير قابلتين للفصل، كانت $\Gamma_{n+2}$
 و$\Delta_{n+1}$ غير قابلتين للفصل بحسب البناء (حتى إذا كانت $!A_{n+1}$
 وجودية، بفضل \olref[sep]{lem:sep2}). وإذا كان
 $\Gamma_{n+2}=\Gamma_{n+1}$، استعملنا حالة الاستقراء لـ
@@ -104,7 +104,7 @@ $\Gamma_{n+2}=\Gamma_{n+1}$، استعملنا حالة الاستقراء لـ
 \olref{part-a} و\olref{part-b}.
 
 يترتب أن $\Gamma^*$ و$\Delta^*$ غير قابلتين للفصل؛ وإلا لأعطى التراص
-عددًا $n \ge 0$ تكون عنده $\Gamma_n$ و$\Delta_n$ قابلتين للفصل، خلافًا
+عددًا $n \ge 0$ تفصل عنده الجملة نفسها بين~$\Gamma_n$ و$\Delta_n$، خلافًا
 لـ\olref{part-a}. وبوجه خاص، تكون $\Gamma^*$ و$\Delta^*$ متسقتين: إذ
 لو كانت الأولى أو الثانية غير متسقة، لفصلت بينهما
 $\lexists[x][\eq/[x][x]]$ أو $\lforall[x][\eq[x][x]]$، على الترتيب.
@@ -165,7 +165,7 @@ $\Assign{c}{M'_2} \in \Assign{P}{M'_2}$. ويمكن إثبات سائر الشر
 تحققها التشاكلات بالطريقة نفسها.
 
 نعرّف الآن نموذجًا~$\Struct{M}$ للـ!!{language}
-$\Lang{L_1} \cup \Lang{L_2}$ كما يأتي:
+$\Lang{L'_1} \cup \Lang{L'_2}$ كما يأتي:
 \begin{enumerate}
 \item الـ!!{domain}~$\Domain{M}$ هو $\Domain{M_2}$ نفسه، أي مجموعة كل
   العناصر $\Assign{c}{M'_2}$؛
@@ -181,7 +181,8 @@ $\Lang{L_1} \cup \Lang{L_2}$ كما يأتي:
 \item إذا كان !!a{predicate}~$P$ في $\Lang{L}_0$، فإن
   $\Assign{P}{M}=\Assign{P}{M'_2}=h(\Assign{P}{M'_1})$.
 \item تعالج !!^{function}s~$\Lang{L}_1 \cup \Lang{L}_2$، ومنها
-  الـ!!{constant}s، بالطريقة نفسها.
+  الـ!!{constant}s، بالطريقة نفسها؛ وتحتفظ الثوابت المشتركة الجديدة
+  بتفسيراتها في~$\Struct{M'_2}$.
 \end{enumerate}
 
 وأخيرًا يبيّن الاستقراء على الـ!!{formula}s أن $\Struct{M}$ توافق

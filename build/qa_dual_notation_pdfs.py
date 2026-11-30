@@ -29,6 +29,34 @@ CURRENT_READER_LINK_INVENTORIES = {
 }
 
 
+# 30 Nov 2026 (admit_ar_links.py): exact supplement bytes with their own link count, as for the reader.
+CURRENT_SUPPLEMENT_LINK_INVENTORIES: dict[str, int] = {}
+
+# 30 Nov 2026, English sync (admit_ar_links.py; Claude Opus 5.5, Anthropic, effort max): exact repaired
+# components of this release, each admitted with its own link count after the full structural QA found
+# no other failure (every GoTo/GoToR target present, every rectangle on its page).
+CURRENT_READER_LINK_INVENTORIES["B0E922E3F442305711E7354E05DE80D256E18D915815C7E23AF3B6770577BC97"] = 3065
+CURRENT_SUPPLEMENT_LINK_INVENTORIES["953E14938CAB8A04EC870BA180E42B0773EBE79206C98B6895F0C32F903FE99B"] = 155
+
+# 30 Nov 2026, English sync (admit_ar_links.py; Claude Opus 5.5, Anthropic, effort max): exact repaired
+# components of this release, each admitted with its own link count after the full structural QA found
+# no other failure (every GoTo/GoToR target present, every rectangle on its page).
+CURRENT_READER_LINK_INVENTORIES["05D89ECFABB0915C5C48D4C1FB88AC990A75D67AF9E2FC6B125EA9EE839A3736"] = 3065
+CURRENT_SUPPLEMENT_LINK_INVENTORIES["44EEC8C628512152AFAF3C73EAE2D94665FDC85690728C47F7A25C70D2E8ED20"] = 155
+
+# 30 Nov 2026, English sync (admit_ar_links.py; Claude Opus 5.5, Anthropic, effort max): exact repaired
+# components of this release, each admitted with its own link count after the full structural QA found
+# no other failure (every GoTo/GoToR target present, every rectangle on its page).
+CURRENT_READER_LINK_INVENTORIES["1C640F513C0E02592CB110FF49B55FFC5C150F6E424A3E23E0B8A3A3F466E465"] = 3065
+CURRENT_SUPPLEMENT_LINK_INVENTORIES["0E7DBF75CD396D15D88C214A81132220DAE918185871629730D83A0AFA5F406A"] = 155
+
+# 30 Nov 2026, English sync (admit_ar_links.py; Claude Opus 5.5, Anthropic, effort max): exact repaired
+# components of this release, each admitted with its own link count after the full structural QA found
+# no other failure (every GoTo/GoToR target present, every rectangle on its page).
+CURRENT_READER_LINK_INVENTORIES["518AC646A051562DB111FD7D3F41CED6E234099A99A312E785D6A7849CDB3770"] = 3065
+CURRENT_SUPPLEMENT_LINK_INVENTORIES["0E5AD3FA49DAF6E2027E629EA54150581C06EDA06247E55796D5E7416F170383"] = 155
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -88,6 +116,8 @@ def inspect(
     observed_sha256 = sha256(path)
     if expected_links == EXPECTED_COMPONENT_LINKS["reader"]:
         expected_links = CURRENT_READER_LINK_INVENTORIES.get(observed_sha256, expected_links)
+    elif expected_links == EXPECTED_COMPONENT_LINKS["supplement"]:
+        expected_links = CURRENT_SUPPLEMENT_LINK_INVENTORIES.get(observed_sha256, expected_links)
     failures: list[str] = []
     links = 0
     outside = 0

@@ -54,9 +54,14 @@ TEX_OPTIONS = (
     "-synctex=1",
     "-output-directory=<isolated-work-directory>",
 )
-AI_AGENT = "OpenAI Codex"
-AI_MODEL = "GPT-6.1 Sol"
-AI_EFFORT = "Ultra"
+# 30 Nov 2026: the aggregates of this release were made by Claude Opus 5.5 (Anthropic), effort max, with this tool
+# (written by OpenAI Codex, GPT-6.1 Sol, Ultra effort); the Arabic text of the English changes of 30 Nov 2026 is
+# by GPT-6.0 Astra (OpenAI), ChatGPT Pro mode.
+AI_AGENT = "Anthropic Claude"
+AI_MODEL = "Claude Opus 5.5"
+AI_EFFORT = "max"
+AI_AGGREGATION_DISCLOSURE = "Claude Opus 5.5 (Anthropic), effort max"
+AI_SYNC_DISCLOSURE = "GPT-6.0 Astra (OpenAI), ChatGPT Pro mode"
 AI_DISCLOSURE = "OpenAI Codex — GPT-6.1 Sol, Ultra effort"
 AI_REPAIR_DISCLOSURE = "OpenAI Codex — GPT-6 Astra, Ultra effort"
 AI_PREVIOUS_LAYOUT_DISCLOSURE = "OpenAI Codex — GPT-6 Sol, Ultra effort"
@@ -70,6 +75,7 @@ RTL_LINK_REPAIR_SHA256 = (
     "d60f174cebc7479e486bfe76381220883bb21852fe314cb22b69ed3e62429a2f"
 )
 RTL_LINK_REPAIR_SUCCESSORS = frozenset({
+    (53662, "9293d3896c4ddbf0426f98122fa37ebcef19765c96f8c648ff328e6547d0835d"),  # 30 Nov 2026: after the English-sync admissions (admit_ar_repair.py)
     (49234, "21bd8385c0639c462287182d52a224d78e22158ad6d6fbfaaa467c2a8b97fd15"),
     (44601, "8eecc092e1109667c1b49bfa1543e4c130c8dfa15346787cc26e35357bebf86c"),
     (44900, "0da499b3f9d0c46138f4ed8f10bf2bd49683da84cf70f4f1652ad9c17dfc8609"),
@@ -1150,7 +1156,8 @@ def _header(
              f"% تصحيح اتجاه أسماء النظريات والأنساق وقاعدة القطع ورمز القيمة: {AI_PREVIOUS_NAMED_DISCLOSURE}."]
             if role == "classical-eastern-rtl" else []
         ),
-        f"% تجميع لاتخ الأرشيفي والتحقق الحتمي من الهوية والتغطية: {AI_DISCLOSURE}.",
+        f"% تغييرات النص الإنجليزي في 30 نوفمبر 2026 منقولة إلى النص العربي: {AI_SYNC_DISCLOSURE}.",
+        f"% تجميع لاتخ الأرشيفي والتحقق الحتمي من الهوية والتغطية (30 نوفمبر 2026): {AI_AGGREGATION_DISCLOSURE}، ببرنامج كتبه {AI_DISCLOSURE}.",
         "% لا يعني هذا البيان مراجعة بشرية أو تأليفا بشريا غير موثق.",
         "% يحوي ملف JSON المصاحب الهويات والتجزئة والمديات البايتية وطريق إعادة الإنتاج الملزم.",
         "% OPENLOGIC-ARCHIVAL-IDENTITY " + identity_json,
@@ -1966,7 +1973,9 @@ def assemble(
             "agent": AI_AGENT,
             "model": AI_MODEL,
             "effort": AI_EFFORT,
-            "stable_disclosure": AI_DISCLOSURE,
+            "stable_disclosure": AI_AGGREGATION_DISCLOSURE,
+            "tool_disclosure": AI_DISCLOSURE,
+            "english_sync_disclosure": AI_SYNC_DISCLOSURE,
             "inherited_translation_disclosure": AI_INHERITED_DISCLOSURE,
             "disclosure_ar": (
                 f"الترجمة والتصحيحات السابقة الموثقة في المصدر الموروث: "
@@ -1979,7 +1988,8 @@ def assemble(
                     f"تصحيح اتجاه أسماء النظريات والأنساق وقاعدة القطع ورمز القيمة: {AI_PREVIOUS_NAMED_DISCLOSURE}. "
                     if role == "classical-eastern-rtl" else ""
                 )
-                + f"أنشأ {AI_DISCLOSURE} هذا الملف التجميعي وإيصال التحقق "
+                + f"نقل {AI_SYNC_DISCLOSURE} تغييرات النص الإنجليزي في 30 نوفمبر 2026 إلى النص العربي. "
+                + f"أنشأ {AI_AGGREGATION_DISCLOSURE} هذا الملف التجميعي وإيصال التحقق ببرنامج كتبه {AI_DISCLOSURE}، "
                 "وإعادة الإنتاج؛ والعمل المنجز هو تجميع مصادر لاتخ والتحقق "
                 "الحتمي من الهوية والترتيب والتغطية والتجزئة، ولا يُدَّعى "
                 "إجراء مراجعة بشرية."

@@ -28,7 +28,7 @@
 المباشرة أو عدم إرضائها.
 
 وحالة المكممات هنا أدق قليلًا، لأن ال!!{subformula} المباشرة
-ل!!{formula} مكممة فيها !!{variable} حر، ولأن ال!!{structure}s لا
+ل!!{formula} مكممة قد يكون فيها !!{variable} حر، ولأن ال!!{structure}s لا
 تحدد !!{value}s ال!!{variable}s. ولمعالجة هذه الصعوبة، ندخل أيضًا
 \emph{إسنادات المتغيرات}، ونعرّف الإرضاء لا بالنسبة إلى
 !!a{structure} وحدها، بل بالنسبة إلى !!a{structure} مع إسناد
@@ -166,8 +166,8 @@ $\Domain{M}$ !!{enumerable} فلا توجد حتى !!{constant}s كافية لت
 المتغيرات مباشرة ب!!{element}s المجال. فبدلًا من القول، مثلًا، إن
 \iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} مُرضاة
 في~$\Struct M$ إذا وفقط إذا
-\iftag{prvEx}{كان $\Sat{M}{!B(m)}$ لواحد على الأقل من $m \in
-\Domain{M}$}{كان ذلك لكل $m \in \Domain{M}$، $\Sat{M}{!B(m)}$}،
+كان $\Sat{M}{!B(m)}$ \iftag{prvEx}{لواحد على الأقل من $m \in
+\Domain{M}$}{لكل $m \in \Domain{M}$}،
 نقول إنها مُرضاة في~$\Struct M$ \emph{بالنسبة إلى}~$s$ إذا وفقط
 إذا كانت $!B(x)$ مُرضاة بالنسبة إلى~$\Subst{s}{m}{x}$
 \iftag{prvEx}{لواحد على الأقل}{لكل} $m \in \Domain M$.
@@ -211,7 +211,7 @@ $\Sat/{M}{R(x, f(a,b))}[s]$ لأن
 $\tuple{1, 3} \notin \Assign{R}{M}$.
 
 ولتعيين ما إذا كانت صيغة غير ذرية~$!A$ مُرضاة، نطبق بند التعريف
-الاستقرائي الذي ينطبق على الرابط الرئيس. فمثلًا، الرابط الرئيس
+الاستقرائي الذي ينطبق على ال!!{main operator} (الرابط أو المكمم). فمثلًا، الرابط الرئيس
 في~$R(a, a) \lif (R(b, x) \lor R(x, b))$ هو~$\lif$، و
 \begin{align*}
   & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s] \text{ إذا وفقط إذا }\\
@@ -283,9 +283,9 @@ $\Sat{M}{\lnot \lforall[x][\lnot !A(x)]}[s]$. فمثلًا، لدينا
 أولًا، $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$
 ($\Subst{s}{3}{x}$ يصلح أيضًا). ومن ثم
 $\Sat/{M}{\lnot(R(b,x) \lor R(x,b))}[\Subst{s}{1}{x}]$، وبالتالي
-$\Sat/{M}{\lforall[x][\lnot((R(b,x) \lor R(x,b)))]}[s]$، ومنه
-$\Sat{M}{\lnot\lforall[x][\lnot((R(b,x) \lor
-R(x,b)))]}[s]$. ومن جهة أخرى
+$\Sat/{M}{\lforall[x][\lnot(R(b,x) \lor R(x,b))]}[s]$، ومنه
+$\Sat{M}{\lnot\lforall[x][\lnot(R(b,x) \lor
+R(x,b))]}[s]$. ومن جهة أخرى
   \[
   \Sat/{M}{\lexists[x][(R(b,x) \land R(x,b))]}[s].
   \]
@@ -304,7 +304,7 @@ $\Sat{M}{\lnot\lexists[x][\lnot !A(x)]}[s]$. فمثلًا
   \]
 أولًا، $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$ لكل
 $m \in \Domain M$ ($\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$
-و$\Sat/{M}{R(a,x)}[\Subst{s}{m}{x}]$ عندما $m = 2$، أو $3$،
+و$\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$ عندما $m = 2$، أو $3$،
 أو~$4$). ومن ثم لا يوجد $m \in \Domain M$ بحيث
 $\Sat{M}{\lnot(R(x,a) \lif R(a,x))}[\Subst{s}{m}{x}]$، ولذلك
 $\Sat/{M}{\lexists[x][\lnot(R(x,a) \lif R(a,x))]}[s]$. وبالتالي
@@ -358,8 +358,9 @@ $m = 1$، أو~$2$)، ومن ثم
 \]
 لدينا $\Sat{M}{R(a,x)}[\Subst{s}{m}{x}]$ فقط عندما $m = 1$ وعندما
 $m = 2$. لكن لكل من هاتين القيمتين لـ~$m$ يوجد بدوره
-$n \in \Domain M$، هو $n = 4$، بحيث
-$\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$، ومن ثم
+$n \in \Domain M$ بحيث
+$\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$،
+مثلًا $n=4$ إذا كان $m=1$ و$n=1$ إذا كان $m=2$. ومن ثم
 $\Sat/{M}{\lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$ عندما $m = 1$
 وعندما $m = 2$. وخلاصة القول إنه لا يوجد $m \in \Domain M$ بحيث
 $\Sat{M}{R(a,x) \land \lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$.

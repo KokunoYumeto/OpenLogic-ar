@@ -20,8 +20,11 @@
 \end{explain}
 
 \begin{defn}
-  إذا كان $\delta$ !!a{derivation} في الاستنباط الطبيعي، فإن
-  $\Gn{\delta}$ يُعرّف استقرائيًا كما يأتي:
+  قبل ترميز !!{derivation} في الاستنباط الطبيعي، نعيد تسمية الأوسمة
+  العددية الموجبة بحيث تكون لاستدلالات التفريغ المختلفة أوسمة مختلفة.
+  ويشير وسم الفرض إلى ذلك الاستدلال، ولا يرد إلا في المقدمات التي
+  تجيز القاعدة تفريغ الفروض منها. ولا تغيّر إعادة التسمية هذه أي
+  صيغة أو علاقة تفريغ. ثم يُعرّف $\Gn{\delta}$ استقرائيًا كما يأتي:
   \begin{enumerate}
   \item 
     إذا كان $\delta$ لا يتألف إلا من الفرض~$!A$، فإن $\Gn{\delta}$
@@ -92,6 +95,16 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ العدد الدال على نوع الاست�
 عودية بدائية في عددي غودل لـ$\delta$ و$!A$.
 \end{explain}
 
+ليكن $\fn{Node}(d)$ المحمول العودي البدائي
+\[
+\fn{Seq}(d)\land
+[((d)_0=0\land\len{d}=3)\lor
+ ((d)_0\leq3\land\len{d}=(d)_0+4)].
+\]
+وهو يختبر شكل الصفّ الدقيق لفرض أو لاستدلال. ونشترط في كل اختبار
+لقاعدة فيما يأتي أيضًا $\fn{Node}(d)$ و$\fn{Node}((d)_i)$ لكل
+اشتقاق جزئي مباشر، حيث $1\leq i\leq(d)_0$.
+
 \begin{prop}
   العلاقات الآتية عودية بدائية:
   \begin{enumerate}
@@ -112,11 +125,12 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ العدد الدال على نوع الاست�
     ترميز !!{derivation}s حالة خاصة من ترميز الأشجار المعروض في
     \olref[cmp][rec][tre]{sec}؛ ولذلك تعطينا الدالة العودية البدائية
     $\fn{SubtreeSeq}(d)$ متتالية أعداد غودل لجميع الـ!!{derivation}s
-    الجزئية من~$d$ (طولها لا يتجاوز $d$). ومن ثم يمكننا أن نعرّف
-    \[
-    \fn{Assum}(x, d, n) \defiff \bexists{i<d}{(\fn{SubtreeSeq}(d))_i =
+    الجزئية من~$d$. وقد تشتمل هذه القائمة على تكرارات؛ ومن ثم يمكننا أن نعرّف
+    \begin{multline*}
+    \fn{Assum}(x, d, n) \defiff {}\\
+    \bexists{i<\len{\fn{SubtreeSeq}(d)}}{(\fn{SubtreeSeq}(d))_i =
       \tuple{0, x, n}}.
-    \]
+    \end{multline*}
   \item نريد أن نثبت أن $\fn{Discharge}(x,d,n)$ عودية بدائية؛ وهي
     تصدق إذا كانت جميع الفروض ذات الوسم~$n$ في !!{derivation} ذي عدد
     غودل~$d$ هي !!{formula} ذات عدد غودل~$x$. وهذه العلاقة تصدق إذا
@@ -170,7 +184,7 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ العدد الدال على نوع الاست�
   يجب أن تكون $!A$ من الصورة $\eq[t][t]$ لحد مغلق~$t$. وفي هذه الحالة
   يكون التعريف العودي البدائي هو
   \begin{multline*}
-    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land {}\\
+    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d)=15 \land {}\\
     \bexists{t<d}{(\fn{ClTerm}(t) \land 
       \fn{EndFmla}(d) = {}\\
       \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
@@ -179,11 +193,15 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ العدد الدال على نوع الاست�
   ولمثال أعقد، تصدق $\fn{FollowsBy}_{\Intro{\lif}}(d)$ إذا وفقط إذا
   كانت الـ!!{formula} الختامية لـ$\delta$ من الصورة $(!A\lif !B)$، وكانت
   الـ!!{formula} الختامية لـ$\delta_1$ هي~$!B$، وكان كل فرض في~$\delta$
-  موسوم بـ$n$ من الصورة~$!A$. ويمكننا التعبير عن ذلك عوديًا بدائيًا
+  موسوم بوسم التفريغ الموجب~$n$ من الصورة~$!A$، مع وجود فرض كهذا
+  إذا كان~$n>0$؛ أما~$n=0$ فيعني عدم التفريغ. ويمكننا التعبير عن ذلك عوديًا بدائيًا
   بالصيغة
   \begin{multline*}
-    (d)_0 = 1 \land {}\\
-    \bexists{a<d}{(\fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}}\\
+    (d)_0 = 1 \land \fn{LastRule}(d)=5 \land {}\\
+    \bexists{a<d}{((\fn{DischargeLabel}(d)=0 \lor
+      \fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d))) \land {}}\\
+      (\fn{DischargeLabel}(d)=0 \lor
+      \fn{Assum}(a,(d)_1,\fn{DischargeLabel}(d))) \land {}\\
       \fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif}
       \concat \fn{EndFmla}((d)_1) \concat \Gn{)}))
   \end{multline*}
@@ -196,7 +214,7 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ العدد الدال على نوع الاست�
   $\lexists[x][!A]$ نتيجة الاستدلال الأخير. ومن ثم تصدق
   $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ إذا وفقط إذا
   \begin{multline*}
-    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land {} \\
+    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d)=13 \land {} \\
     \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
           (\fn{ClTerm}(t) \land \fn{Var}(x)  \land {}}}}\\
     \fn{Subst}(a,t,x) = \fn{EndFmla}((d)_1) \land
@@ -205,7 +223,7 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ العدد الدال على نوع الاست�
 
   ثم نعرّف $\fn{Correct}(d)$ بالصيغة
   \begin{multline*}
-    \fn{Sent}(\fn{EndFmla}(d)) \land [ {}\\
+    \fn{Node}(d)\land\fn{Sent}(\fn{EndFmla}(d)) \land [ {}\\
     (\fn{LastRule}(d) = 1 \land
     \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
     (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
@@ -234,7 +252,7 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ العدد الدال على نوع الاست�
 
 \begin{prop}
   \ollabel{prop:deriv}
-  العلاقة $\fn{Deriv}(d)$، التي تصدق إذا كان $d$ عدد غودل
+  العلاقة $\fn{Deriv}(d)$، التي تصدق إذا وفقط إذا كان $d$ عدد غودل
   لـ!!{derivation} صحيح~$\delta$، عودية بدائية.
 \end{prop}
 
@@ -246,19 +264,31 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ العدد الدال على نوع الاست�
   المعتمد. ومن ثم تصدق $\fn{Deriv}(d)$ إذا وفقط إذا
   \[
   \fn{TreeCode}(d) \land
-  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
+  \fn{Labels}(d)\land\bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
   \]
   % تصحيح مصدر (R287-03): أُضيف حارس رمز الشجرة لئلا تحقق الشفرات الرديئة شرط الصحة صدقًا خاليًا.
+
+  وهنا يختبر $\fn{Labels}(d)$ اتفاق الأوسمة في تعريف الترميز.
+  فلا تحمل أوسمة الاستدلال الموجبة إلا قواعد التفريغ، ويختص كل وسم
+  موجب بورود استدلال واحد. ويجب أن يكون كل فرض يحمل ذلك الوسم فوق
+  ذلك الاستدلال، في مقدمة تجيز القاعدة التفريغ منها: وهما المقدمتان
+  الثانية والثالثة في~$\Elim{\lor}$، والمقدمة الثانية في~$\Elim{\lexists}$.
+  أما الفرض ذو الوسم الموجب الذي لا يقابله استدلال في الشجرة، فيبقى
+  مفتوحًا في هذا الاشتقاق الجزئي. وهذا اختبار عودي بدائي: نعدّد
+  ورودات العقد بمسارات مؤشرات الأبناء، بطول لا يتجاوز~$d$، ونقارن
+  أوسمتها ومسارات أسلافها. فرمز الابن الحقيقي أصغر من رمز أبيه،
+  ولذلك يشمل هذا الحد كل ورود. وبخلاف قائمة الأشجار الجزئية التراكمية،
+  تميز مسارات الورود نسخ الشجرة الجزئية المنفصلة.
 \end{proof}
 
 \begin{prop}
   \ollabel{prop:openassum} العلاقة $\fn{OpenAssum}(z,d)$، التي تصدق
-  إذا كان $z$ عدد غودل لفرض~$!A$ في حالة !!a{undischarged} ضمن
+  إذا وفقط إذا كان $z$ عدد غودل لفرض~$!A$ في حالة !!a{undischarged} ضمن
   الـ!!{derivation}~$\delta$ ذي عدد غودل~$d$، عودية بدائية.
 \end{prop}
 
 \begin{proof}
-  يكون ورود فرض ما في حالة !!{discharged} إذا ورد بالوسم~$n$ في
+  يكون ورود فرض ما في حالة !!{discharged} إذا ورد بالوسم الموجب~$n$ في
   !!{derivation} جزئي من~$\delta$ ينتهي بقاعدة وسم تفريغها~$n$. ولذلك
   تكون $!A$ فرضًا في حالة !!a{undischarged} في~$\delta$ إذا كان أحد وروداتها
   على الأقل بلا !!{discharged} في~$\delta$. ويجب أن نتوخى الحذر: فقد تشتمل

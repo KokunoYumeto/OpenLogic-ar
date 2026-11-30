@@ -8,7 +8,7 @@
 لـ\citet{Montague1961}؛ لاحظ أنها ليست برهانًا \emph{داخل}~$\ZF$،
 بل برهان \emph{عن}~$\ZF$:
 \begin{thm}\ollabel{zfnotfinitely}
-	لا يمكن وضع~$\ZF$ في مسلّمات منتهية. وبصورة أعم: إذا كانت~$\Th{T}$
+	إذا كانت~$\ZF$ متسقة، فلا يمكن وضعها في مسلّمات منتهية. وبصورة أعم: إذا كانت~$\Th{T}$
 	منتهية وكان~$\Th{T} \Proves \ZF$، فإن~$\Th{T}$ غير متسقة.
 	
 	(نقصر أنفسنا هنا ضمنًا على جمل الرتبة الأولى التي رمزها الأولي غير
@@ -19,23 +19,23 @@
 	ثبّت نظرية منتهية~$\Th{T}$ بحيث~$\Th{T} \Proves \ZF$. ومن ثم تثبت
 	$\Th{T}$ الانعكاس، أي~\olref[sth][replacement][ref]{reflectionschema}.
 	ولأن~$\Th{T}$ منتهية، يمكننا إعادة كتابتها اقترانًا واحدًا~$\theta$.
-	وبعكس هذه الصيغة نحصل على
-	$\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$.
+	وبعكس هذه الصيغة فوق المرحلة~$0$ نحصل على
+	$\Th{T} \Proves \exists \beta(\beta>0\land(\theta \liff \theta^{V_\beta}))$.
 	ولما كان من البديهي أن~$\Th{T} \Proves \theta$، نجد أن
-	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$.
+	$\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$.
 	
 	والآن، لتختصر~$\psi(X)$:
 	\[
-		\theta^X \land X\text{ مرحلة} \land (\forall Y \in X)(Y\text{ مرحلة}\lif \lnot \theta^{Y})
+		\theta^X \land X\ne\emptyset \land X\text{ مرحلة} \land (\forall Y \in X)((Y\ne\emptyset\land Y\text{ مرحلة})\lif \lnot \theta^{Y})
 	\]
 	أي، على وجه التقريب: إن~$X$ نموذج مرحلي لـ$\theta$ وأدنى بالنسبة إلى
 	$\in$ من هذه الجهة. وباستحضار
-	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$، ومن الحقائق
+	$\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$، ومن الحقائق
 	الأساسية عن الرتب داخل~$\ZF$، ومن ثم داخل~$\Th{T}$، نحصل على:
 	\begin{equation}
 		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
 	\end{equation}
-	وباستخدام المقترن الأول من~$\psi(X)$، متى كان~$\Th{T} \Proves \sigma$،
+	وباستخدام المقترنين الأولين من~$\psi(X)$، متى كان~$\Th{T} \Proves \sigma$،
 	كان~$\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$. ولذلك، بموجب
 	\eqref{Mpsi}:
 	\begin{align*}
@@ -43,9 +43,9 @@
 	\intertext{وباستخدام هذا، ثم \eqref{Mpsi} مرة أخرى:}
 		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
 	\intertext{ومن ثم، بوجه خاص:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ مرحلة})^M \land (\theta^N)^M))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\ne\emptyset\land N\text{ مرحلة})^M \land (\theta^N)^M))
 	\intertext{وباستدلال أولي عن إطلاق المراحل والرتب:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ مرحلة} \land \theta^N))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\ne\emptyset\land N\text{ مرحلة} \land \theta^N))
 	\end{align*}
 	وهكذا تكون~$\Th{T}$ غير متسقة.\footnote{يتطلب هذا «الاستدلال الأولي»
 	إثبات بعض حقائق الإطلاق المتعلقة بمراحل الهرم ورتبه.}
@@ -61,7 +61,7 @@
 \begin{proof}
 	استخدم~$\theta$ لاقتران جميع مسلّمات~$\Th{T}$ \emph{عدا} مثيلات
 	الفصل (اللامتناهية). وبأن نعرّف~$\psi$ من~$\theta$ كما في
-	\olref{zfnotfinitely}، وعلى أساس المراحل، يمكننا أن نبيّن أن
+	\olref{zfnotfinitely}، لكن بوضع «متعدية ومقتدرة» موضع «مرحلة» في الموضعين، يمكننا أن نبيّن أن
 	$\Th{T} \Proves \exists M \psi(M)$.
 	
 	وكما في~\olref{zfnotfinitely}، يمكننا إثبات المخطط القائل إنه متى
@@ -72,12 +72,14 @@
 	لكن إثبات هذا المخطط يتطلب عملًا أكثر قليلًا مما تطلبه في
 	\olref{zfnotfinitely}. فمثيلات الفصل تنتمي إلى~$\Th{T}$، لكنها ليست
 	من مقترنات~$\theta$. غير أننا نستطيع تجاوز هذه العقبة بإثبات أن
-	$\Th{T} \Proves \forall X(X\text{ مرحلة} \lif \sigma^X)$ لكل مثيل
+	$\Th{T} \Proves \forall X(X\text{ متعدية ومقتدرة} \lif \sigma^X)$ لكل مثيل
 	فصل~$\sigma$. ونترك ذلك للقارئ.
 \end{proof}
 \begin{prob}
 	بيّن أنه لكل مثيل فصل~$\sigma$ يكون:
-	$\Z \Proves \forall X(X\text{ مرحلة} \lif \sigma^X)$.
+	\[
+	\Z \Proves \forall X(X\text{ متعدية ومقتدرة} \lif \sigma^X).
+	\]
 	(استخدمنا هذا المخطط في
 	\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.)
 \end{prob}
@@ -106,6 +108,6 @@
 	%	\[
 	%		S = \Setabs{x \in A}{\phi^{V_\alpha}(x)}
 	%	\]
-	%	Now $S \in V_\alpha$, since $S \subseteq A \in V_\alpha$, and clearly $(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A)$.
+	%	Now $S \in V_\alpha$, since $S \subseteq A \in V_\alpha$, and clearly $(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A))$.
 
 \end{document}

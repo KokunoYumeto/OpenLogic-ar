@@ -126,8 +126,8 @@ $\Gamma^*$ هو ال!!{structure} المعرّفة كما يأتي:
     يتحقق $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ إذا وفقط إذا تحقق،
     لإسناد متغيرات واحد~$s$ على الأقل، $\Sat{M(\Gamma^*)}{!A(x)}[s]$.
     ولما كان $\Domain{M(\Gamma^*)}$ مؤلفًا من الحدود المغلقة
-    في~$\Lang{L}$، فإن هذا يتحقق إذا وفقط إذا وُجد حد مغلق واحد~$t$
-    على الأقل بحيث $s(x) = t$ و$\Sat{M(\Gamma^*)}{!A(x)}[s]$. وبحسب
+    في~$\Lang{L}$، فإن هذا يتحقق إذا وفقط إذا وُجد إسناد متغيرات~$s$
+    وحد مغلق~$t$ بحيث $s(x) = t$ و$\Sat{M(\Gamma^*)}{!A(x)}[s]$. وبحسب
     \olref[fol][syn][ext]{prop:ext-formulas},
     يتحقق $\Sat{M(\Gamma^*)}{!A(x)}[s]$ إذا وفقط إذا تحقق
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$، حيث $s(x) = t$. وبحسب
@@ -139,7 +139,7 @@ $\Gamma^*$ هو ال!!{structure} المعرّفة كما يأتي:
     يتحقق $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ إذا وفقط إذا تحقق
     لكل إسناد متغيرات $s$ أن $\Sat{M(\Gamma^*)}{!A(x)}[s]$. تذكر أن
     $\Domain{M(\Gamma^*)}$ مؤلف من الحدود المغلقة في~$\Lang{L}$؛ ولذلك
-    يكون $s(x) = t$، لكل حد مغلق~$t$، إسناد متغيرات من هذا القبيل،
+    يوجد، لكل حد مغلق~$t$، إسناد متغيرات~$s$ بحيث~$s(x)=t$،
     وتكون $s(x)$، لكل إسناد متغيرات، حدًا مغلقًا ما~$t$. وبحسب
     \olref[fol][syn][ext]{prop:ext-formulas}، يتحقق
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ إذا وفقط إذا تحقق
@@ -234,6 +234,19 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ إذا وفقط إذا
     كان $(!B \lif !C) \in \Gamma^*$ (بحسب
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}).}}}{}
 
+\tagitem{prvIff}{%
+\iftag{probIff}{%
+  \indcase!{!A}{!B \liff !C}{}}{%
+  \indcase{!A}{!B \liff !C}
+    {بحسب القواعد القضوية و
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}، ومع
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} للشرطيتين، يكون
+    $(!B\liff !C)\in\Gamma^*$ إذا وفقط إذا انتمت كل من~$!B$ و$!C$
+    إلى~$\Gamma^*$ أو لم تنتمِ أي منهما إليها. وبفرضي الاستقراء، يكافئ ذلك
+    أن تكون لـ~$!B$ و$!C$ قيمة الصدق نفسها في
+    \iftag{FOL}{$\Struct{M(\Gamma^*)}$}{$\pAssign{v(\Gamma^*)}$}،
+    وهذا هو بالضبط شرط إرضاء~$!B\liff !C$.}}}{}
+
 \iftag{FOL}{%
 \tagitem{prvAll}{%
   \iftag{probAll}{%
@@ -259,7 +272,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ إذا وفقط إذا
 \end{proof}
 
 
-\tagprob[FOL]{probOr,probAnd,probIf,probEx,probAll}
+\tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
 
 \begin{prob}
 أكمل برهان \olref[fol][com][mod]{lem:truth}.
@@ -267,7 +280,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ إذا وفقط إذا
 
 \tagendprob
 
-\tagprob[notFOL]{probOr,probAnd,probIf}
+\tagprob[notFOL]{probOr,probAnd,probIf,probIff}
 
 \begin{prob}
 أكمل برهان \olref[pl][com][mod]{lem:truth}.

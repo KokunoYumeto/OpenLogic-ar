@@ -37,8 +37,10 @@ $\Gamma \Sequent \Delta$ هو
     \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
   \]
 \item إذا انتهى $\pi$ باستدلال له مقدمة واحدة أو مقدمتان، وكانت
-  $\Gamma \Sequent \Delta$ نتيجته، وكانت $\pi_1$ و$\pi_2$ البرهانين
-  الجزئيين المباشرين المنتهيين بمقدمتي الاستدلال الأخير، فإن $\Gn{\pi}$ هو
+  $\Gamma \Sequent \Delta$ نتيجته، وكان $\pi_1$ (ومعه $\pi_2$ في حالة
+  المقدمتين) البرهان الجزئي المباشر (أو البرهانين الجزئيين المباشرين)
+  المنتهي بالمقدمة المقابلة (أو المنتهيين بالمقدمتين المقابلتين) للاستدلال
+  الأخير، فإن $\Gn{\pi}$ هو
   \begin{align*}
     & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ أو}\\ 
     & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k}, 
@@ -74,7 +76,7 @@ $\Gamma \Sequent \Delta$ هو
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\fCenter (!A \land !B) \lif !A$
   \end{prooftree}
-  يكون عدد غودل للتتابع الابتدائي $p_0=\tuple{0,
+  يكون عدد غودل للـ!!{derivation} ذي العقدة الواحدة $p_0=\tuple{0,
     \Gn{!A \Sequent !A}}$. ويكون عدد غودل للـ!!{derivation} المنتهي
     بنتيجة~$\LeftR{\land}$ هو $p_1=
     \tuple{1,p_0,\Gn{!A \land !B \Sequent !A},9}$ ($1$ لأن
@@ -110,6 +112,18 @@ $\Gamma \Sequent \Delta$ هو
 $\Gamma$» علاقة عودية بدائية في عددي غودل لـ$\pi$ و$!A$.
 \end{explain}
 
+هنا يختصر $\fn{SentSeq}(u)$ الشرط
+$\fn{SeqCode}(u)\land\bforall{i<\len{u}}{\fn{Sent}((u)_i)}$.
+ونستعمل أيضًا المحمول العودي البدائي $\fn{Node}(p)$:
+\begin{multline*}
+\fn{SeqCode}(p)\land\fn{Sequent}(\fn{EndSeq}(p))\land{}\\
+[((p)_0=0\land\len{p}=2)\lor
+ ((p)_0=1\land\len{p}=4)\lor{}\\
+ ((p)_0=2\land\len{p}=5)].
+\end{multline*}
+فهو يختبر شكل الصفّ المقرر وتتابعه الختامي؛ أما صحة الاستدلال
+وصحة اشتقاقاته الجزئية فتُختبران على حدة.
+
 \begin{prop}\ollabel{prop:followsby}
   الخاصية $\fn{Correct}(p)$، التي تصدق إذا وفقط إذا كان الاستدلال
   الأخير في !!{derivation}~$\pi$ ذي عدد غودل~$p$ صحيحًا، عودية
@@ -119,16 +133,23 @@ $\Gamma$» علاقة عودية بدائية في عددي غودل لـ$\pi$ �
 \begin{proof}
   يكون $\Gamma \Sequent \Delta$ تتابعًا ابتدائيًا إذا وُجدت
   !!a{sentence}~$!A$ بحيث كان $\Gamma \Sequent \Delta$ هو
-  $!A \Sequent !A$، أو وُجد حد~$t$ بحيث كان $\Gamma \Sequent \Delta$
+  $!A \Sequent !A$، أو وُجد حد مغلق~$t$ بحيث كان $\Gamma \Sequent \Delta$
   هو $\emptyset \Sequent \eq[t][t]$. وبلغة أعداد غودل، تصدق
   $\fn{InitSeq}(s)$ إذا وفقط إذا
   \begin{align*}
   \bexists{x < s}{} (\fn{Sent}(x) & \land
   s = \tuple{\tuple{x},\tuple{x}})
   \lor {}\\
-  \bexists{t<s}{} (\fn{Term}(t) & \land
-  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
+  \bexists{t<s}{} (\fn{ClTerm}(t) & \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}})
+  \iftag{prvTrue}{\\
+  {}\lor s &= \tuple{0,\tuple{\Gn{\ltrue}}}}{}
+  \iftag{prvFalse}{\\
+  {}\lor s &= \tuple{\tuple{\Gn{\lfalse}},0}}{}.
   \end{align*}
+
+  \iftag{prvTrue}{ويُدرج أيضًا التتابع الابتدائي للصدق.}{}
+  \iftag{prvFalse}{ويُدرج أيضًا التتابع الابتدائي للكذب.}{}
 
   وعلينا أيضًا أن نثبت، لكل قاعدة استدلال~$R$، أن العلاقة
   $\fn{FollowsBy}_R(p)$ عودية بدائية؛ وتصدق $\fn{FollowsBy}_R(p)$
@@ -161,7 +182,10 @@ $\Gamma$» علاقة عودية بدائية في عددي غودل لـ$\pi$ �
   $(s)_1=\Gn{\Delta}$. ومن ثم تصدق
   $\fn{FollowsBy}_{\RightR{\land}}(p)$ إذا وفقط إذا
 \begin{align*}
+& \fn{Node}(p)\land\fn{Node}((p)_1)\land\fn{Node}((p)_2)\land{}\\
 & \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
+& \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land
+  \fn{Sent}(a)\land\fn{Sent}(b)\land{}\\
 & \qquad \fn{EndSeq}(p) = 
   \tuple{g, d \concat 
     \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
@@ -185,7 +209,9 @@ $\Gamma \Sequent \Delta,\lexists[x][!A]$، ويكون التتابع الختا�
 لـ$\pi_1$ هو $\Gamma \Sequent \Delta,\Subst{!A}{t}{x}$. ومن ثم، بلغة
 أعداد غودل، تصدق $\fn{FollowsBy}_{\RightR\lexists}(p)$ إذا وفقط إذا
 \begin{align*}
+  & \fn{Node}(p)\land\fn{Node}((p)_1)\land{}\\
   & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
+  & \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land\fn{Frm}(a)\land{}\\
   & \qquad \fn{Var}(x) \land \fn{ClTerm}(t) \land {}\\
   & \qquad \fn{EndSeq}(p) = 
   \tuple{
@@ -201,7 +227,7 @@ $\Gamma \Sequent \Delta,\lexists[x][!A]$، ويكون التتابع الختا�
 \end{align*}
 ثم نعرّف $\fn{Correct}(p)$ بالصيغة
 \begin{multline*}
-  \fn{Sequent}(\fn{EndSeq}(p)) \land {}\\ 
+  \fn{Node}(p) \land {}\\ 
   [(\fn{LastRule}(p) = 1 \land 
   \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
   (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
@@ -230,7 +256,7 @@ $\Gamma \Sequent \Delta,\lexists[x][!A]$، ويكون التتابع الختا�
 
 \begin{prop}
   \ollabel{prop:deriv}
-  العلاقة $\fn{Deriv}(p)$، التي تصدق إذا كان $p$ عدد غودل
+  العلاقة $\fn{Deriv}(p)$، التي تصدق إذا وفقط إذا كان $p$ عدد غودل
   لـ!!{derivation} صحيح~$\pi$، عودية بدائية.
 \end{prop}
 

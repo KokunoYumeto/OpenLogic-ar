@@ -19,8 +19,10 @@ $sourceAuditScript = Join-Path $PSScriptRoot "audit_arabic_notation_profiles.py"
 $profileCheckpointScript = Join-Path $PSScriptRoot "profile_checkpoint.py"
 $msaClosureRebindScript = Join-Path $PSScriptRoot "rebind_msa_closure_manifest.py"
 $closureManifest = Join-Path $releaseRoot "evidence\provenance\openlogic-control\CLOSURE_MANIFEST.csv"
-$msaClosureRebindReceipt = Join-Path $releaseRoot "evidence\provenance\openlogic-control\MSA_CLOSURE_MANIFEST_REBIND_20260930_FORMULA_ANNOTATED.json"
+$msaClosureRebindReceipt = Join-Path $releaseRoot "evidence\provenance\openlogic-control\MSA_CLOSURE_MANIFEST_REBIND_20261130_ENGLISH_SYNC.json"
 $msaSuccessorLedger = Join-Path $releaseRoot "evidence\classical\terminology\SOL6_PROOF_QUANTIFICATION_RECHECK_20260930.json"
+# The English sync of 30 Nov 2026, chained after the OLP-0087 successor (rebind_msa_closure_manifest.py --sync-ledger)
+$msaSyncLedger = Join-Path $releaseRoot "evidence\msa-source-successor-20261130\ENGLISH_SYNC_SUCCESSOR_LEDGER.json"
 $profileMapping = Join-Path $releaseRoot "evidence\notation\PROFILE_MAPPING.json"
 
 $profiles = @(
@@ -58,6 +60,7 @@ foreach ($required in @(
     $closureManifest,
     $msaClosureRebindReceipt,
     $msaSuccessorLedger,
+    $msaSyncLedger,
     $profileMapping
   )) {
   if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
@@ -204,7 +207,8 @@ try {
       --repo $releaseRoot `
       --action verify `
       --receipt $msaClosureRebindReceipt `
-      --successor-ledger $msaSuccessorLedger
+      --successor-ledger $msaSuccessorLedger `
+      --sync-ledger $msaSyncLedger
     if ($LASTEXITCODE -ne 0) { throw "MSA closure-manifest rebind preflight failed" }
 
     # Bind the exact post-font-build source, manifest, drivers and notation
