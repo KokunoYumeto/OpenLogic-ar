@@ -7,6 +7,11 @@
 \providecommand*{\OLNotationProfileEnglishName}{}
 \providecommand*{\OLNotationProfileTechnicalSummary}{}
 
+% Arabic commas can occur inside mathematical \text{...} atoms, whose Latin
+% math font lacks U+060C. Install an explicit Arabic-font fallback before the
+% locale content is read; \char avoids recursive active-token expansion.
+\AtBeginDocument{\begingroup\lccode`\~="060C\lowercase{\endgroup\def~}{\foreignlanguage{arabic}{\char"060C}}\catcode"060C=\active}
+
 \makeatletter
 \edef\OLNotationProfileResolved{\OLNotationProfile}
 \def\OLNotationProfileInternational{international}

@@ -6,15 +6,15 @@
 
 الطبعة المعيارية بالترميز الدولي:
 
-1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf)
-2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex)
-3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip)
+1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf)
+2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex)
+3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip)
 
 الطبعة المعيارية بترميز المشرق:
 
-1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf)
-2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex)
-3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-sync-20261130/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip)
+1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf)
+2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex)
+3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip)
 
 الطبعة العربية التراثية بالرموز والأرقام المشرقية واتجاه الصيغ من اليمين إلى اليسار، المحفوظة من إصدار ٢٨ سبتمبر:
 
@@ -27,6 +27,8 @@
 ## تحديث 30 نوفمبر 2026
 
 نُقلت إلى الطبعتين المعياريتين تغييرات النص الإنجليزي منذ المراجعة التي تُرجمتا عنها: ما عدّله مشروع المنطق المفتوح حتى [المراجعة 2e19d095](https://github.com/OpenLogicProject/OpenLogic/tree/2e19d0957dca5effe1e739efb13018573bbc41ce) (24 نوفمبر 2026)، والتصحيحات المئة والأربعة والخمسون التي اقتُرحت على المشروع في 29 نوفمبر 2026 (طلبات الدمج [451](https://github.com/OpenLogicProject/OpenLogic/pull/451) إلى [460](https://github.com/OpenLogicProject/OpenLogic/pull/460)). الإصدار: [ar-openlogic-english-sync-20261130](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-english-sync-20261130)؛ والسجل الكامل في [`evidence/sync-20261130/`](evidence/sync-20261130/README.md). لم تُبنَ الطبعة التراثية ولا كتب EPUB من جديد في هذا التحديث، فهي على النص السابق. ولم تعد صفحات العنوان تذكر معرّف DOI لسجل Zenodo المحذوف.
+
+الإصدار الثاني [ar-openlogic-english-errata-20261130](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-english-errata-20261130) يصحّح في النص العربي أيضًا ثلاثة أخطاء قديمة في النص الإنجليزي (EN-002 وEN-007 وEN-008) كما صُحّحت في مشروع المنطق المفتوح، ويصلح في البناء عرضين كانا يتجاوزان حافة الصفحة؛ التفصيل في [`evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv`](evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv).
 
 ## التصحيح والمراجعة
 

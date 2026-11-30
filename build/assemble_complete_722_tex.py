@@ -75,6 +75,7 @@ RTL_LINK_REPAIR_SHA256 = (
     "d60f174cebc7479e486bfe76381220883bb21852fe314cb22b69ed3e62429a2f"
 )
 RTL_LINK_REPAIR_SUCCESSORS = frozenset({
+    (55876, "ce1e0d44cbf544b29fbb1bce9976168aa7e1eb3a04eeb38297da0f7b1d2eb365"),  # 30 Nov 2026: after the English-sync admissions (admit_ar_repair.py)
     (53662, "9293d3896c4ddbf0426f98122fa37ebcef19765c96f8c648ff328e6547d0835d"),  # 30 Nov 2026: after the English-sync admissions (admit_ar_repair.py)
     (49234, "21bd8385c0639c462287182d52a224d78e22158ad6d6fbfaaa467c2a8b97fd15"),
     (44601, "8eecc092e1109667c1b49bfa1543e4c130c8dfa15346787cc26e35357bebf86c"),

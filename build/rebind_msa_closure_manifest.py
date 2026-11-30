@@ -38,7 +38,7 @@ PROOF_CLASSICAL_ID = (4876, "594bad6dd0327dcbe88ad702bc95adbbdb6fb56c4aa56e9d7ed
 # The English sync of 30 Nov 2026 (upstream 2e19d095 and the corrections proposed upstream on 29 Nov 2026): one pinned
 # ledger of exact unit transitions, chained after the OLP-0087 successor, whose published bytes are kept beside it.
 SYNC_LEDGER = "evidence/msa-source-successor-20261130/ENGLISH_SYNC_SUCCESSOR_LEDGER.json"
-SYNC_LEDGER_SHA256 = "7ff2dd1ef0cf3ac42cf505f2531083b834ce8b33df83b10be94d31be2024e33c"
+SYNC_LEDGER_SHA256 = "265a5929ff4d0f45be56ee60d40a554b8ce2cd9a3d1c5cfbaaf601cf48ca2f22"
 SYNC_PREDECESSOR_0087 = "evidence/msa-source-successor-20261130/predecessors/first-order-logic/natural-deduction/quantifier-rules.tex"
 
 

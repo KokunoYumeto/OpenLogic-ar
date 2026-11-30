@@ -1215,5 +1215,33 @@ AUDITED_MSA_READER_PAGES["A6011BC295BC3C1CDF529DB8D62A47E3A2D1CCE65285B3CE72211F
 AUDITED_MSA_SUPPLEMENT_INPUTS["E7A222E31E709E534AA387EA8C363992245F5C96BC431CC46E8D645645E56377"] = {"layout": "msa-machrek-english-sync-20261130", "pages": 151, "expected_count": 0}
 
 
+# 30 Nov 2026, English sync (admit_ar_repair.py; Claude Opus 5.5, Anthropic, effort max): exact inputs of this
+# release, each admitted by SHA-256 after a full scan of its malformed rectangles (no unknown width, direction
+# or action); the counts are this release's, not a general override.
+AUDITED_MSA_READER_INPUTS["122E34C680B3C67F1DFA3C573875DFEC287527F7684EAD3DA2FF3D6C0329AAA2"] = "msa-international-english-sync-20261130"
+AUDITED_MSA_READER_COUNTS["122E34C680B3C67F1DFA3C573875DFEC287527F7684EAD3DA2FF3D6C0329AAA2"] = 120
+AUDITED_MSA_READER_PAGES["122E34C680B3C67F1DFA3C573875DFEC287527F7684EAD3DA2FF3D6C0329AAA2"] = 1026
+
+
+# 30 Nov 2026, English sync (admit_ar_repair.py; Claude Opus 5.5, Anthropic, effort max): exact inputs of this
+# release, each admitted by SHA-256 after a full scan of its malformed rectangles (no unknown width, direction
+# or action); the counts are this release's, not a general override.
+AUDITED_MSA_SUPPLEMENT_INPUTS["C7A6F806306BFD2A7B4F91F5FD69704E8841D763F22C126EDB610FB3C839D119"] = {"layout": "msa-international-english-sync-20261130", "pages": 151, "expected_count": 0}
+
+
+# 30 Nov 2026, English sync (admit_ar_repair.py; Claude Opus 5.5, Anthropic, effort max): exact inputs of this
+# release, each admitted by SHA-256 after a full scan of its malformed rectangles (no unknown width, direction
+# or action); the counts are this release's, not a general override.
+AUDITED_MSA_READER_INPUTS["365DBB1DCBAC8035886BC84B9FC3C7C63C65DBC51EFEAEC3BF1F7EE87D91265F"] = "msa-machrek-english-sync-20261130"
+AUDITED_MSA_READER_COUNTS["365DBB1DCBAC8035886BC84B9FC3C7C63C65DBC51EFEAEC3BF1F7EE87D91265F"] = 120
+AUDITED_MSA_READER_PAGES["365DBB1DCBAC8035886BC84B9FC3C7C63C65DBC51EFEAEC3BF1F7EE87D91265F"] = 1027
+
+
+# 30 Nov 2026, English sync (admit_ar_repair.py; Claude Opus 5.5, Anthropic, effort max): exact inputs of this
+# release, each admitted by SHA-256 after a full scan of its malformed rectangles (no unknown width, direction
+# or action); the counts are this release's, not a general override.
+AUDITED_MSA_SUPPLEMENT_INPUTS["5694914E33E6EF0E1AD7ADB8D09809BADA6B3A9D57A392E6A761BA4B592693B8"] = {"layout": "msa-machrek-english-sync-20261130", "pages": 151, "expected_count": 0}
+
+
 if __name__ == "__main__":
     raise SystemExit(main())
