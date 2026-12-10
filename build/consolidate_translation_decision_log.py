@@ -253,7 +253,7 @@ def main() -> int:
         "",
         "Open EXPERT_REVIEW_QUEUE_WORKING.json for focused questions, DECISIONS_WORKING.json for the full current decision records, and COVERAGE_WORKING.json for every unit's reviewed/pending state. Corrections should cite a decision ID, mathematical sense, proposed wording and supporting source when available.",
         "",
-        "Public review surfaces: [GitHub terminology directory](https://github.com/KokunoYumeto/OpenLogic-ar/tree/main/evidence/classical/terminology), [GitHub issue form](https://github.com/KokunoYumeto/OpenLogic-ar/issues/new), and the stable [Zenodo concept DOI](https://doi.org/10.5281/zenodo.21921850). The DOI always resolves to the latest published snapshot in the existing Arabic-edition lineage.",
+        "Public review surfaces: [GitHub terminology directory](https://github.com/KokunoYumeto/OpenLogic-ar/tree/main/evidence/classical/terminology), [GitHub issue form](https://github.com/KokunoYumeto/OpenLogic-ar/issues/new), and the stable. The DOI always resolves to the latest published snapshot in the existing Arabic-edition lineage.",
         "",
         "## Recorded decisions",
         "",

@@ -557,7 +557,7 @@ $buildReceipt = [ordered]@{
     FormulaDirection = "RTL"
     SourceTokenOrder = "unchanged"
   }
-  StableConceptDOI = "10.5281/zenodo.21921850"
+  StableConceptDOI = ""
   OutputDirectory = $resolvedFinal
   WorkingDirectory = $resolvedWork
   Convergence = $convergence

@@ -28,7 +28,7 @@ sys.path.insert(0, str(TRANSPORT_ROOT))
 from publish_checked_supplement import authenticated, call, save  # noqa: E402
 
 
-API = "https://zenodo.org/api"
+API = ""
 RDM = "application/vnd.inveniordm.v1+json"
 PREVIOUS = 22951266
 CONCEPT = 21921850
@@ -156,7 +156,7 @@ def metadata_for(draft: dict) -> dict:
             'على رد بشري.</p></div>'
         ),
         related_identifiers=[
-            {"identifier": f"10.5281/zenodo.{CONCEPT}",
+            {"identifier": f"",
              "relation": "isVersionOf", "scheme": "doi"},
             {"identifier": release.GITHUB,
              "relation": "isIdenticalTo", "scheme": "url"},
@@ -351,7 +351,7 @@ def verify() -> None:
         "schema": "openlogic-classical-zenodo-readback-v1",
         "status": "PASS_ANONYMOUS_EXACT_ZENODO_READBACK",
         "record_id": state["draft_id"], "concept": CONCEPT,
-        "doi": "10.5281/zenodo." + str(state["draft_id"]),
+        "doi": "" + str(state["draft_id"]),
         "default_preview": PREVIEW,
         "inherited_files_unchanged": len(state["inherited"]),
         "inherited_files": inherited_results,

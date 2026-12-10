@@ -15,8 +15,8 @@ $completeDriver = Join-Path $localeRoot $completeDriverName
 $supplementDriver = Join-Path $localeRoot $supplementDriverName
 $completeJob = [IO.Path]::GetFileNameWithoutExtension($completeDriverName)
 $supplementJob = [IO.Path]::GetFileNameWithoutExtension($supplementDriverName)
-$expectedVersionDoi = "10.5281/zenodo.21987686"
-$obsoleteVersionDoi = "10.5281/zenodo." + "21921851"
+$expectedVersionDoi = ""
+$obsoleteVersionDoi = "" + "21921851"
 $expectedCompletePages = 819
 $expectedSupplementPages = 123
 

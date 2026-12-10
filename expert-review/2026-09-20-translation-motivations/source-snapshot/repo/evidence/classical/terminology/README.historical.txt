@@ -106,7 +106,7 @@ not rewritten to pretend this new log existed at their build time.
 - Corrections or supporting citations may be proposed through a repository
   issue or pull request: <https://github.com/KokunoYumeto/OpenLogic-ar/issues/new>
 - Stable preservation lineage:
-  <https://doi.org/10.5281/zenodo.21921850>
+  
 
 The Zenodo concept DOI resolves to the newest published snapshot. Reviewers
 should cite a stable `decision_id`; later snapshots preserve supersession links
