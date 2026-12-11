@@ -1,49 +1,69 @@
-# نص المنطق المفتوح — الطبعات العربية الثلاث
+# Open Logic — العربية التراثية
 
-يتيح هذا المستودع محتوى «مشروع المنطق المفتوح» المثبت في ثلاث طبعات عربية كاملة. تضم كل طبعة جميع وحدات المصدر البالغ عددها ٧٢٢: مسار الكتاب الاعتيادي ذو ٦٤٢ وحدة، والوحدات الثمانون الأخرى في قسم تقني داخل القارئ نفسه. لا يحتاج ملف PDF الكامل إلى ملف مرافق للقراءة.
+<!-- olp-release:begin -->
+## الإصدار الحالي / Current release: [`ar-classical-olp-0722-a699128f-20261211`](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-classical-olp-0722-a699128f-20261211)
 
-## القراءة والمصادر
+- `00-open-logic-ar-classical-a699128f.pdf` — القارئ الكامل بالصياغة العربية التراثية والترميز الشرقي / complete Classical Arabic reader, Eastern Arabic RTL notation (`latexmk open-logic-complete` → `open-logic-complete-ar-classical.pdf`)
+- `01-open-logic-ar-classical-source-a699128f.zip` — حزمة المصادر الكاملة لهذا الإصدار (`OpenLogic/locale/ar-classical` على الفرع `ar-classical`) / this release's complete editable source repository (`OpenLogic/locale/ar-classical` layout on branch `ar-classical`)
+- `SHA256SUMS.txt` — قيم SHA-256 / SHA-256 checksums
 
-الطبعة المعيارية بالترميز الدولي:
+تبقى ملفات الإصدار السابق [`ar-openlogic-epubs-classical-20261201`](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201)، بما فيها كتاب EPUB التراثي (722 وحدة على نص 1 ديسمبر / `2e19d095`)، متاحةً في ذلك الإصدار. The files of the earlier release [`ar-openlogic-epubs-classical-20261201`](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201), including the Classical Arabic EPUB (722 units, 1 Dec 2026 / `2e19d095` text), remain available in that release.
+<!-- olp-release:end -->
 
-1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/00_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.pdf)
-2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/01_OPENLOGIC_ar_R3_MSA_INTERNATIONAL.tex)
-3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/02_OPENLOGIC_ar_R3_MSA_INTERNATIONAL_SOURCES.zip)
 
-الطبعة المعيارية بترميز المشرق:
+## الإعداد والبناء والتصحيح
 
-1. [القارئ الكامل المصحح — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/03_OPENLOGIC_ar_R3_MSA_MACHREK.pdf)
-2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/04_OPENLOGIC_ar_R3_MSA_MACHREK.tex)
-3. [حزمة المصدر الدقيق مع الخطوط والصور والمراجع وبرامج البناء](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-english-errata-20261130/05_OPENLOGIC_ar_R3_MSA_MACHREK_SOURCES.zip)
+هذه النسخة العربية التراثية من مشروع المنطق المفتوح (Open Logic Project) مترجمة بالذكاء الاصطناعي من النص الإنجليزي المعتمد عند المراجعة `a699128f` (`722/722` وحدة)؛ لا يُدَّعى إخضاع هذه النسخة لمراجعة بشرية مستقلة أو مراجعة من ناطق أصلي. تحمل هذه النسخة 603 تصحيحات مقترحة على النص الإنجليزي لا تزال قيد المراجعة في الأصل، وهي مُدرجة في `PROPOSED_CORRECTIONS_CARRIED.tsv`.
 
-الطبعة العربية التراثية بالرموز والأرقام المشرقية واتجاه الصيغ من اليمين إلى اليسار، على نص ٣٠ نوفمبر:
+استنسخ هذا المستودع في `locale/ar-classical` داخل `OpenLogic`. تُنشئ الأوامر الآتية النص التام ونسخة التنقيح وفصلًا مفردًا. ولتصحيح ملفات `content/` أرسل طلب دمج. وراجع `TERMS.tsv` في المصطلحات، أو افتح مسألة بعنوان «ينبغي أن يُترجم المصطلح X بلفظ Y».
 
-1. [القارئ الكامل — PDF](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-01_OPENLOGIC_ar_R3_READER.pdf)
-2. [ملف لاتخ التراكمي الكامل](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-02_OPENLOGIC_ar_R3_CUMULATIVE.tex)
-3. [حزمة المصدر الدقيقة](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/00-CLASSICAL-03_OPENLOGIC_ar_R3_SOURCES.zip)
+```sh
+latexmk open-logic-complete
+latexmk open-logic-debug
+cd content/sets-functions-relations/sets
+latexmk -lualatex sets
+latexmk -lualatex basics
+```
 
-المعياريتان لهما المتن والصيغ المصدرية نفسها. تظهر أرقام الرياضيات الدولية بالأشكال `0–9`، وفي المشرق بالأشكال `٠–٩`، مع بقاء الصيغ من اليسار إلى اليمين. أما التراثية فلها إعادة صياغة عربية مستقلة وعرض رياضي من اليمين إلى اليسار؛ لا تعني هذه التسمية أن عالمًا تراثيًا كتب النص الحديث.
 
-الكتب الإلكترونية (EPUB 3) على نص ٣٠ نوفمبر: [الدولي](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/22_OpenLogic-Arabic-Complete-722-international.epub)، [المشرق](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/25_OpenLogic-Arabic-Complete-722-machrek.epub)، [التراثي](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/28_OpenLogic-Arabic-Complete-722-classical.epub)، و[مصادرها القابلة للتحرير وسجلات فحصها](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-openlogic-epubs-classical-20261201/29_OPENLOGIC_ar_R3_COMPLETE_EPUB_SOURCE_AND_QA_20261201.zip). الإصدار [ar-openlogic-epubs-classical-20261201](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201) يضم كل ملفات الطبعات الثلاث، وسجله في [`evidence/epubs-classical-20261201/`](evidence/epubs-classical-20261201/README.md).
+# Open Logic — Classical Arabic
 
-## تحديث 30 نوفمبر 2026
+Clone upstream OpenLogic, then clone this repository as `OpenLogic/locale/ar-classical`. Start the following commands in `locale/ar-classical`. The root `latexmkrc` selects `lualatex`; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in `BUILD.md`.
 
-نُقلت إلى الطبعتين المعياريتين تغييرات النص الإنجليزي منذ المراجعة التي تُرجمتا عنها: ما عدّله مشروع المنطق المفتوح حتى [المراجعة 2e19d095](https://github.com/OpenLogicProject/OpenLogic/tree/2e19d0957dca5effe1e739efb13018573bbc41ce) (24 نوفمبر 2026)، والتصحيحات المئة والأربعة والخمسون التي اقتُرحت على المشروع في 29 نوفمبر 2026 (طلبات الدمج [451](https://github.com/OpenLogicProject/OpenLogic/pull/451) إلى [460](https://github.com/OpenLogicProject/OpenLogic/pull/460)). الإصدار: [ar-openlogic-english-sync-20261130](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-english-sync-20261130)؛ والسجل الكامل في [`evidence/sync-20261130/`](evidence/sync-20261130/README.md). بُنيت الطبعة التراثية وكتب EPUB الثلاثة على هذا النص في إصدار 1 ديسمبر 2026.
+```sh
+latexmk open-logic-complete
+latexmk open-logic-debug
+cd content/sets-functions-relations/sets
+latexmk -lualatex sets
+latexmk -lualatex basics
+```
 
-الإصدار الثاني [ar-openlogic-english-errata-20261130](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-english-errata-20261130) يصحّح في النص العربي أيضًا ثلاثة أخطاء قديمة في النص الإنجليزي (EN-002 وEN-007 وEN-008) كما صُحّحت في مشروع المنطق المفتوح، ويصلح في البناء عرضين كانا يتجاوزان حافة الصفحة؛ التفصيل في [`evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv`](evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv).
+Use the corresponding filename for any part, chapter, or standalone section. The files in `include/` are templates loaded by content files.
 
-## التصحيح والمراجعة
+Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. This release is synchronized to the accepted upstream English baseline `a699128f` (`722/722` units). This edition carries 603 proposed corrections to the English text that are still pending upstream review, listed in `PROPOSED_CORRECTIONS_CARRIED.tsv`.
 
-تتضمن ملفات PDF المعيارية الحالية تصحيحي قواعد المكممات: استثناء الفرض المؤقت الذي يسقطه حذف الوجودي، وإغلاق حد الاستبدال. عُرّبت وصلات الإحالات ولفظ بنودها. وأعيد بناء PDF التراثية على نص ٣٠ نوفمبر في إصدار ١ ديسمبر ٢٠٢٦. لكل ملف قراءة مصدره الدقيق الخاص؛ لا يُقدم مصدر طبعة أو تاريخ آخر بوصفه مصدر ذلك الملف.
+The original credits and licenses remain in this repository. This Classical Arabic edition is AI-translated by GPT-5.6 Sol, GPT-6 Sol, and GPT-6 Astra (OpenAI Codex), at reasoning effort ultra, from the upstream Open Logic Project English text, synchronized to commit `a699128f`; layout migration and documentation by GPT-6 Astra (ChatGPT Pro mode); `a699128f` synchronization, LuaLaTeX RTL typography fixes, audit, and release packaging by Gemini 4 Neon (Google) at extra high effort; coordination and review by Claude Opus 5.5 (Anthropic) at effort max. No independent human or native-speaker review is claimed.
 
-[ابدأ مراجعة الاختيارات هنا](expert-review/2026-09-26-final-page-review/INDEX_AR.md)، ثم [ابحث في القائمة الكاملة ذات الصفحات القصيرة](expert-review/2026-09-26-final-page-review/DIRECTORY_READABLE_AR.md). يحفظ الدليل جميع القرارات المسجلة الـ١٠٩٥ ووقوعاتها وأسبابها وحدود شواهدها وأسئلة المراجع. اكتمال السجل لا يعني أن كل اختيار صائب أو أن إعادة فحص عمل GPT-6 Sol كله قد انتهت. كل اختيار مفتوح للتصحيح، ولا تنتظر عملية الإنتاج موافقة بشرية.
+## Provenance and earlier instructions
 
-كتب EPUB السابقة (نص سبتمبر، بتصحيحي قواعد المكممات) ومصادرها باقية في [إصدارها](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-olp-0722-epub-quantifier-corrections-20260930).
+The supplied release instructions and credits are preserved byte for byte:
 
-## المنشأ والحدود
+- [README_BUILD_AR.md](edition/README.original.md)
 
-المؤلف الأصلي: Open Logic Project، ورخصة الأصل CC BY 4.0. الترجمة والصياغة الموروثتان: OpenAI Codex — GPT-5.6 Sol، جهد Ultra. التعليلات والفهرسة اللاحقة وإكمال EPUB السابق: OpenAI Codex — GPT-6 Sol، جهد Ultra. التصحيح المحدد والمقابلة الجديدة وإعادة بناء القارئين المعياريين ونقل تصحيحيهما إلى EPUB والتحقق منهما: OpenAI Codex — GPT-6.1 Sol، جهد Ultra. لإصلاح أسماء الدوال وخرائط Unicode في التراثية نسبه التفصيلية إلى GPT-6 Astra وGPT-6 Sol، كلاهما بجهد Ultra، في وصف إصدارها؛ لا تنسب هذه الأعمال إلى محرر بشري. نقل تغييرات النص الإنجليزي في 30 نوفمبر 2026: GPT-6.0 Astra (OpenAI)، وضع ChatGPT Pro؛ والدمج والبناء والتحقق: Claude Opus 5.5 (Anthropic)، جهد max. تحديث كتب EPUB الثلاثة وبناء التراثية على نص 30 نوفمبر: GPT-6 Astra Pro (OpenAI)، وضع ChatGPT Pro؛ واتجاه الأسماء اللاتينية في EPUB التراثي والنشر: Claude Opus 5.5 (Anthropic)، جهد max.
+The commands above use the current common layout. Historical release and packaging commands remain in those linked originals.
 
-لم تقع مراجعة بشرية شاملة. ملفات PDF ثابتة التخطيط وليست شهادة توافق PDF/UA؛ كتب EPUB تخضع لاختبارات بنيتها وروابطها دون ادعاء اختبار كل جهاز قراءة. صفحات الفهرس الموروثة مرتبطة بالنسخ المحددة في بطاقاتها، لا بقياس جديد لكل صفحة من قارئ أعيد بناؤه.
+[Contribution guide](CONTRIBUTING.md) · [Terminology](TERMS.tsv) · [Source status](STATUS.tsv) · [Carried proposed corrections](PROPOSED_CORRECTIONS_CARRIED.tsv) · [Exact migration record](README_MIGRATION.json)
 
-[الفهرس المركزي للترجمات](https://github.com/KokunoYumeto/OpenLogic-translations). تبقى جميع الإصدارات السابقة ومصادرها وروابطها العامة متاحة.
+[LICENSE.md](LICENSE.md)
+
+[Earlier migrated README, preserved exactly](edition/README.before-instruction-migration.md)
+
+New documentation: CC BY 4.0.
+
+
+## ملفات الناتج / Output filenames (26.12)
+
+- `open-logic-complete-ar-classical.pdf`
+- `open-logic-debug-ar-classical.pdf`
+
+The source filenames stay unchanged. `latexmk` writes `<source>-ar-classical.pdf`, including commands run in `content/`. The matching auxiliary files use the same suffix. Each driver supplies its original basename as `\oljobname`, so the complete-text tags are loaded.

@@ -1,0 +1,10 @@
+% Bounded reader page remedies; new code MIT.
+
+% The seven exact frames contain two short negation groups and five
+% taller binary-rule groups. Start those five groups on a new page.
+\newcount\OLPClassicalFrameCount
+\BeforeBeginEnvironment{defish}{%
+ \ifboolexpr{test {\ifdefstring{\theolpart}{mvl}} and test {\ifdefstring{\theolchapter}{seq}} and test {\ifdefstring{\theolsection}{prl}}}{%
+  \global\advance\OLPClassicalFrameCount by1\relax
+  \ifnum\OLPClassicalFrameCount>2\par\clearpage\fi}{}%
+}

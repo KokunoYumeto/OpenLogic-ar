@@ -54,33 +54,17 @@ TEX_OPTIONS = (
     "-synctex=1",
     "-output-directory=<isolated-work-directory>",
 )
-# 30 Nov 2026: the aggregates of this release were made by Claude Opus 5.5 (Anthropic), effort max, with this tool
-# (written by OpenAI Codex, GPT-6.1 Sol, Ultra effort); the Arabic text of the English changes of 30 Nov 2026 is
-# by GPT-6.0 Astra (OpenAI), ChatGPT Pro mode.
-AI_AGENT = "Anthropic Claude"
-AI_MODEL = "Claude Opus 5.5"
-AI_EFFORT = "max"
-AI_AGGREGATION_DISCLOSURE = "Claude Opus 5.5 (Anthropic), effort max"
-AI_SYNC_DISCLOSURE = "GPT-6.0 Astra (OpenAI), ChatGPT Pro mode"
-AI_DISCLOSURE = "OpenAI Codex — GPT-6.1 Sol, Ultra effort"
-AI_REPAIR_DISCLOSURE = "OpenAI Codex — GPT-6 Astra, Ultra effort"
-AI_PREVIOUS_LAYOUT_DISCLOSURE = "OpenAI Codex — GPT-6 Sol, Ultra effort"
-AI_PREVIOUS_NAMED_DISCLOSURE = "OpenAI Codex — GPT-6 Sol, Ultra effort"
-AI_INHERITED_DISCLOSURE = "OpenAI Codex — GPT-5.6 Sol, Ultra effort"
+AI_AGENT = "ChatGPT Pro mode"
+AI_MODEL = "GPT-6 Astra Pro (OpenAI)"
+AI_EFFORT = "not separately exposed"
+AI_DISCLOSURE = "GPT-6 Astra Pro (OpenAI); ChatGPT Pro mode; effort not separately exposed"
 RTL_LINK_REPAIR_RELATIVE = "build/repair_rtl_link_rects_letter_ar.py"
 RTL_LINK_REPAIR_CORE_RELATIVE = "build/repair_rtl_link_rects_ar.py"
 COMPLETE_ASSEMBLER_RELATIVE = "build/assemble_complete_722_reader.py"
-RTL_LINK_REPAIR_BYTES = 42_964
+RTL_LINK_REPAIR_BYTES = 35_120
 RTL_LINK_REPAIR_SHA256 = (
-    "d60f174cebc7479e486bfe76381220883bb21852fe314cb22b69ed3e62429a2f"
+    "e1859e2b104f8a0db448b7c412582c4358bbde3fd8ab773ca3cf45ab89bf5fb3"
 )
-RTL_LINK_REPAIR_SUCCESSORS = frozenset({
-    (55876, "ce1e0d44cbf544b29fbb1bce9976168aa7e1eb3a04eeb38297da0f7b1d2eb365"),  # 30 Nov 2026: after the English-sync admissions (admit_ar_repair.py)
-    (53662, "9293d3896c4ddbf0426f98122fa37ebcef19765c96f8c648ff328e6547d0835d"),  # 30 Nov 2026: after the English-sync admissions (admit_ar_repair.py)
-    (49234, "21bd8385c0639c462287182d52a224d78e22158ad6d6fbfaaa467c2a8b97fd15"),
-    (44601, "8eecc092e1109667c1b49bfa1543e4c130c8dfa15346787cc26e35357bebf86c"),
-    (44900, "0da499b3f9d0c46138f4ed8f10bf2bd49683da84cf70f4f1652ad9c17dfc8609"),
-})
 FINAL_READBACK_HOOK_STAGES = (
     "before-open-output",
     "after-open-output",
@@ -102,7 +86,7 @@ CLASSICAL_SHARED_AR_SUPPORT = frozenset(
     }
 )
 CLASSICAL_SHARED_XITS_PREFIX = "source/locale/ar/fonts/vendor/xits-1.302/"
-SCHEHERAZADE_FONT_PREFIX = "00_control/fonts/scheherazade-2.100/"
+SCHEHERAZADE_FONT_PREFIX = "fonts/scheherazade-2.100/"
 
 
 ROLE_CONFIG: dict[str, dict[str, Any]] = {
@@ -155,8 +139,8 @@ ROLE_CONFIG: dict[str, dict[str, Any]] = {
     "classical-eastern-rtl": {
         "profile": "classical",
         "source_field": "classical",
-        "compiled_prefix": "source/locale/ar-classical-presentation/content/",
-        "authoritative_prefix": "source/locale/ar-classical/content/",
+        "compiled_prefix": "content/",
+        "authoritative_prefix": "content/",
         "reader_master": (
             "source/locale/ar-classical/"
             "open-logic-complete-ar-classical-eastern-rtl.tex"
@@ -175,8 +159,8 @@ ROLE_CONFIG: dict[str, dict[str, Any]] = {
         ),
         "assembler": "build/assemble_classical_722_reader.py",
         "assembler_profile_argument": None,
-        "build_driver": "build/BUILD_CLASSICAL_ARABIC_EASTERN_RTL.ps1",
-        "build_inner": "build/BUILD_CLASSICAL_ARABIC_EASTERN_RTL_INNER.ps1",
+        "build_driver": "build/BUILD_CLASSICAL_PORTABLE_20261130.py",
+        "build_inner": "build/run_lualatex_20261130.py",
         "reader_passes": "initial LuaLaTeX, BibTeX, convergence passes 2..7",
         "closure_passes": "convergence passes 1..6",
         "arabic_label": "الصياغة العربية التراثية بالترميز الشرقي والعرض اليميني",
@@ -307,7 +291,7 @@ def _dependency_scope(role: str, relative: str) -> str | None:
     elif role == "classical-eastern-rtl":
         if relative.startswith("source/locale/ar-classical-presentation/"):
             return "profile-classical-presentation"
-        if relative.startswith("source/locale/ar-classical/content/"):
+        if relative.startswith("content/"):
             return None
         if relative.startswith("source/locale/ar-classical/"):
             return "profile-classical-entrypoint"
@@ -790,7 +774,7 @@ def load_presentation_mapping(
         source, _ = registry.capture_recorded(
             row.get("source"),
             f"Classical mapping {identifier} authoritative source",
-            required_prefix="source/locale/ar-classical/content/",
+            required_prefix="content/",
         )
         if not _descriptor_equal(source, reconciliation["authoritative"]):
             raise AggregateError(
@@ -799,7 +783,7 @@ def load_presentation_mapping(
         presentation, _ = registry.capture_recorded(
             row.get("presentation"),
             f"Classical mapping {identifier} compiled presentation",
-            required_prefix="source/locale/ar-classical-presentation/content/",
+            required_prefix="content/",
         )
         expected_path = (
             "source/locale/ar-classical-presentation/"
@@ -1150,15 +1134,8 @@ def _header(
         "% تتطلب إعادة PDF الدقيقة مهمتي LuaLaTeX مستقلتين وفق الخيارات والتبعيات الموثقة في إيصال JSON،",
         f"% ثم إصلاح مستطيلات روابط كل مكوّن إلزاميا بالبرنامج المثبت: {rtl_link_repair_path}،",
         f"% ثم تجميع ملفي PDF المُصلحين ببرنامج Python/pypdf المثبت: {assembler_path}.",
-        f"% الترجمة والتصحيحات السابقة الموثقة في المصدر الموروث: {AI_INHERITED_DISCLOSURE}.",
-        *(
-            [f"% تصحيحا تنسيق OLP-0310 وOLP-0658 في الطبعة التراثية: {AI_PREVIOUS_LAYOUT_DISCLOSURE}.",
-             f"% تصحيح اتجاه أسماء الدوال اللاتينية وخرائط Unicode: {AI_REPAIR_DISCLOSURE}.",
-             f"% تصحيح اتجاه أسماء النظريات والأنساق وقاعدة القطع ورمز القيمة: {AI_PREVIOUS_NAMED_DISCLOSURE}."]
-            if role == "classical-eastern-rtl" else []
-        ),
-        f"% تغييرات النص الإنجليزي في 30 نوفمبر 2026 منقولة إلى النص العربي: {AI_SYNC_DISCLOSURE}.",
-        f"% تجميع لاتخ الأرشيفي والتحقق الحتمي من الهوية والتغطية (30 نوفمبر 2026): {AI_AGGREGATION_DISCLOSURE}، ببرنامج كتبه {AI_DISCLOSURE}.",
+        "% بيان الذكاء الاصطناعي: أنشأ هذا التجميع والتحقق وسجل إعادة الإنتاج",
+        f"% {AI_DISCLOSURE}؛ والعمل المنجز هو تجميع لاتخ الأرشيفي والتحقق الحتمي من الهوية والتغطية.",
         "% لا يعني هذا البيان مراجعة بشرية أو تأليفا بشريا غير موثق.",
         "% يحوي ملف JSON المصاحب الهويات والتجزئة والمديات البايتية وطريق إعادة الإنتاج الملزم.",
         "% OPENLOGIC-ARCHIVAL-IDENTITY " + identity_json,
@@ -1539,6 +1516,12 @@ def _commit_pair_exclusive(
 ) -> dict[str, Any]:
     """Commit two files without replacing any path that appears concurrently."""
 
+    if os.name != "nt":
+        return _commit_pair_posix_successor(
+            output, aggregate_bytes, receipt, receipt_bytes, precommit,
+            final_readback_hook,
+        )
+
     output_temp = _write_exclusive_temp(output.parent, output.name, aggregate_bytes)
     receipt_temp: ExclusiveTemp | None = None
     output_linked = False
@@ -1656,6 +1639,86 @@ def _commit_pair_exclusive(
             ) from cleanup_errors[0]
 
 
+def _commit_pair_posix_successor(
+    output: Path, aggregate_bytes: bytes, receipt: Path, receipt_bytes: bytes,
+    precommit: Callable[[], None],
+    final_readback_hook: Callable[[str, Path, Path], None] | None,
+) -> dict[str, Any]:
+    """Explicit Linux execution successor; no Windows share-denial claim.
+
+    Creation is O_EXCL and never replaces an existing pathname. Both final
+    descriptors stay open and locked through repeated inode/path and byte
+    readback. Failed creations/readbacks are retained, never deleted by name.
+    The advisory lock is a cooperative process guard, not mandatory Windows
+    non-delete-share semantics. All source and aggregate validations above
+    remain the same fail-closed checks.
+    """
+    import fcntl
+    descriptors: list[tuple[Path, int, tuple[int, int], bytes]] = []
+
+    def check_all() -> None:
+        for path, fd, pinned, expected in descriptors:
+            fst = os.fstat(fd)
+            pst = os.stat(path, follow_symlinks=False)
+            if (fst.st_dev, fst.st_ino) != pinned or (pst.st_dev, pst.st_ino) != pinned:
+                raise AggregateError("POSIX final pathname/descriptor identity changed")
+            if fst.st_nlink != 1 or pst.st_nlink != 1:
+                raise AggregateError("POSIX final acquired a second hardlink")
+            if _read_open_descriptor(fd) != expected:
+                raise AggregateError("POSIX final readback differs from generated bytes")
+
+    def hook(stage: str) -> None:
+        if final_readback_hook is not None:
+            final_readback_hook(stage, output, receipt)
+        check_all()
+
+    lock_path = output.parent / ".openlogic-aggregate-commit-20261130.lock"
+    with lock_path.open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            precommit()
+            for path, data, label in (
+                (output, aggregate_bytes, "output"),
+                (receipt, receipt_bytes, "receipt"),
+            ):
+                hook("before-open-" + label)
+                flags = os.O_RDWR | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+                fd = os.open(path, flags, 0o600)
+                fcntl.flock(fd, fcntl.LOCK_EX)
+                st = os.fstat(fd)
+                pinned = (st.st_dev, st.st_ino)
+                descriptors.append((path, fd, pinned, data))
+                view = memoryview(data)
+                while view:
+                    count = os.write(fd, view)
+                    if count <= 0:
+                        raise AggregateError("POSIX exclusive write made no progress")
+                    view = view[count:]
+                os.fsync(fd)
+                os.fchmod(fd, 0o444)
+                hook("after-open-" + label)
+            hook("after-read-output")
+            hook("after-read-receipt")
+            precommit()
+            hook("before-return")
+            for parent in {output.parent, receipt.parent}:
+                directory = os.open(parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+                try:
+                    os.fsync(directory)
+                finally:
+                    os.close(directory)
+            check_all()
+            return {
+                "aggregate": {"file": output.name, "bytes": len(aggregate_bytes), "sha256": sha256_bytes(aggregate_bytes)},
+                "receipt": {"file": receipt.name, "bytes": len(receipt_bytes), "sha256": sha256_bytes(receipt_bytes)},
+            }
+        except FileExistsError as error:
+            raise AggregateError("POSIX exclusive pair target already exists; no overwrite; any partial newly created pair retained") from error
+        finally:
+            for _, fd, _, _ in reversed(descriptors):
+                os.close(fd)
+
+
 def _validate_output_identity(path: Path, label: str, suffix: str) -> None:
     if path.suffix.lower() != suffix:
         raise AggregateError(f"{label} must use the {suffix} suffix")
@@ -1731,8 +1794,9 @@ def assemble(
         "mandatory RTL link-rectangle repair",
     )
     rtl_link_repair = rtl_link_repair_closure[0]
-    if (rtl_link_repair["bytes"], rtl_link_repair["sha256"]) not in (
-        {(RTL_LINK_REPAIR_BYTES, RTL_LINK_REPAIR_SHA256)} | RTL_LINK_REPAIR_SUCCESSORS
+    if (
+        rtl_link_repair["bytes"] != RTL_LINK_REPAIR_BYTES
+        or rtl_link_repair["sha256"] != RTL_LINK_REPAIR_SHA256
     ):
         raise AggregateError("mandatory RTL link repair identity is not accepted")
     if RTL_LINK_REPAIR_CORE_RELATIVE not in {
@@ -1754,6 +1818,20 @@ def assemble(
     build_inner, _ = registry.capture_canonical(
         config["build_inner"], "guarded inner build", required_prefix="build/"
     )
+    current_recipe_descriptor = None
+    current_recipe_dependencies = []
+    if role == "classical-eastern-rtl":
+        recipe_path = registry.repo / "evidence/classical/source-update-20261130/CURRENT_BUILD_RECIPE.json"
+        recipe, current_recipe_descriptor = registry.capture_json_path(
+            recipe_path, "current Classical rebuild recipe"
+        )
+        if recipe.get("schema") != "openlogic-current-classical-build-recipe-20261130-v1" or recipe.get("status") != "PASS":
+            raise AggregateError("current Classical rebuild recipe is not accepted")
+        for row in recipe.get("dependencies", []):
+            item, _ = registry.capture_recorded(row, "current Classical rebuild dependency")
+            current_recipe_dependencies.append(item)
+        if not current_recipe_dependencies:
+            raise AggregateError("current Classical rebuild dependency closure is empty")
 
     reconciliation_descriptor, reconciliation_rows = load_reconciliation(
         registry, reconciliation, role
@@ -1842,6 +1920,7 @@ def assemble(
         "reader_graph": reader_graph_descriptor,
         "closure_graph": closure_graph_descriptor,
         "presentation_mapping": presentation_descriptor,
+        "current_build_recipe": current_recipe_descriptor,
     }
     aggregate = bytearray(
         _header(
@@ -1974,26 +2053,12 @@ def assemble(
             "agent": AI_AGENT,
             "model": AI_MODEL,
             "effort": AI_EFFORT,
-            "stable_disclosure": AI_AGGREGATION_DISCLOSURE,
-            "tool_disclosure": AI_DISCLOSURE,
-            "english_sync_disclosure": AI_SYNC_DISCLOSURE,
-            "inherited_translation_disclosure": AI_INHERITED_DISCLOSURE,
+            "stable_disclosure": AI_DISCLOSURE,
             "disclosure_ar": (
-                f"الترجمة والتصحيحات السابقة الموثقة في المصدر الموروث: "
-                f"{AI_INHERITED_DISCLOSURE}. "
-                + (
-                    f"تصحيحا تنسيق OLP-0310 وOLP-0658 في الطبعة التراثية: "
-                    f"{AI_PREVIOUS_LAYOUT_DISCLOSURE}. "
-                    f"تصحيح اتجاه أسماء الدوال اللاتينية وخرائط Unicode: "
-                    f"{AI_REPAIR_DISCLOSURE}. "
-                    f"تصحيح اتجاه أسماء النظريات والأنساق وقاعدة القطع ورمز القيمة: {AI_PREVIOUS_NAMED_DISCLOSURE}. "
-                    if role == "classical-eastern-rtl" else ""
-                )
-                + f"نقل {AI_SYNC_DISCLOSURE} تغييرات النص الإنجليزي في 30 نوفمبر 2026 إلى النص العربي. "
-                + f"أنشأ {AI_AGGREGATION_DISCLOSURE} هذا الملف التجميعي وإيصال التحقق ببرنامج كتبه {AI_DISCLOSURE}، "
-                "وإعادة الإنتاج؛ والعمل المنجز هو تجميع مصادر لاتخ والتحقق "
-                "الحتمي من الهوية والترتيب والتغطية والتجزئة، ولا يُدَّعى "
-                "إجراء مراجعة بشرية."
+                "أنشأ GPT-6 Astra Pro (OpenAI)، ChatGPT Pro mode هذا الملف "
+                "التجميعي وإيصال التحقق وإعادة الإنتاج؛ والعمل المنجز هو تجميع "
+                "مصادر لاتخ والتحقق الحتمي من الهوية والترتيب والتغطية والتجزئة، "
+                "ولا يُدَّعى إجراء مراجعة بشرية."
             ),
         },
         "aggregate": aggregate_descriptor,
@@ -2007,6 +2072,8 @@ def assemble(
             "closure_graph": closure_graph_descriptor,
             "classical_presentation_mapping": presentation_descriptor,
             "classical_inverse_replay": inverse_replay,
+            "current_build_recipe": current_recipe_descriptor,
+            "current_build_dependencies": current_recipe_dependencies,
         },
         "masters": {
             "reader_642": {
@@ -2176,6 +2243,19 @@ def assemble(
         },
         "failures": [],
     }
+    if os.name != "nt":
+        receipt_payload["pair_commit"] = {
+            "method": "POSIX O_EXCL creation, cooperative flock, simultaneous pinned descriptors, fsync and repeated exact byte readback",
+            "foreign_target_overwrite_allowed": False,
+            "failed_pair_policy": "Retain any partial newly created files and failure evidence; never delete a path that might have been replaced.",
+            "rollback_by_path_used": False,
+            "final_pair_handles_held_simultaneously": True,
+            "final_reads_use_identity_pinned_handles_only": True,
+            "path_and_descriptor_inode_identity_rechecked": True,
+            "all_final_link_counts_one": True,
+            "windows_non_delete_share_guarantee_claimed": False,
+            "platform_limit": "POSIX flock is advisory; it does not deny arbitrary same-user writers or renames as Windows non-delete-share handles do.",
+        }
     receipt_core_hash = sha256_bytes(canonical_json_bytes(receipt_payload))
     receipt_payload["receipt_integrity"] = {
         "canonical_payload_without_this_field_sha256": receipt_core_hash,

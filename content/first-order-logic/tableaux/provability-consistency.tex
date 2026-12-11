@@ -1,0 +1,135 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ar-classical]{fol}{tab}{prv}}
+      {\olfileid[ar-classical]{pl}{tab}{prv}}
+
+\olsection{\usetoken{S}{derivability} والاتساق}
+
+نثبت هنا خصائص لعلاقة ال!!{derivability}، لها أهميتها في نفسها،
+ونحتاج إلى كل واحدة منها في برهان مبرهنة الاكتمال.
+
+
+\begin{prop}\ollabel{prop:provability-contr}
+  إذا كان ${\OLId{greek-variable}{Gamma}} \Proves !A$ وكانت ${\OLId{greek-variable}{Gamma}} \cup \{!A\}$ غير متسقة،
+  فإن ${\OLId{greek-variable}{Gamma}}$ غير متسقة.
+\end{prop}
+
+\begin{proof}
+نأخذ مجموعتين منتهيتين ${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}} = \{!B_{\OLMathNumeral{1}}, \dots, !B_{\OLId{latin-ordinary}{n}}\}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}
+  =\{!C_{\OLMathNumeral{1}}, \dots, !C_{\OLId{latin-ordinary}{m}}\} \subseteq {\OLId{greek-variable}{Gamma}}$ بحيث
+  \begin{align*}
+    \{\sFmla{\False}{!A}, &
+    \sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\} \\
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!C_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!C_{\OLId{latin-ordinary}{m}}}\}
+  \end{align*}
+  لهما !!{tableau}s مغلقة. \iftag{FOL}{قبل إلحاق أي من الجدولين، نعيد تسمية ثوابته المميَّزة
+تسمية موحدة إلى ثوابت جديدة لا ترد في الافتراضات المجمعة ولا في صيغة القطع.
+ولأن الافتراضات الأصلية لا تحتوي أيًا من هذه الثوابت المميَّزة، تبقى ثابتة؛
+كما تبقى جميع تطبيقات القواعد وإغلاقات الفروع محفوظة.}{}
+وبإجراء~\Cut{} على~$!A$ نضمّهما
+  في !!{tableau} مغلق واحد، فيثبت عدم اتساق~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}}
+  \cup {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}$. ولأن~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}}
+  \subseteq {\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \subseteq {\OLId{greek-variable}{Gamma}}$، كان~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}} \cup
+  {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \subseteq {\OLId{greek-variable}{Gamma}}$؛ ومن ثم عدم اتساق~${\OLId{greek-variable}{Gamma}}$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+${\OLId{greek-variable}{Gamma}} \Proves !A$ إذا وفقط إذا كانت ${\OLId{greek-variable}{Gamma}} \cup \{\lnot !A\}$ غير متسقة.
+\end{prop}
+
+\begin{proof}
+أما إذا كان~${\OLId{greek-variable}{Gamma}} \Proves !A$، فلدينا !!{tableau} مغلق لـ
+\[
+\{\sFmla{\False}{!A},
+\sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\}
+\]
+نقدّم له إجراء~$\TRule{\True}{\lnot}$، فيصير !!{tableau} مغلقًا لـ
+\[
+\{\sFmla{\True}{\lnot !A},
+\sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\}.
+\]
+
+ومن جهة أخرى، افترض وجود !!{tableau} مغلق للمجموعة الأخيرة. نبدأ
+بافتراضات المجموعة الأولى، ونطبق~\Cut{} على~$\lnot !A$. ففي الفرع الذي
+يحتوي على~$\sFmla{\True}{\lnot !A}$ تتوافر افتراضات ال!!{tableau} المغلق
+كلها؛ فنلحق الجزء الواقع تحت افتراضاته مع إبقاء جميع ال!!{signed formula}s
+وتطبيقات القواعد. فتغلق الفروع الناتجة كلها. وعلى الفرع الذي يحتوي
+على~$\sFmla{\False}{\lnot !A}$ نطبق~$\TRule{\False}{\lnot}$ لنحصل
+على~$\sFmla{\True}{!A}$، فيغلق مع الافتراض الأول~$\sFmla{\False}{!A}$.
+إذن للمجموعة الأولى أيضًا !!{tableau} مغلق.
+\end{proof}
+
+\begin{prob}
+أثبت أن ${\OLId{greek-variable}{Gamma}} \Proves \lnot !A$ إذا وفقط إذا كانت ${\OLId{greek-variable}{Gamma}} \cup \{!A\}$ غير متسقة.
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  إذا كان ${\OLId{greek-variable}{Gamma}} \Proves !A$ و$\lnot !A \in {\OLId{greek-variable}{Gamma}}$، فإن ${\OLId{greek-variable}{Gamma}}$
+  غير متسقة.
+\end{prop}
+
+\begin{proof}
+  نفرض~${\OLId{greek-variable}{Gamma}} \Proves !A$ و$\lnot !A \in {\OLId{greek-variable}{Gamma}}$، فنأخذ
+  $!B_{\OLMathNumeral{1}}$, \dots, $!B_{\OLId{latin-ordinary}{n}} \in {\OLId{greek-variable}{Gamma}}$ بحيث
+  \[
+  \{\sFmla{\False}{!A}, \sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\}
+  \]
+  لها جدول دلالي مغلق. نجعل مكان الافتراض~\sFmla{\False}{!A}
+  الافتراض~\sFmla{\True}{\lnot !A}، ثم نثبت بعد الافتراضات نتيجة
+  \TRule{\True}{\lnot} على~\sFmla{\True}{\lnot !A}.
+  فما كان من !!{sentence} في ال!!{tableau} مبرّرًا بالسطر~${\OLMathNumeral{1}}$
+  من ال!!{tableau} القديم، صار مبرّرًا بالسطر~${\OLId{latin-ordinary}{n}}+{\OLMathNumeral{2}}$.
+  فإغلاق ال!!{tableau} القديم يستتبع إغلاق الجديد، ويثبت به عدم
+  اتساق~${\OLId{greek-variable}{Gamma}}$، إذ لم تخرج الافتراضات عن~${\OLId{greek-variable}{Gamma}}$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  إذا كانت كل من ${\OLId{greek-variable}{Gamma}} \cup \{!A\}$ و${\OLId{greek-variable}{Gamma}} \cup \{\lnot !A\}$
+  غير متسقة، فإن ${\OLId{greek-variable}{Gamma}}$ غير متسقة.
+\end{prop}
+
+\begin{proof}
+  نأخذ~$!B_{\OLMathNumeral{1}}$, \dots, $!B_{\OLId{latin-ordinary}{n}} \in {\OLId{greek-variable}{Gamma}}$ و$!C_{\OLMathNumeral{1}}$, \dots,
+  $!C_{\OLId{latin-ordinary}{m}} \in {\OLId{greek-variable}{Gamma}}$ بحيث
+  \begin{align*}
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\} \text{ و}\\
+    \{\sFmla{\True}{\lnot !A}, &
+    \sFmla{\True}{!C_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!C_{\OLId{latin-ordinary}{m}}}\}
+  \end{align*}
+  لهما !!{tableau}s مغلقة. ونبني منهما !!{tableau} واحدًا يثبت عدم
+  اتساق~${\OLId{greek-variable}{Gamma}}$: نجمع~$\sFmla{\True}{!B_{\OLMathNumeral{1}}}$،
+  \dots، $\sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}$ مع~$\sFmla{\True}{!C_{\OLMathNumeral{1}}}$، \dots،
+  $\sFmla{\True}{!C_{\OLId{latin-ordinary}{m}}}$ افتراضاتٍ، ثم نجري~\Cut{}.
+  فينشأ فرعان، أولهما يبتدئ بـ~$\sFmla{\True}{!A}$،
+  وثانيهما بـ~$\sFmla{\False}{!A}$.
+
+  % تصحيح مصدر (0106-I1): أغفل الأصل الإنجليزي وخط الأساس العربي تجديد الثوابت المستجدة قبل إلحاق جدولين مستقلين.
+  \iftag{FOL}{قبل إلحاق أي من الجدولين، نعيد تسمية ثوابته المميَّزة
+تسمية موحدة إلى ثوابت جديدة لا ترد في الافتراضات المجمعة ولا في صيغة القطع.
+ولأن الافتراضات الأصلية لا تحتوي أيًا من هذه الثوابت المميَّزة، تبقى ثابتة؛
+كما تبقى جميع تطبيقات القواعد وإغلاقات الفروع محفوظة.}{}
+  نلحق بالجانب الأيسر ما تحت الافتراضات من ال!!{tableau} الأول.
+  وتبقى إجراءاته صحيحة؛ فإن افتراضات ال!!{tableau} الأول جميعًا،
+  ومنها~$\sFmla{\True}{!A}$، حاضرة على هذا الجانب.
+  فتغلق الفروع جميعًا تحت~$\sFmla{\True}{!A}$.
+
+  في الجانب الأيمن، حيث تتوافر~$\sFmla{\False}{!A}$، نطبق~\Cut{}
+  على~$\lnot !A$. وفي فرع~$\sFmla{\True}{\lnot !A}$ تتوافر افتراضات
+  ال!!{tableau} الثاني كلها. نلحق الجزء الواقع تحت افتراضاته، مع إبقاء
+  جميع ال!!{signed formula}s وتطبيقات القواعد؛ فتغلق الفروع الناتجة كلها.
+  وفي فرع~$\sFmla{\False}{\lnot !A}$ نطبق~$\TRule{\False}{\lnot}$
+  فنحصل على~$\sFmla{\True}{!A}$، التي تغلق مع~$\sFmla{\False}{!A}$.
+  وهكذا يغلق جانبا القطع الأصلي، فيثبت عدم اتساق~${\OLId{greek-variable}{Gamma}}$.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,56 @@
+% Shared locale adaptation; original Open Logic definitions retain CC BY 4.0.
+\usepackage[no-math]{fontspec}
+% The inherited Open Logic math stack contains legacy Type 1 fonts.  Supply
+% their glyph-name mappings so mathematical symbols remain searchable and
+% copyable in the Classical reader rather than appearing as raw CID labels.
+\usepackage{fixtounicode}
+% CM's \mapsto is a `mapsto` bar-piece followed by \rightarrow.  Supply the
+% one mapping absent from the generic glyph list, at all three normal math
+% sizes, so copy/extraction produces the meaningful `|→` composite.
+\fixtounicode{tfm=cmsy10,glyphs={mapsto},unicodes={007C}}
+\fixtounicode{tfm=cmsy7,glyphs={mapsto},unicodes={007C}}
+\fixtounicode{tfm=cmsy5,glyphs={mapsto},unicodes={007C}}
+% Exact legacy-font mappings used by the finite RTL registry and by large
+% extensible constructs.  Although Open Logic selects the `ntxsyc` LaTeX font
+% family, LuaTeX names the embedded Type 1 CMap `txsyc`; fixtounicode must bind
+% that backend name.  Multi-scalar mappings describe the two visibly composite
+% square-arrow faces without inventing a Unicode character.
+\fixtounicode{tfm=txsyc,
+  glyphs={strict,strictinverse,squareright,squareleft},
+  unicodes={297D,297C,25A1 2192,2190 25A1}}
+\fixtounicode{tfm=msbm10,
+  glyphs={notprecedesoreql,notfollowsoreql},
+  unicodes={22E0,22E1}}
+\fixtounicode{tfm=stmary10,
+  glyphs={varolessthan,varogreaterthan},
+  unicodes={29C0,29C1}}
+\fixtounicode{tfm=cmex10,
+  glyphs={parenleftbigg,parenrightbigg,braceleftBigg,braceleftBig,
+    summationdisplay,hatwidest,tildewidest},
+  unicodes={0028,0029,007B,007B,2211,0302,0303}}
+\usepackage{gitinfo2}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}
+
+% With Babel's RTL display adaptation, amsmath's logical right-tag algorithm
+% lands on the physical left.  Select that algorithm at package load; changing
+% only \iftagsleft@ later leaves the align family internally inconsistent.
+\PassOptionsToPackage{reqno}{amsmath}
+\PassOptionsToPackage{provide=*,bidi=basic}{babel}
+\makeatletter
+\AddToHook{package/cleveref/before}{\DeclareOption{arabic}{}}
+\makeatother
+
+
+% Memoir before October 2025 has the same titlingpage counter arithmetic,
+% but lacks the formatter setter. Its mem@titlingpage environment resets the
+% page counter and does not replace \thepage. Supply only the documented
+% local display formatter, leaving resets and Hyperref destinations intact.
+\makeatletter
+\@ifundefined{settitlingpagenumbering}{%
+ \let\OLLayoutTitlingPageFormatter\arabic
+ \newcommand*\settitlingpagenumbering[1]{\def\OLLayoutTitlingPageFormatter{#1}}
+ \AddToHook{env/mem@titlingpage/begin}{\def\thepage{\OLLayoutTitlingPageFormatter{page}}}
+}{}
+\makeatother
