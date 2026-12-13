@@ -17,11 +17,11 @@
 
 ## شجرة الإدخال المطلوبة
 
-- `source/locale/ar/open-logic-complete-ar-screen.tex`
-- `source/locale/ar/open-logic-closure-supplement-ar-screen.tex`
+- `edition/previous-drivers/open-logic-complete-ar-screen.tex`
+- `edition/previous-drivers/open-logic-closure-supplement-ar-screen.tex`
 - مشغّلا الطباعة المثبّتان وجميع ملفات الهدف العربية الـ722
 - `source/bib/open-logic.bib` و`source/bib/natbib-oup.bst`
-- خطوط Scheherazade المثبّتة تحت `00_control/fonts/scheherazade-2.100/`
+- خطوط Scheherazade المثبّتة تحت `fonts/scheherazade-2.100/`
 - `build/repair_rtl_link_rects_ar.py`
 
 لا يغيّر مشغّلا الشاشة أي ملف هدف ترجمة أو بيان إغلاق أو ربط وحدة. وهما

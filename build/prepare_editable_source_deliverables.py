@@ -132,32 +132,32 @@ COMMON_SOURCE_FILES = (
     "source/bib/open-logic.bib",
 )
 SCHEHERAZADE_RUNTIME = (
-    "00_control/fonts/scheherazade-2.100/Scheherazade-Bold.ttf",
-    "00_control/fonts/scheherazade-2.100/Scheherazade-Regular.ttf",
+    "fonts/scheherazade-2.100/Scheherazade-Bold.ttf",
+    "fonts/scheherazade-2.100/Scheherazade-Regular.ttf",
 )
 SCHEHERAZADE_AUXILIARY = (
-    "00_control/fonts/scheherazade-2.100/FONT_RECEIPT.md",
-    "00_control/fonts/scheherazade-2.100/OFL.txt",
+    "fonts/scheherazade-2.100/FONT_RECEIPT.md",
+    "fonts/scheherazade-2.100/OFL.txt",
 )
 XITS_RUNTIME = (
-    "source/locale/ar/fonts/vendor/xits-1.302/XITSMath-Regular.otf",
+    "fonts/vendor/xits-1.302/XITSMath-Regular.otf",
 )
 XITS_AUXILIARY = (
-    "source/locale/ar/fonts/vendor/xits-1.302/OFL.txt",
+    "fonts/vendor/xits-1.302/OFL.txt",
 )
 
 MSA_SOURCE_SUPPORT = (
-    "source/locale/ar/open-logic-complete-ar.tex",
-    "source/locale/ar/open-logic-closure-supplement-ar.tex",
-    "source/locale/ar/open-logic-complete-ar-readable-letter-international.tex",
-    "source/locale/ar/open-logic-closure-supplement-ar-readable-letter-international.tex",
-    "source/locale/ar/open-logic-complete-ar-readable-letter-machrek.tex",
-    "source/locale/ar/open-logic-closure-supplement-ar-readable-letter-machrek.tex",
-    "source/locale/ar/open-logic-readable-letter-r2-layout-ar.tex",
-    "source/locale/ar/open-logic-notation-profile-ar.tex",
-    "source/locale/ar/open-logic-config.sty",
-    "source/locale/ar/open-logic-locale.sty",
-    "source/locale/ar/fonts/OpenLogicMachrekDigits-Regular.otf",
+    "edition/previous-drivers/open-logic-complete-ar.tex",
+    "edition/previous-drivers/open-logic-closure-supplement-ar.tex",
+    "edition/previous-drivers/open-logic-complete-ar-readable-letter-international.tex",
+    "edition/previous-drivers/open-logic-closure-supplement-ar-readable-letter-international.tex",
+    "edition/previous-drivers/open-logic-complete-ar-readable-letter-machrek.tex",
+    "edition/previous-drivers/open-logic-closure-supplement-ar-readable-letter-machrek.tex",
+    "edition/previous-drivers/open-logic-readable-letter-r2-layout-ar.tex",
+    "edition/previous-drivers/open-logic-notation-profile-ar.tex",
+    "open-logic-config.sty",
+    "open-logic-locale.sty",
+    "fonts/OpenLogicMachrekDigits-Regular.otf",
     *XITS_RUNTIME,
     *XITS_AUXILIARY,
 )
@@ -171,9 +171,9 @@ CLASSICAL_SOURCE_SUPPORT = (
     "source/locale/ar-classical/open-logic-rtl-math.tex",
     "source/locale/ar-classical/open-logic-sets-ar-classical.tex",
     "source/locale/ar-classical-presentation/open-logic-materialization-contract.tex",
-    "source/locale/ar/open-logic-readable-letter-r2-layout-ar.tex",
-    "source/locale/ar/open-logic-config.sty",
-    "source/locale/ar/open-logic-locale.sty",
+    "edition/previous-drivers/open-logic-readable-letter-r2-layout-ar.tex",
+    "open-logic-config.sty",
+    "open-logic-locale.sty",
     *XITS_RUNTIME,
     *XITS_AUXILIARY,
 )
@@ -561,14 +561,14 @@ def _role_graph_support(role: str) -> list[str]:
     if role in {"msa-international", "msa-machrek"}:
         result.extend(
             [
-                "source/locale/ar/open-logic-readable-letter-r2-layout-ar.tex",
-                "source/locale/ar/open-logic-notation-profile-ar.tex",
-                "source/locale/ar/open-logic-config.sty",
-                "source/locale/ar/open-logic-locale.sty",
+                "edition/previous-drivers/open-logic-readable-letter-r2-layout-ar.tex",
+                "edition/previous-drivers/open-logic-notation-profile-ar.tex",
+                "open-logic-config.sty",
+                "open-logic-locale.sty",
             ]
         )
         if role == "msa-machrek":
-            result.append("source/locale/ar/fonts/OpenLogicMachrekDigits-Regular.otf")
+            result.append("fonts/OpenLogicMachrekDigits-Regular.otf")
     else:
         result.extend(CLASSICAL_SOURCE_SUPPORT)
     return unique(result)
@@ -1008,8 +1008,8 @@ def _build_instructions(role: str, direct_tex_name: str) -> bytes:
 
 ```powershell
 powershell -NoProfile -File build/BUILD_DUAL_NOTATION.ps1 `
-  -FinalOutputDirectory C:\\build\\openlogic-final `
-  -WorkDirectory C:\\build\\openlogic-work
+  -FinalOutputDirectory build\\openlogic-final `
+  -WorkDirectory build\\openlogic-work
 ```
 
 يحصل هذا المدخل بنفسه على القفل المسمّى
@@ -1030,8 +1030,8 @@ powershell -NoProfile -File build/BUILD_CLASSICAL_ARABIC_EASTERN_RTL.ps1 `
   -SourceClosureReceipt evidence/classical/SOURCE_RECONCILIATION_CLOSURE_MANIFEST_20260905.json `
   -RTLClosureReceipt evidence/classical/RTL_RUNTIME_CLOSURE_20260905.json `
   -MaterializationReceipt evidence/classical/NOTATION_MATERIALIZATION_RECEIPT.json `
-  -FinalOutputDirectory C:\\build\\openlogic-classical-final `
-  -WorkDirectory C:\\build\\openlogic-classical-work
+  -FinalOutputDirectory build\\openlogic-classical-final `
+  -WorkDirectory build\\openlogic-classical-work
 ```
 
 يحصل هذا المدخل بنفسه على القفل المسمّى
@@ -1059,7 +1059,7 @@ powershell -NoProfile -File build/BUILD_CLASSICAL_ARABIC_EASTERN_RTL.ps1 `
   و`subfiles` و`hyperref` و`cleveref` وحزم الرياضيات والرسوم المبيّنة في السجل.
 - Python 3 مع `pypdf`؛ ويتطلب مسار العربية المعيارية أيضًا `pdfplumber`
   و`fonttools` لفحوصه وبناء خط أرقام المشرق.
-- الخطوط المضمّنة في `00_control/fonts` و`source/locale/ar/fonts` محفوظة
+- الخطوط المضمّنة في `fonts` و`fonts` محفوظة
   مع نصوص رخصها. وتبقى خطوط TeX Gyre وLatin Modern وDejaVu من تثبيت النظام.
 
 ## التحقق من المصدر
@@ -1433,7 +1433,7 @@ def _current_msa_manifest(snapshot: Snapshot) -> dict:
     require(successor is not None, "exact MSA successor absent")
     reference = snapshot.json(CURRENT_REFERENCE_LEDGER, "reference localization choices")
     transition = reference.get("source_transition", {})
-    require(transition.get("path") == "source/locale/ar/open-logic-locale.sty"
+    require(transition.get("path") == "open-logic-locale.sty"
             and transition.get("before_sha256") == "e635bdac43c8e682f64df8a94c94d360abed755917eb06ccd16e446f7e674b16"
             and transition.get("after_sha256") == "21b6507c077673d282fcb21483af8c9eac76c5da792843cf1ec057b43c45b816"
             and snapshot.describe(transition["path"])["sha256"] == transition["after_sha256"],

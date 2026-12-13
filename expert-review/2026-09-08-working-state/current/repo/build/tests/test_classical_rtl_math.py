@@ -542,7 +542,7 @@ class StaticLayerContractTests(unittest.TestCase):
 
     def test_control_and_rtl_jobs_share_one_canonical_fixture(self):
         common_path = (
-            "C:/interlanguage-production/openlogic-arabic-dual-notation/repo/"
+            "openlogic-arabic-dual-notation/repo/"
             "tmp/pdfs/classical-rtl-math-probe/common.tex"
         )
         self.assertEqual(CONTROL.read_text(encoding="utf-8").strip(),

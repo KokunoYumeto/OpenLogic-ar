@@ -1,0 +1,22 @@
+% Native helper names; new adapter code MIT. Existing native words retain their source licence.
+\providecommand*\OLPNativeHelperNames{}
+\renewcommand*\OLPNativeHelperNames{%
+\renewcommand*\stageshier{\emph{المراحل أساس}}%
+\renewcommand*\stagesord{\emph{المراحل مرتبة}}%
+\renewcommand*\stagesacc{\emph{المراحل تراكمية}}%
+\renewcommand*\stagessucc{\emph{المراحل تستمر}}%
+\renewcommand*\stagesinf{\emph{المراحل تبلغ اللانهاية}}%
+\renewcommand*\limofsize{\emph{التقييد بالحجم}}%
+\renewcommand*\stagesinex{\emph{المراحل لا تُستنفد}}%
+\renewcommand*\stagescofin{\emph{تتجاوز المراحل كل أسرة مراحل مفهرسة بمجموعة}}%
+\crefname{equation}{معادلة}{معادلات}%
+\Crefname{equation}{معادلة}{معادلات}%
+}
+\RenewDocumentCommand\indcase{s t{!} m m +m}{%
+ \DeclareDocumentMacro\indfrm{#3}%
+ \DeclareDocumentMacro\indfrmp{#3}%
+ \DeclareDocumentMacro\indcomplex{#4}%
+ \IfBooleanTF{#1}{$#3$ ذرية: }{$#3 \ident #4$: }%
+ \IfBooleanTF{#2}{مسألة.}{#5}}
+\AddToHook{begindocument/end}[olp-native-helper-names]{\OLPNativeHelperNames}
+\expandafter\addto\csname extrasarabic\endcsname{\OLPNativeHelperNames}

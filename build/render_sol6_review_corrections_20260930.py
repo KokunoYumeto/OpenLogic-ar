@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'expert-review/2026-09-26-final-page-review'
 CORRECTIONS = ROOT / 'evidence/classical/terminology/SOL6_REEXAMINATION_CORRECTIONS_20260930.json'
-ENGLISH = Path('C:/interlanguage-production/openlogic-interfarsi/repo/source/upstream')
+ENGLISH = Path('openlogic-interfarsi/repo/source/upstream')
 if (BASE / 'reexamination-source/english').is_dir():
     ENGLISH = BASE / 'reexamination-source/english'
 

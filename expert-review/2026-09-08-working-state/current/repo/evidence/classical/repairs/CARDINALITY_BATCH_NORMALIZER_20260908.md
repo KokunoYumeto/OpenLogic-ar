@@ -39,7 +39,7 @@ Proposal predecessor: `history/pairing-before-applied-20260907/OLP0031_0032_PAIR
 
 ## Executed checks
 
-Run from `C:/interlanguage-production/openlogic-arabic-dual-notation/repo`:
+Run from `openlogic-arabic-dual-notation/repo`:
 
 ```text
 python -X utf8 -B -m unittest build.tests.test_cardinality_repair_batch_20260908

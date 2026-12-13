@@ -12,7 +12,7 @@ may be treated as final for the current release.
   manifest; the accepted Arabic target bytes are the live manifest hashes at
   the source-freeze point.
 - `evidence/provenance/openlogic-control/CLOSURE_MANIFEST.csv`: exactly 722 accepted Arabic target rows.
-- `source/locale/ar/content`: exactly 722 translated `.tex` files.
+- `content`: exactly 722 translated `.tex` files.
 - One Arabic prose/formula-token source is used by both notation profiles.
 - `evidence/notation/PROFILE_MAPPING.json` defines the typed presentation difference.
 

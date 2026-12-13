@@ -138,7 +138,7 @@ def selected_files():
             'SOL6_CONTEXTUAL_RECHECK_20260930.json','SOL6_PROOF_QUANTIFICATION_RECHECK_20260930.json'))
         paths.extend('build/'+name for name in (
             'render_contextual_recheck_20260930.py','tests/test_contextual_recheck_20260930.py'))
-        paths.append('source/locale/ar/content/first-order-logic/natural-deduction/quantifier-rules.tex')
+        paths.append('content/first-order-logic/natural-deduction/quantifier-rules.tex')
     if CURRENT_MSA:
         paths.extend((base/name).as_posix() for name in (
             'SOL6_FREE_BOUND_VARIABLE_AR.md','FREE_BOUND_VARIABLE_SOURCE_READBACK_20260930.json',
@@ -146,8 +146,8 @@ def selected_files():
         paths.extend(p.relative_to(ROOT).as_posix() for p in (BASE/'reexamination-source-free-bound-variable').rglob('*') if p.is_file())
         paths.extend('evidence/classical/terminology/'+name for name in (
             'SOL6_FREE_BOUND_VARIABLE_RECHECK_20260930.json','SOL6_ARABIC_REFERENCE_LOCALIZATION_20260930.json'))
-        paths.extend(['README.md','source/locale/ar/open-logic-locale.sty',
-            'source/locale/ar/open-logic-complete-ar.tex','source/locale/ar/open-logic-closure-supplement-ar.tex',
+        paths.extend(['README.md','open-logic-locale.sty',
+            'edition/previous-drivers/open-logic-complete-ar.tex','edition/previous-drivers/open-logic-closure-supplement-ar.tex',
             'evidence/provenance/openlogic-control/CLOSURE_MANIFEST.csv',
             'evidence/provenance/openlogic-control/MSA_CLOSURE_MANIFEST_REBIND_20260930_FORMULA_ANNOTATED.json',
             'evidence/msa-source-successor-20260930/EFFECTIVE_BUILD_MANIFEST.json'])

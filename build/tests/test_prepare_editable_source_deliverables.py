@@ -74,14 +74,14 @@ class EditableSourceDeliverableTests(unittest.TestCase):
     def test_classical_graph_support_does_not_admit_msa_content(self) -> None:
         files = sources._role_graph_support("classical-eastern-rtl")
         self.assertIn(
-            "source/locale/ar/fonts/vendor/xits-1.302/XITSMath-Regular.otf",
+            "fonts/vendor/xits-1.302/XITSMath-Regular.otf",
             files,
         )
         self.assertIn(
-            "source/locale/ar/open-logic-readable-letter-r2-layout-ar.tex", files
+            "edition/previous-drivers/open-logic-readable-letter-r2-layout-ar.tex", files
         )
         self.assertFalse(
-            any(path.startswith("source/locale/ar/content/") for path in files)
+            any(path.startswith("content/") for path in files)
         )
 
     def test_deterministic_zip_has_fixed_order_time_mode_and_bytes(self) -> None:

@@ -80,9 +80,9 @@ def prepare() -> None:
         env = dict(os.environ)
         env["GIT_INDEX_FILE"] = str(Path(directory) / "index")
         env.update(GIT_AUTHOR_NAME="OpenAI Codex",
-                   GIT_AUTHOR_EMAIL="openai-codex@users.noreply.github.com",
+                   GIT_AUTHOR_EMAIL=os.environ["GIT_AUTHOR_EMAIL"],
                    GIT_COMMITTER_NAME="OpenAI Codex",
-                   GIT_COMMITTER_EMAIL="openai-codex@users.noreply.github.com")
+                   GIT_COMMITTER_EMAIL=os.environ["GIT_COMMITTER_EMAIL"])
         git("read-tree", EXPECTED_PARENT, env=env)
         changed = []
         for name in paths:

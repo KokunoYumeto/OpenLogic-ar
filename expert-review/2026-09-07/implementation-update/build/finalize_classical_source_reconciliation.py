@@ -167,7 +167,7 @@ SOURCE_REPAIR_BATCH_20260907 = (
      64402, 3, 4, 4, 10),
 )
 FROZEN_ENGLISH_ROOT = Path(
-    "C:/interlanguage-production/openlogic-interfarsi/repo/source/upstream")
+    "openlogic-interfarsi/repo/source/upstream")
 
 
 class ReconciliationError(ValueError):

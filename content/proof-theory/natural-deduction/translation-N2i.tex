@@ -1,0 +1,126 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-N2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ar]{pt}{nat}{tni}
+
+\olsection{الترجمة من \Log{N2} إلى \Log{G2}}
+
+\begin{prop}\ollabel{prop:N2-to-G2}
+إذا كان $\Log{N2c}\ (\Log{N2i}) \Proves \Gamma \Sequent !A$، فإن
+$\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma'
+\Sequent \Delta$، حيث
+$\Gamma'$ هي المجموعة المتعددة من~!!{formula}s الناتجة من~$\Gamma$ بحذف
+الوسوم، وحيث $\Delta = \{!A\}$ إذا لم تكن~$!A$ هي~$\lfalse$، و
+$\Delta = \emptyset$ إذا كانت إياها.
+\end{prop}
+
+\begin{proof}
+البرهان مرة أخرى بالاستقراء في ارتفاع~!!{proof}~$\delta$ للمتتالية
+$\Gamma \Sequent !A$. فإذا كانت~$\delta$ مسلّمة
+$x:!A \Sequent !A$، كان~$\pi$ هو المسلّمة المقابلة
+$!A \Sequent !A$، أو~$\lfalse \Sequent \ $ إذا كان
+$!A \ident \lfalse$.
+
+إذا انتهى~$\delta$ بقاعدة استدلال، نميّز الحالات الآتية:
+\begin{enumerate}
+  \item إذا كانت~$R$ هي~\Intro{\lif} وصيغتها الرئيسة~$!B \lif !C$، وكان
+  $x:!B$ موجودًا في سياق المقدمة دون النتيجة، انتهى~$\delta$ بما يأتي:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  يعطي فرض الاستقراء~!!a{proof}~$\pi_1$ للمتتالية
+  $!B,\Gamma' \Sequent !C$، أو للمتتالية~$!B,\Gamma' \Sequent \ $ إذا
+  كان $!C \ident \lfalse$، ومنها نحصل على~$\pi$ بتطبيق~\RightR{\lif}
+  (بعد تطبيق~\RightR{\Weakening} في حالة~$!C \ident \lfalse$).
+  \item إذا كانت~$R$ هي~\Intro{\lif} لكن~$x:!B$ لم يكن موجودًا في سياق
+  المقدمة، انتهى~$\delta$ بما يأتي:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  يعطي فرض الاستقراء~!!a{proof}~$\pi_1$ للمتتالية
+  $\Gamma' \Sequent !C$، ومنها نحصل على~$\pi$ بتطبيق
+  \LeftR{\Weakening} بالصيغة~$!B$، ثم~\RightR{\lif}.
+  \item إذا كانت~$R$ هي~\Elim{\lif}، انتهى~$\delta$ بما يأتي:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$\Gamma_2 \fCenter !B$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  حيث~$\Gamma = \Gamma_1 \cup \Gamma_2$. يعطي فرض
+  الاستقراء !!{proof}s: برهانًا~$\pi_1$ للمتتالية
+  $\Gamma_1' \Sequent !B \lif !A$، وبرهانًا~$\pi_2$ للمتتالية
+  $\Gamma_2' \Sequent !B$. ونحصل على~!!{proof}~$\pi$ بالصورة:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter !B$
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!B \lif !A, \Gamma_2' \fCenter !A$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  قد لا تساوي المجموعة المتعددة~$\Gamma_1' \cup \Gamma_2'$ المجموعة~$\Gamma' =
+  (\Gamma_1 \cup \Gamma_2)'$. فمثلًا، إذا كان كل من~$\Gamma_1$ و$\Gamma_2$
+  يحتوي~$x:!C$، احتوت~$\Gamma_1' \cup \Gamma_2'$ نسختين من
+  $!C$، بينما لا تحتوي~$(\Gamma_1 \cup \Gamma_2)'$ إلا نسخة واحدة. نصحح ذلك
+  بإضافة استدلالات مناسبة من~\LeftR{\Contraction}.
+
+  وإذا كان~$!A \ident \lfalse$، فإن تطبيق فرض الاستقراء على~$\delta_2$
+  يعطي~!!a{proof} للمتتالية~$\Gamma_2' \Sequent \ $، ومنها نحصل على
+  !!{proof}~$\pi$ بإضافة استدلالات مناسبة من~\LeftR{\Weakening}
+  وتطبيق~\RightR{\Weakening} بالصيغة~$!A$.
+
+\item إذا كانت~$R$ هي~\FalseCl، انتهى~$\delta$ بما يأتي:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x: \lnot !A, \Gamma \fCenter \lfalse$
+  \RightLabel{\FalseCl}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof
+  \]
+  يوجد، بفرض الاستقراء، !!a{proof}~$\pi_1$ للمتتالية
+  $\lnot !A,\Gamma' \Sequent \ $. ونتخذ~!!{proof}~$\pi$ ليكون:
+  \[
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$x: \lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]
+\end{enumerate}
+لاحظ أن ترجمة~\FalseCl{} وحدها تنتج~!!a{proof}~$\pi$ فيه أكثر من~!!{formula}
+واحدة في اليمين. أي إن ترجمة~!!{proof} في~\Log{N2i} هي~!!{proof} في~\Log{G2i}.
+\end{proof}
+
+\end{document}

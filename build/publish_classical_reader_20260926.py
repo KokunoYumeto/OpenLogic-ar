@@ -22,7 +22,7 @@ from build import prepare_classical_pdf_release_20260926 as release
 REPO = Path(__file__).resolve().parents[1]
 STATE_DIR = REPO / "evidence/publication/classical-eastern-rtl-20260926"
 TRANSPORT_ROOT = Path(
-    "C:/interlanguage-production/openlogic-arabic-review-publication-20260907"
+    "openlogic-arabic-review-publication-20260907"
 )
 sys.path.insert(0, str(TRANSPORT_ROOT))
 from publish_checked_supplement import authenticated, call, save  # noqa: E402

@@ -30,7 +30,7 @@ DEFAULT_RECEIPT = "evidence/provenance/openlogic-control/MSA_CLOSURE_MANIFEST_RE
 HASH = re.compile(r"^[0-9a-fA-F]{64}$")
 PROOF_LEDGER = "evidence/classical/terminology/SOL6_PROOF_QUANTIFICATION_RECHECK_20260930.json"
 PROOF_LEDGER_SHA256 = "db3449f279e4d2a5edf9cec4e94f771ae9845da7622e270bda9160b4f1f63446"
-PROOF_SOURCE = "source/locale/ar/content/first-order-logic/natural-deduction/quantifier-rules.tex"
+PROOF_SOURCE = "content/first-order-logic/natural-deduction/quantifier-rules.tex"
 PROOF_BEFORE = (4709, "4a35f7a7a408828a889a9df3233addcc625b4ff2551af04ad4d8f0b248983b23")
 PROOF_AFTER = (5135, "703474b299636221bb5da83487d565cc39619c79e9156274fe91ea60e45b666f")
 PROOF_CLASSICAL = "source/locale/ar-classical/content/first-order-logic/natural-deduction/quantifier-rules.tex"
@@ -279,7 +279,7 @@ def authority_units(repo: Path, path: Path, successor_ledger: Path | None = None
             raise RebindError(f"{unit['id']}: missing MSA identity")
         rel = str(msa.get("path", "")).replace("\\", "/")
         digest = str(msa.get("sha256", ""))
-        if not rel.startswith("source/locale/ar/content/") or not HASH.fullmatch(digest):
+        if not rel.startswith("content/") or not HASH.fullmatch(digest):
             raise RebindError(f"{unit['id']}: malformed MSA path/hash authority")
         live = repo / rel
         if not live.is_file():

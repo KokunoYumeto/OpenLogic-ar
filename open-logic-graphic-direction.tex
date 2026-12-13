@@ -1,0 +1,29 @@
+% Shared locale adaptation; original Open Logic definitions retain CC BY 4.0.
+% Babel's RTL output direction can displace complete graphical boxes even
+% though their mathematical contents follow the LTR source.  Constrain only
+% the containing boxes; surrounding prose immediately returns to Arabic RTL.
+\makeatletter
+\newcommand*{\OLReadableGraphicLTRBefore}{\begingroup\bbl@setdirs\z@}
+\newcommand*{\OLReadableGraphicLTRAfter}{\endgroup}
+\newcommand*{\OLReadableInstallGraphicDirectionFixes}{%
+  \let\OLReadableOriginalAsset\olasset
+  \RenewDocumentCommand{\olasset}{O{\olphotowidth}m}{%
+    \begingroup\bbl@setdirs\z@
+    \OLReadableOriginalAsset[##1]{##2}%
+    \endgroup
+  }%
+  \AddToHook{env/tikzpicture/before}{\OLReadableGraphicLTRBefore}%
+  \AddToHook{env/tikzpicture/after}{\OLReadableGraphicLTRAfter}%
+  \AddToHook{env/sidewaysfigure/before}{\OLReadableGraphicLTRBefore}%
+  \AddToHook{env/sidewaysfigure/after}{\OLReadableGraphicLTRAfter}%
+}
+\makeatother
+
+\AddToHook{begindocument/before}{%
+  \OLReadableInstallGraphicDirectionFixes
+  \hypersetup{%
+    pdfstartview=FitH,%
+    pdfpagelayout=OneColumn,%
+    pdfpagemode=UseOutlines%
+  }%
+}

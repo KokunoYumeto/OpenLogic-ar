@@ -16,11 +16,11 @@ import assemble_complete_arabic_review as assembly
 ROOT=assembly.ROOT
 BASE=assembly.BASE
 TERM=assembly.TERM
-ENGLISH=Path('C:/interlanguage-production/openlogic-interfarsi/repo/source/upstream')
+ENGLISH=Path('openlogic-interfarsi/repo/source/upstream')
 SNAPSHOT=BASE/'reexamination-source'
 if (SNAPSHOT/'english').is_dir():
     ENGLISH=SNAPSHOT/'english'
-FINDINGS=Path('C:/interlanguage-task-state/openlogic-arabic-owner/sol6-rework-20260930/ADDED_SOURCE_WITNESS_FINDINGS.json')
+FINDINGS=Path('openlogic-arabic-owner/sol6-rework-20260930/ADDED_SOURCE_WITNESS_FINDINGS.json')
 PUBLIC_FINDINGS=TERM/'SOL6_COMMENT_ONLY_WITNESS_CENSUS_20260930.json'
 MANIFEST=TERM/'SOL6_SOURCE_WITNESS_CORRECTIONS_20260930.json'
 RECEIPT=BASE/'SOURCE_WITNESS_PUBLIC_READBACK_20260930.json'

@@ -85,7 +85,7 @@ class MsaBuildRouteTests(unittest.TestCase):
         self.assertIn('"-recorder"', arguments)
 
     def test_arabic_reference_lists_localize_all_seven_separators(self):
-        locale = (ROOT / "source/locale/ar/open-logic-locale.sty").read_text(encoding="utf-8")
+        locale = (ROOT / "open-logic-locale.sty").read_text(encoding="utf-8")
         hook = locale.split(r"\addto\extrasarabic{", 1)[1].split("\n}", 1)[0]
         for name, body in (
             ("crefrangeconjunction", r" إلى\nobreakspace"),

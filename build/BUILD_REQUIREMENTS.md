@@ -16,12 +16,12 @@
 
 يُشغّل البرنامج من مستودع النشر، ويتوقع:
 
-- `source/locale/ar/open-logic-complete-ar.tex`
-- `source/locale/ar/open-logic-closure-supplement-ar.tex`
+- `edition/previous-drivers/open-logic-complete-ar.tex`
+- `edition/previous-drivers/open-logic-closure-supplement-ar.tex`
 - جميع ملفات الهدف العربية الـ722 المسماة في `CLOSURE_MANIFEST.csv`
 - اتحاد مدخلات `INPUT` في ملفي FLS النهائيين، بعد استبعاد نواتج البناء
 - `source/bib/open-logic.bib` و`source/bib/natbib-oup.bst`
-- ملفات Scheherazade المثبّتة تحت `00_control/fonts/scheherazade-2.100/`
+- ملفات Scheherazade المثبّتة تحت `fonts/scheherazade-2.100/`
 
 يجب أن يثبت FLS أن القارئ يصل إلى 642 ملف هدف، وأن الملحق يصل إلى 80 ملفًا
 آخر، وأن اتحادهما يساوي 722 بلا فقد أو تداخل غير معلن.

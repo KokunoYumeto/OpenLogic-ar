@@ -96,22 +96,22 @@ FINAL_READBACK_HOOK_STAGES = (
 # here would make a stale or mixed-language graph inventory look valid.
 CLASSICAL_SHARED_AR_SUPPORT = frozenset(
     {
-        "source/locale/ar/open-logic-config.sty",
-        "source/locale/ar/open-logic-locale.sty",
-        "source/locale/ar/open-logic-readable-letter-r2-layout-ar.tex",
+        "open-logic-config.sty",
+        "open-logic-locale.sty",
+        "edition/previous-drivers/open-logic-readable-letter-r2-layout-ar.tex",
     }
 )
-CLASSICAL_SHARED_XITS_PREFIX = "source/locale/ar/fonts/vendor/xits-1.302/"
-SCHEHERAZADE_FONT_PREFIX = "00_control/fonts/scheherazade-2.100/"
+CLASSICAL_SHARED_XITS_PREFIX = "fonts/vendor/xits-1.302/"
+SCHEHERAZADE_FONT_PREFIX = "fonts/scheherazade-2.100/"
 
 
 ROLE_CONFIG: dict[str, dict[str, Any]] = {
     "msa-international": {
         "profile": "international",
         "source_field": "msa",
-        "compiled_prefix": "source/locale/ar/content/",
-        "reader_master": "source/locale/ar/open-logic-complete-ar.tex",
-        "closure_master": "source/locale/ar/open-logic-closure-supplement-ar.tex",
+        "compiled_prefix": "content/",
+        "reader_master": "edition/previous-drivers/open-logic-complete-ar.tex",
+        "closure_master": "edition/previous-drivers/open-logic-closure-supplement-ar.tex",
         "reader_wrapper": (
             "source/locale/ar/"
             "open-logic-complete-ar-readable-letter-international.tex"
@@ -132,9 +132,9 @@ ROLE_CONFIG: dict[str, dict[str, Any]] = {
     "msa-machrek": {
         "profile": "machrek",
         "source_field": "msa",
-        "compiled_prefix": "source/locale/ar/content/",
-        "reader_master": "source/locale/ar/open-logic-complete-ar.tex",
-        "closure_master": "source/locale/ar/open-logic-closure-supplement-ar.tex",
+        "compiled_prefix": "content/",
+        "reader_master": "edition/previous-drivers/open-logic-complete-ar.tex",
+        "closure_master": "edition/previous-drivers/open-logic-closure-supplement-ar.tex",
         "reader_wrapper": (
             "source/locale/ar/"
             "open-logic-complete-ar-readable-letter-machrek.tex"

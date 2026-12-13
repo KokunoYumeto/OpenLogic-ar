@@ -122,7 +122,7 @@ class MSARebindTests(unittest.TestCase):
     def test_live_source_drift_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo, manifest, authority, _ = self.fixture(Path(tmp))
-            (repo / "source/locale/ar/content/u0002.tex").write_text("drift\n", encoding="utf-8")
+            (repo / "content/u0002.tex").write_text("drift\n", encoding="utf-8")
             with self.assertRaisesRegex(MOD.RebindError, "does not match live bytes"):
                 MOD.derive(repo, manifest, authority)
 
@@ -182,7 +182,7 @@ class MSARebindTests(unittest.TestCase):
             receipt.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaisesRegex(MOD.RebindError, "exact current MSA successor"):
                 MOD.verify_receipt(repo, manifest, authority, receipt, ledger)
-            target = repo / "source/locale/ar/content/u0002.tex"
+            target = repo / "content/u0002.tex"
             target.write_text("arbitrary drift\n", encoding="utf-8")
             with self.assertRaisesRegex(MOD.RebindError, "does not match live bytes"):
                 MOD.derive(repo, manifest, authority, ledger)

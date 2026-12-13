@@ -1,0 +1,152 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ar]{his}{set}{hilbertcurve}
+
+\olsection{ملحق: منحنيات هيلبرت المالئة للفضاء}
+
+ذكرنا في الفصل~\olref[pathology]{sec} أن برهان كانتور على تساوي عدد نقاط
+الخط وعدد نقاط المربع
+(\olref[his][set][cantorplane]{thm:cantorplane}) دفع بيانو إلى التساؤل
+عن إمكان وجود \emph{منحنى} يملأ الفضاء. وتوصل إلى جواب بالإيجاب عام
+1890. ونشرح في هذا القسم، شرحًا حدسيًا غير رسمي، كيفية إنشاء منحنى
+هيلبرت المالئ للفضاء، مع تعديل طفيف.\footnote{لشرح أشد صرامة، انظر
+\cite{Rose2010}. ويتمثل التعديل في إضافة الأجزاء الحمراء من المنحنيات
+أدناه، مما ييسر قليلًا التحقق من اتصال المنحنى.}
+
+يجب أن نعرّف دالة~$h$ بوصفها نهاية متتالية من الدوال
+$h_1$، $h_2$، $h_3$، \dots\@ نصف البناء
+أولًا، ثم نبيّن أنه يملأ الفضاء، ثم نبيّن أنه منحنى.
+
+نجعل مدى الدالة~$h$ مربع الوحدة~$\unitsquare$. وهذا أول
+تقريب للدالة~$h$، أي~$h_1$:
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 40pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (20pt, 0)--(20pt, 20pt);
+	\draw[oldiagcolorC, thick] (60pt, 0)--(60pt, 20pt);		
+	\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [black, thick, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+ولتتبع البناء، فرضنا شبكة~$2 \times 2$ على المربع. ويمكننا تصور
+المنحنى يبدأ في الربع السفلي الأيسر، ثم ينتقل إلى العلوي الأيسر، ثم
+إلى العلوي الأيمن، وأخيرًا إلى السفلي الأيمن. وهذه المرحلة الثانية من
+البناء، أي~$h_2$:
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 20pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (0pt, 10pt)--(10pt, 10pt);
+	\draw[oldiagcolorC, thick] (70pt, 10pt)--(80pt, 10pt);
+	\draw[thick, oldiagcolorE] (10pt, 30pt)--(10pt, 50pt); 
+	\draw[thick, oldiagcolorE] (30pt, 50pt)--(50pt, 50pt); 
+	\draw[thick, oldiagcolorE] (70pt, 50pt)--(70pt, 30pt); \begin{scope}[xshift=10pt, yshift=30pt]
+	\draw [thick, rotate=270,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=10pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=50pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=70pt, yshift=10pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+تساعد الألوان المختلفة في شرح كيفية إنشاء~$h_2$. نضع أولًا نسخًا
+مصغرة من الجزء غير~الأحمر من~$h_1$ في أرباع مربعنا: السفلي الأيسر
+والعلوي الأيسر والعلوي الأيمن والسفلي الأيمن (وقد رُسمت بالأسود). ثم
+نصل الأشكال الأربعة (بخطوط~خضراء). وأخيرًا نصل شكلنا بحد المربع
+(بخطوط~حمراء).
+
+ننتقل الآن إلى~$h_3$. فكما صُنعت
+$h_2$ من أربع نسخ مصغرة متصلة من الجزء غير الأحمر من~$h_1$، تتكون
+$h_3$ من أربع نسخ مصغرة من الجزء غير الأحمر من~$h_2$ (مرسومة
+بالأسود)، ثم تُوصل معًا (بخطوط~خضراء)، وتُوصل أخيرًا بحد المربع
+(بخطوط~حمراء).
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 10pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[thick, oldiagcolorC](5pt, 0pt)--(5pt, 5pt); 
+	\draw[thick, oldiagcolorC] (75pt, 0pt)--(75pt, 5pt); 
+	\draw[thick, oldiagcolorE] (5pt, 35pt)--(5pt, 45pt); 
+	\draw[thick, oldiagcolorE] (35pt, 45pt)--(45pt, 45pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt); \begin{scope}[xshift=5pt, yshift=35pt]
+	\draw [rotate=270, thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=5pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=45pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=75pt, yshift=5pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+نرى الآن النمط العام لتعريف $h_{n+1}$ انطلاقًا من $h_n$.
+وأخيرًا نعرّف المنحنى~$h$ \emph{نفسه} بالنهاية النقطية لهذه الدوال
+المتعاقبة~$h_1$،~$h_2$، \dots\@ أي، لكل~$x \in \unitsquare$:
+\begin{align*}
+	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+\end{align*}
+
+نبيّن الآن أن هذا المنحنى يملأ الفضاء. فعند رسم المنحنى~$h_n$ نفرض
+شبكة~$2^n \times 2^n$ على~$\unitsquare$. وبحسب مبرهنة فيثاغورس،
+قطر كل خلية في الشبكة طوله
+\[
+\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
+\]
+ومن الواضح أن~$h_n$ يمر بكل خلية من خلايا الشبكة. ومن ثم تبعد كل نقطة
+في~$\unitsquare$ عن نقطة ما على~$h_n$ مسافةً مقدارها $2^{(\frac{1}{2}-n)}$
+\emph{على الأكثر}. وقد عرّفنا~$h$ بوصفه نهاية الدوال~$h_1$،~$h_2$،
+~$h_3$، \dots\@ لذلك فإن أقصى مسافة تبعدها أي نقطة عن~$h$ تُعطى بما يأتي:
+\[
+\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+\]
+أي إن كل نقطة في~$\unitsquare$ تبعد مسافة~$0$ عن~$h$. وبعبارة أخرى،
+تقع كل نقطة من~$\unitsquare$ \emph{على} المنحنى. وهكذا يملأ~$h$ الفضاء!{}
+
+يبقى أن نبيّن أن~$h$ \emph{منحنى} بالفعل. ولكي نفعل ذلك، يجب أن نعرّف
+المفهوم. ويبني التعريف الحديث على تعريف قدمه جوردان عام 1887، أي قبل
+ظهور أول منحنى مالئ للفضاء ببضع سنوات فقط:
+
+\begin{defn}
+المنحنى تصوير متصل من~$\unitline$ إلى~$\Real^2$.
+\end{defn}
+
+وهذا تعريف حدسي إلى حد بعيد: فالمنحنى، حدسيًا، تصوير «أملس» يأخذ
+خطًا معياريًا إلى المستوى~$\Real^2$. ودالتنا~$h$ تصوير بالفعل من~$\unitline$
+إلى~$\Real^2$. فلا يبقى علينا إلا أن نبيّن أن~$h$ متصلة. وقد عرّفنا
+الاتصال في~\olref[limits]{sec} باستعمال ترميز~$\epsilon$/$\delta$.
+ونريد، بلغة عادية، أن نثبت ما يأتي: \emph{إذا عيّنتَ نقطة~$p$
+في~$\unitsquare$، ومعها أي درجة دقة مطلوبة~$\epsilon$، أمكننا إيجاد
+جزء مفتوح من~$\unitline$ بحيث تكون~$h(x)$ على مسافة أقل من~$\epsilon$
+من~$p$ لأي~$x$ في ذلك الجزء المفتوح.}
+
+فافترض إذن أنك عيّنتَ~$p$ و$\epsilon$. وهذا بمثابة رسم دائرة
+مركزها~$p$ ونصف قطرها~$\epsilon$ على~$\unitsquare$. (قد تتجاوز
+الدائرة حافة~$\unitsquare$، لكن ذلك لا يهم.) وتذكّر الآن أننا حين
+وصفنا الدالة~$h_n$ رسمنا شبكة~$2^n \times 2^n$ على~$\unitsquare$.
+ومن الواضح أنه مهما صغرت~$\epsilon$ فثمة~$n$ بحيث تقع خلية ما من
+الشبكة~$2^n \times 2^n$ على~$\unitsquare$ بكاملها داخل الدائرة التي
+مركزها~$p$ ونصف قطرها~$\epsilon$.
+
+فخذ إذن هذا~$n$، وليكن~$I$ أكبر جزء مفتوح من~$\unitline$ تصوّره~$h_n$
+بكامله داخل الخلية المعنية. (ومن الواضح أن~$(a,b)$ موجود، إذ سبق أن
+لاحظنا أن~$h_n$ يمر بكل خلية من خلايا الشبكة~$2^n\times 2^n$.)
+ويكفي الآن أن نبيّن أنه كلما كان~$x \in I$ وقعت النقطة~$h(x)$ في
+الخلية نفسها. ولبيان \emph{هذا} يكفي أن نبيّن أن~$h_m(x)$ يقع في
+الخلية نفسها لأي~$m > n$. لكن هذا واضح. فإذا تأملنا ما يحدث
+للدالة~$h_m$ عندما يكون~$m > n$، رأينا أن «الجزء نفسه» بالضبط من فاصل
+الوحدة يُصوَّر إلى الخلية ذاتها؛ وكل ما نفعله هو أننا نصوّره إلى تلك
+المنطقة على نحو يزداد تمددًا وتعرجًا.
+
+\end{document}

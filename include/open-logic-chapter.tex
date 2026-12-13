@@ -1,0 +1,61 @@
+\documentclass[openany]{memoir}
+
+\usepackage{subfiles}
+
+% Open Logic main path is 3 directories up for chapters; they live in
+% content/*/*
+% \newcommand*{\olpath}{../../..}
+
+% For a localization, put this file in `locale/<langid>/include/`
+% Comment out the line above, and uncomment the following line
+\newcommand*{\olpath}{../../../../..}
+
+% For a localization, uncomment the following lines and replace
+% <langid> by the two-character language code and <language> by the
+% babel language name of your translation
+\newcommand*{\ollangid}{ar}
+\newcommand*{\ollanguage}{arabic}
+
+\newcommand*{\olreferencelanguage}{english}
+\input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
+\input{\olpath/locale/\ollangid/open-logic-jobname.sty}
+\input{\olpath/sty/open-logic.sty}
+\input{\olpath/locale/\ollangid/open-logic-page-layout.sty}
+\input{\olpath/sty/open-logic-debug.sty}
+
+\def\thechapter{\theolchapter}
+
+\pagestyle{openlogic}
+
+% Exact native Arabic citation, bibliography and footer scopes.
+\input{\olpath/locale/\ollangid/open-logic-citation-direction.sty}
+\input{\olpath/locale/\ollangid/open-logic-bibliography-direction.sty}
+\input{\olpath/locale/\ollangid/open-logic-footer-word-direction.sty}
+
+
+% Standalone examples can have no photograph or bibliography entries.
+% Retain the debug bibliography and photo list whenever they have content.
+\newif\ifARPhotoUsed
+\NewCommandCopy\ARPhotoList\photocredits
+\AddToHook{begindocument/end}{%
+  \NewCommandCopy\ARPhotoOriginal\olphoto
+  \renewcommand*\olphoto{\global\ARPhotoUsedtrue\ARPhotoOriginal}}
+\renewcommand*\photocredits{\ifARPhotoUsed\ARPhotoList\fi}
+\NewCommandCopy\ARActualBiblio\thebibliography
+\renewcommand*\thebibliography[1]{%
+  \ifstrequal{#1}{0}{\let\bibsection\relax}{}%
+  \ARActualBiblio{#1}}
+
+% Initialize the chapter identifier before the standalone title is set.
+\NewCommandCopy\ARStandaloneChapter\olchapter
+\RenewDocumentCommand\olchapter{o m m m}{%
+  \olchapterid[ar]{#2}{#3}%
+  \IfNoValueTF{#1}{\ARStandaloneChapter{#2}{#3}{#4}}%
+                  {\ARStandaloneChapter[#1]{#2}{#3}{#4}}}
+\begin{document}
+
+This file should not be compiled on its own. It is merely a template to
+compile chapters by themselves.
+
+\end{document}
+

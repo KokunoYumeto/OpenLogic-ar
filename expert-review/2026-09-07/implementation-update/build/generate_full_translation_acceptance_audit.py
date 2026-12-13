@@ -21,7 +21,7 @@ import sys
 from typing import Any
 
 
-DEFAULT_ENGLISH_ROOT = Path(r"C:\interlanguage-production\openlogic-interfarsi\repo\source\upstream")
+DEFAULT_ENGLISH_ROOT = Path(r"openlogic-interfarsi\repo\source\upstream")
 DEFAULT_METADATA = "evidence/classical/SOURCE_RECONCILIATION_METADATA_20260905.json"
 AUDIT_PATH = "evidence/classical/FULL_TRANSLATION_ACCEPTANCE_AUDIT.json"
 MARKDOWN_PATH = "evidence/classical/FULL_TRANSLATION_ACCEPTANCE_AUDIT.md"

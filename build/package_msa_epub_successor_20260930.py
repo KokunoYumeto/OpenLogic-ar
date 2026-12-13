@@ -88,7 +88,7 @@ def package(directory):
     require(identity(ledger) == body['choice_ledger'], 'Correction ledger differs')
     extra['qa/current-quantifier/CHOICE_LEDGER.json'] = ledger.read_bytes()
     extra['qa/current-quantifier/SOURCE_QUANTIFIER_RULES.tex'] = (
-        ROOT / 'source/locale/ar/content/first-order-logic/natural-deduction/quantifier-rules.tex').read_bytes()
+        ROOT / 'content/first-order-logic/natural-deduction/quantifier-rules.tex').read_bytes()
     visual_path = directory / 'VISUAL_SECTION_CHECK.json'
     visual = json.loads(visual_path.read_bytes())
     require(visual['status'] == 'PASS_TARGETED_TWO_PROFILE_RENDER_AND_FOOTNOTE' and
@@ -138,7 +138,7 @@ def package(directory):
         with zipfile.ZipFile(target, 'w', allowZip64=True) as output:
             def write(name, raw):
                 require(not name.startswith('/') and '..' not in Path(name).parts and
-                        b'C:/Users/' not in raw and b'C:\\Users\\' not in raw, 'Unsafe public source member')
+                        b'C' b':/Users/' not in raw and b'C' b':\\Users\\' not in raw, 'Unsafe public source member')
                 item = zipfile.ZipInfo(name, (2026, 9, 30, 0, 0, 0))
                 item.create_system = 3; item.external_attr = 0o100644 << 16
                 item.compress_type = zipfile.ZIP_DEFLATED

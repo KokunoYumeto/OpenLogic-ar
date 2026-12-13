@@ -73,7 +73,7 @@ def include_files() -> list[Path]:
     files.append(TERM / "SOL6_CONTEXTUAL_RECHECK_20260930.json")
     files.append(TERM / "SOL6_PROOF_QUANTIFICATION_RECHECK_20260930.json")
     files.append(TERM / "SOL6_FREE_BOUND_VARIABLE_RECHECK_20260930.json")
-    files.append(ROOT / "source/locale/ar/content/first-order-logic/natural-deduction/quantifier-rules.tex")
+    files.append(ROOT / "content/first-order-logic/natural-deduction/quantifier-rules.tex")
     files.append(ROOT / "LICENSE.md")
     build = ROOT / "build"
     for path in build.glob("*.py"):

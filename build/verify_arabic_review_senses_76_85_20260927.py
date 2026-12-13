@@ -18,7 +18,7 @@ BASE = ROOT / "expert-review/2026-09-26-final-page-review/arabic-senses-76-85"
 OVERLAY = ROOT / "evidence/classical/terminology/ARABIC_SENSES_BATCH_76_85_20260927.json"
 INDEX = ROOT / "tmp/expert-index-final-pages-20260926-r1/EXPERT_REVIEW_INDEX.json"
 EXPECTED_INDEX_SHA = "FCBBA8B6F6EFEBA4C515B829843A19DC33750B587F10702898A6DD37BB4D4B12"
-DICTIONARY = Path("C:/interlanguage-production/openlogic-arabic-dual-notation/sources/DAM2018ENAR/معجم مصطلحات الرياضيات.pdf")
+DICTIONARY = Path("openlogic-arabic-dual-notation/sources/DAM2018ENAR/معجم مصطلحات الرياضيات.pdf")
 
 
 def sha_bytes(data: bytes) -> str:

@@ -99,7 +99,7 @@ def package(directory: Path) -> dict:
     names['SOURCE_MANIFEST.json'] = (json.dumps({'schema':'exact-reviewed-epub-source-v1','members':manifest},ensure_ascii=False,indent=2)+'\n').encode('utf-8')
     with zipfile.ZipFile(target, 'w', allowZip64=True) as output:
         for name, raw in sorted(names.items()):
-            require(b'C:/Users/' not in raw and b'C:\\Users\\' not in raw, 'Personal path in public archive: ' + name)
+            require(b'C' b':/Users/' not in raw and b'C' b':\\Users\\' not in raw, 'Personal path in public archive: ' + name)
             info = zipfile.ZipInfo(name, (2026,9,30,0,0,0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.create_system = 3

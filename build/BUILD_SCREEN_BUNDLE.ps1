@@ -38,8 +38,8 @@ $entries = @(
   @{Source="evidence\inventories\RAW_SCREEN_BUILD_EVIDENCE_SHA256.tsv"; Destination="inventories/RAW_SCREEN_BUILD_EVIDENCE_SHA256.tsv"},
   @{Source="evidence\inventories\SCREEN_SOURCE_BINDING_SHA256.tsv"; Destination="inventories/SCREEN_SOURCE_BINDING_SHA256.tsv"},
   @{Source=$inventoryRelative; Destination="inventories/SCREEN_BUNDLE_SHA256.tsv"},
-  @{Source="source\locale\ar\open-logic-complete-ar-screen.tex"; Destination="source/locale/ar/open-logic-complete-ar-screen.tex"},
-  @{Source="source\locale\ar\open-logic-closure-supplement-ar-screen.tex"; Destination="source/locale/ar/open-logic-closure-supplement-ar-screen.tex"}
+  @{Source="edition\previous-drivers\open-logic-complete-ar-screen.tex"; Destination="edition/previous-drivers/open-logic-complete-ar-screen.tex"},
+  @{Source="edition\previous-drivers\open-logic-closure-supplement-ar-screen.tex"; Destination="edition/previous-drivers/open-logic-closure-supplement-ar-screen.tex"}
 )
 
 $resolvedEntries = @()
