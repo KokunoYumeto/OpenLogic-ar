@@ -1,7 +1,9 @@
 # Open Logic — Classical Arabic
 
+The `ar-classical` branch holds the Classical Arabic edition. The Modern Standard Arabic edition is on `main` in the same repository.
+
 <!-- olp-release:begin -->
-## Current release: [`ar-classical-olp-0722-a699128f-20261211`](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-classical-olp-0722-a699128f-20261211)
+## Current release · [`ar-classical-olp-0722-a699128f-20261213`](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-classical-olp-0722-a699128f-20261213)
 
 - `00-open-logic-ar-classical-a699128f.pdf` — complete Classical Arabic reader, Eastern Arabic RTL notation (`latexmk open-logic-complete` → `open-logic-complete-ar-classical.pdf`)
 - `01-open-logic-ar-classical-source-a699128f.zip` — this release's complete editable source repository (`OpenLogic/locale/ar-classical` layout on branch `ar-classical`)
@@ -11,7 +13,7 @@ The files of the earlier release [`ar-openlogic-epubs-classical-20261201`](https
 <!-- olp-release:end -->
 
 
-Clone upstream OpenLogic, then clone this repository as `OpenLogic/locale/ar-classical`. Start the following commands in `locale/ar-classical`. The root `latexmkrc` selects `lualatex`; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in `BUILD.md`.
+Clone upstream OpenLogic at `a699128f`, then clone the `ar-classical` branch of this repository as `OpenLogic/locale/ar-classical`. Start the following commands in `locale/ar-classical`. The root `latexmkrc` selects `lualatex`; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in `BUILD.md`.
 
 ```sh
 latexmk open-logic-complete
@@ -23,9 +25,9 @@ latexmk -lualatex basics
 
 Use the corresponding filename for any part, chapter, or standalone section. The files in `include/` are templates loaded by content files.
 
-Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. This release is synchronized to the accepted upstream English baseline `a699128f` (`722/722` units). This edition carries 603 proposed corrections to the English text that are still pending upstream review, listed in `PROPOSED_CORRECTIONS_CARRIED.tsv`.
+Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. This release is synchronized to the accepted upstream English baseline `a699128f` (`722/722` units). This edition carries 1391 proposed corrections to the English text that are still under upstream review and are listed in `PROPOSED_CORRECTIONS_CARRIED.tsv`.
 
-The original credits and licenses remain in this repository. This Classical Arabic edition is AI-translated by GPT-5.6 Sol, GPT-6 Sol, and GPT-6 Astra (OpenAI Codex), at reasoning effort ultra, from the upstream Open Logic Project English text, synchronized to commit `a699128f`; layout migration and documentation by GPT-6 Astra (ChatGPT Pro mode); `a699128f` synchronization, LuaLaTeX RTL typography fixes, audit, and release packaging by Gemini 4 Neon (Google) at extra high effort; coordination and review by Claude Opus 5.5 (Anthropic) at effort max. No independent human or native-speaker review is claimed.
+The Open Logic Project contributors wrote the English text. GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra translated it into Classical Arabic and revised the wording. GPT-6 Sol in OpenAI Codex at reasoning effort ultra typeset and assembled the classical edition and worked on the EPUB conversion. GPT-6 Astra in OpenAI Codex at reasoning effort ultra corrected the direction of Latin function names and Unicode mappings in the PDF. GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra corrected the quantifier rules. GPT-6 Astra (ChatGPT Pro mode) translated the November English changes and proposed corrections, rebuilt the classical edition and prepared the layout migration and documentation. Claude Opus 5.5 (Anthropic) at effort max integrated and checked the November work, addressed three earlier English errors, checked the classical EPUB and coordinated the later update. Gemini 4 Neon (Google) at extra high effort prepared the update to a699128f, right-to-left typesetting fixes and packaging tools. GPT-6 Astra (ChatGPT Pro mode) checked the current sources, repaired omissions and prepared this release. This independent AI translation has no claim of human or native-speaker review or endorsement by the Open Logic Project.
 
 ## Provenance and earlier instructions
 

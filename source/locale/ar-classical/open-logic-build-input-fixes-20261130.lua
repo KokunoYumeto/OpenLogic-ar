@@ -1,4 +1,4 @@
--- AI-produced: GPT-6 Astra Pro (OpenAI); ChatGPT Pro mode; effort not separately exposed.
+-- AI-produced: GPT-6 Astra (ChatGPT Pro mode).
 -- Generated from the byte-bound BUILD_INPUT_FIXES.json; unit files remain unchanged.
 local patches = {
   {id=[=[OLP-0132-missing-false-branch]=], suffix=[=[/ar-classical-presentation/content/first-order-logic/completeness/construction-of-model.tex]=], line=93, before=[=[}]=], after=[=[}{}]=], buffer_before=[=[}]=], buffer_after=[=[}{}]=], seen=0, opened=0},

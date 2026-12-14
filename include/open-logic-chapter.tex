@@ -30,6 +30,33 @@
 % Exact native Classical Arabic citation scope; native Arabic notes retain their family.
 \input{\olpath/locale/\ollangid/open-logic-citation-direction.sty}
 
+% Standalone drivers inherit a debug source link. The output suffix
+% belongs to the PDF job, never to the original section filename.
+\edef\olfilename{\oljobname.tex}
+\edef\olfilebase{\directlua{
+ local dir = lfs.currentdir():gsub(string.char(92),"/")
+ local rel = dir:match("/locale/ar[-]classical/(content/.*)$")
+ if rel then tex.sprint(-2,rel.."/") end
+}}
+% Avoid empty end lists. Photo-bearing texts and nonempty bibliographies
+% continue through the usual debug commands.
+\newif\ifClassicalPhotoUsed
+\NewCommandCopy\ClassicalPhotoList\photocredits
+\AddToHook{begindocument/end}{%
+  \NewCommandCopy\ClassicalActualPhoto\olphoto
+  \renewcommand*\olphoto{\global\ClassicalPhotoUsedtrue\ClassicalActualPhoto}}
+\renewcommand*\photocredits{\ifClassicalPhotoUsed\ClassicalPhotoList\fi}
+\NewCommandCopy\ClassicalActualBiblio\thebibliography
+\renewcommand*\thebibliography[1]{%
+  \ifstrequal{#1}{0}{\let\bibsection\relax}{}%
+  \ClassicalActualBiblio{#1}}
+% Assign the supplied identifier before memoir prints the chapter number.
+\NewCommandCopy\ClassicalStandaloneChapter\olchapter
+\RenewDocumentCommand\olchapter{o m m m}{%
+  \olchapterid[ar-classical]{#2}{#3}%
+  \IfNoValueTF{#1}{\ClassicalStandaloneChapter{#2}{#3}{#4}}%
+                  {\ClassicalStandaloneChapter[#1]{#2}{#3}{#4}}}
+
 \begin{document}
 
 This file should not be compiled on its own. It is merely a template to

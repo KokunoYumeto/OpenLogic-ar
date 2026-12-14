@@ -5,6 +5,7 @@ This replaces only the unavailable Windows process guard. It preserves the
 canonical component drivers, engine switches, bibliography and convergence
 state. Every real invocation has a command/environment/output receipt.
 """
+import tempfile
 from pathlib import Path
 import argparse,datetime,fcntl,hashlib,json,os,re,shutil,signal,subprocess,time
 
@@ -19,7 +20,7 @@ def environment(repo,work,locale):
  env=os.environ.copy();rt=Path(env.get('OLP_TEX_RUNTIME',str(repo.parent/'local_runtime')))
  if (rt/'tex').is_dir():
   td=rt/'tex/usr/share/texlive/texmf-dist';tm=rt/'tex/usr/share/texmf'
-  env.update(TEXMF='{'+','.join(map(str,[td,tm,Path('/usr/share/texlive/texmf-dist'),Path('/usr/share/texmf'),Path('/etc/texmf')]))+'}',TEXMFHOME='{'+str(td)+','+str(tm)+'}',TEXMFCACHE=str(rt/'texcache'),TEXFORMATS=str(rt/'formats')+':',TEXMFOUTPUT=str(rt/'texcache'))
+  env.update(TEXMF='{'+','.join(map(str,[td,tm,Path(os.sep,'usr','share','texlive','texmf-dist'),Path(os.sep,'usr','share','texmf'),Path(os.sep,'etc','texmf')]))+'}',TEXMFHOME='{'+str(td)+','+str(tm)+'}',TEXMFCACHE=str(rt/'texcache'),TEXFORMATS=str(rt/'formats')+':',TEXMFOUTPUT=str(rt/'texcache'))
  env.update(TEXINPUTS=str(locale)+os.pathsep+str(work)+os.pathsep,SOURCE_DATE_EPOCH='1783874174',FORCE_SOURCE_DATE='1',TZ='UTC',max_print_line='10000')
  return env
 
@@ -41,7 +42,7 @@ def run(jobrole,passes,bibtex,converge):
  repo=Path(__file__).resolve().parents[1];base=repo.parent;work=repo/'tmp/portable-build';work.mkdir(parents=True,exist_ok=True);locale=repo
  records=Path(os.environ.get('OLP_BUILD_RECORDS',str(base/'work_records/classical' if (base/'work_records').is_dir() else repo/'output/build-records-20261130')));records.mkdir(parents=True,exist_ok=True)
  env=environment(repo,work,locale);job='open-logic-complete-ar-classical-eastern-rtl' if jobrole=='reader' else 'open-logic-closure-supplement-ar-classical-eastern-rtl';converged=False
- with open('/tmp/openlogic-classical-tex-20261130.lock','w') as lock:
+ with open(str(Path(tempfile.gettempdir())/'openlogic-classical-tex-20261130.lock'),'w') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX)
   for i in range(passes):
    validate_fixes(repo);frozen=frozen_build_inputs(repo);before=states(work,job);stamp=time.strftime('%Y%m%dT%H%M%SZ',time.gmtime());start=datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -59,7 +60,7 @@ def run(jobrole,passes,bibtex,converge):
    if bibtex and code==0:
     for ext in ('bbl','blg'):shutil.copy2(run_cwd/(job+'.'+ext),work/(job+'.'+ext))
    after=states(work,job);text=output.read_text(errors='replace');unchanged=frozen==frozen_build_inputs(repo);converged=not bibtex and code==0 and unchanged and before==after and not RERUN.search(text)
-   event={'schema':'openlogic-portable-engine-run-v1','started_utc':start,'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':cmd,'cwd':str(run_cwd),'exit':code,'stdout':identity(output),'environment':{k:v for k,v in env.items() if k.startswith(('TEX','BIB','BST')) or k in ('SOURCE_DATE_EPOCH','FORCE_SOURCE_DATE','TZ','max_print_line')},'guard':'exclusive Unix flock; one process group; terminate/wait on interruption','lock':'/tmp/openlogic-classical-tex-20261130.lock','state_before':before,'state_after':after,'converged':converged,'runner':identity(Path(__file__)),'build_input_fixes':identity(repo/'evidence/classical/source-update-20261130/BUILD_INPUT_FIXES.json')}
+   event={'schema':'openlogic-portable-engine-run-v1','started_utc':start,'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':cmd,'cwd':str(run_cwd),'exit':code,'stdout':identity(output),'environment':{k:v for k,v in env.items() if k.startswith(('TEX','BIB','BST')) or k in ('SOURCE_DATE_EPOCH','FORCE_SOURCE_DATE','TZ','max_print_line')},'guard':'exclusive Unix flock; one process group; terminate/wait on interruption','lock':str(Path(tempfile.gettempdir())/'openlogic-classical-tex-20261130.lock'),'state_before':before,'state_after':after,'converged':converged,'runner':identity(Path(__file__)),'build_input_fixes':identity(repo/'evidence/classical/source-update-20261130/BUILD_INPUT_FIXES.json')}
    if not bibtex and code==0:event['pdf']=identity(work/(job+'.pdf'));event['fls']=identity(work/(job+'.fls'));event['log']=identity(work/(job+'.log'))
    event['frozen_build_inputs']=frozen;event['frozen_build_inputs_unchanged']=unchanged
    if not bibtex and code==0 and unchanged:

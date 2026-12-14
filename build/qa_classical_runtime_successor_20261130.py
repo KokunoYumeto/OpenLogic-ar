@@ -22,6 +22,7 @@ def _olp_live_path(base, *parts):
                 break
     return base / destination
 
+import tempfile
 from pathlib import Path
 import argparse,collections,datetime,fcntl,hashlib,json,os,re,shutil,signal,subprocess,sys
 import fitz
@@ -189,7 +190,7 @@ def main():
  for p in sorted((r).glob('open-logic-*.tex')):
   if 'complete' not in p.name and 'closure-supplement' not in p.name:inputs.append(identity(p))
  for p in [r/'source/locale/ar-classical/open-logic-build-input-fixes-20261130.lua',r/'fonts/scheherazade-2.100/Scheherazade-Regular.ttf',r/'fonts/scheherazade-2.100/Scheherazade-Bold.ttf',r/'source/locale/ar/fonts/vendor/xits-1.302/XITSMath-Regular.otf']:inputs.append(identity(p))
- with open('/tmp/openlogic-classical-tex-20261130.lock','w') as lock:
+ with open(str(Path(tempfile.gettempdir())/'openlogic-classical-tex-20261130.lock'),'w') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX);primary,pr=compile_probe(r,root,'primary');pf=inspect(primary);replay,rr=compile_probe(r,root,'replay');rf=inspect(replay)
  require(pf['pdf']['sha256']==rf['pdf']['sha256'],'probe replay PDF bytes differ')
  require(pr[-1]['transitive_inputs']==rr[-1]['transitive_inputs'],'probe replay transitive input inventories differ')

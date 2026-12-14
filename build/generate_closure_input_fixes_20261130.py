@@ -8,7 +8,7 @@ for x in rows:
  b=(r/x['path']).read_bytes();assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256'],x['id']
  assert b.decode().splitlines()[x['line']-1]==x['before'],x['id']
  assert (x['path'],x['line']) not in seen;seen.add((x['path'],x['line']))
-lua='''-- AI-produced: GPT-6 Astra Pro (OpenAI); ChatGPT Pro mode; effort not separately exposed.
+lua='''-- AI-produced: GPT-6 Astra (ChatGPT Pro mode).
 -- Generated from the byte-bound CLOSURE_BUILD_INPUT_FIXES.json; unit files remain unchanged.
 local patches = {\n'''
 def q(s):return '[=['+s+']=]'

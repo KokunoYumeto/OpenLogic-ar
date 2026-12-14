@@ -55,9 +55,9 @@ TEX_OPTIONS = (
     "-output-directory=<isolated-work-directory>",
 )
 AI_AGENT = "ChatGPT Pro mode"
-AI_MODEL = "GPT-6 Astra Pro (OpenAI)"
-AI_EFFORT = "not separately exposed"
-AI_DISCLOSURE = "GPT-6 Astra Pro (OpenAI); ChatGPT Pro mode; effort not separately exposed"
+AI_MODEL = "GPT-6 Astra"
+AI_EFFORT = "ChatGPT Pro mode"
+AI_DISCLOSURE = "GPT-6 Astra (ChatGPT Pro mode)"
 RTL_LINK_REPAIR_RELATIVE = "build/repair_rtl_link_rects_letter_ar.py"
 RTL_LINK_REPAIR_CORE_RELATIVE = "build/repair_rtl_link_rects_ar.py"
 COMPLETE_ASSEMBLER_RELATIVE = "build/assemble_complete_722_reader.py"
@@ -2055,7 +2055,7 @@ def assemble(
             "effort": AI_EFFORT,
             "stable_disclosure": AI_DISCLOSURE,
             "disclosure_ar": (
-                "أنشأ GPT-6 Astra Pro (OpenAI)، ChatGPT Pro mode هذا الملف "
+                "أنشأ GPT-6 Astra (ChatGPT Pro mode) هذا الملف "
                 "التجميعي وإيصال التحقق وإعادة الإنتاج؛ والعمل المنجز هو تجميع "
                 "مصادر لاتخ والتحقق الحتمي من الهوية والترتيب والتغطية والتجزئة، "
                 "ولا يُدَّعى إجراء مراجعة بشرية."

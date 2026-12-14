@@ -1,4 +1,4 @@
--- AI-produced: GPT-6 Astra Pro (OpenAI); ChatGPT Pro mode; effort not separately exposed.
+-- AI-produced: GPT-6 Astra (ChatGPT Pro mode).
 -- Generated from the byte-bound CLOSURE_BUILD_INPUT_FIXES.json; unit files remain unchanged.
 local patches = {
   {id=[=[OLP-0658-closure-layout-521]=], suffix=[=[/ar-classical-presentation/content/proof-theory/cut-elimination/interpolation.tex]=], line=521, before=[=[    \Lang L_{\OLMathNumeral{1}} &= \Lang L({\OLId{greek-variable}{Gamma}}, {\OLId{latin-looped}{R}}({\OLId{latin-ordinary}{c}}_{\OLMathNumeral{1}},\dots,{\OLId{latin-ordinary}{c}}_{\OLId{latin-ordinary}{n}})), &]=], after=[=[    \Lang L_{\OLMathNumeral{1}} &= \Lang L({\OLId{greek-variable}{Gamma}}, {\OLId{latin-looped}{R}}({\OLId{latin-ordinary}{c}}_{\OLMathNumeral{1}},\dots,{\OLId{latin-ordinary}{c}}_{\OLId{latin-ordinary}{n}})), \\]=], seen=0, opened=0},

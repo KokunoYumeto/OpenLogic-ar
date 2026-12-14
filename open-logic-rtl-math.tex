@@ -1107,6 +1107,7 @@
       tex.error("OpenLogic RTL math: unsupported literal fence code #1")
     else
       openlogic_classical_rtl_math = openlogic_classical_rtl_math or {}
+      local shift_overlay = dofile(OLLayoutActiveRoot .. "/open-logic-relation-ink.lua")
       local owner = openlogic_classical_rtl_math
       owner.literal_fences = owner.literal_fences or {}
       owner.literal_fences[#1] = {math = {m[1], m[2], m[3]},
@@ -1203,11 +1204,13 @@
       tex.error("OpenLogic RTL math: duplicate post-mlist callback owner")
     else
       openlogic_classical_rtl_math = openlogic_classical_rtl_math or {}
+      local shift_overlay = dofile(OLLayoutActiveRoot .. "/open-logic-relation-ink.lua")
       function openlogic_classical_rtl_math.ensure_math_dir(head)
         if head == nil then
           return head
         end
         local direction = tex.mathdirection
+        if direction == 1 then shift_overlay(head) end
         local first = node.new("dir")
         first.direction = direction
         head = node.insert_before(head, head, first)

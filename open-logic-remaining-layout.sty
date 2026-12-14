@@ -8,3 +8,33 @@
   \global\advance\OLPClassicalFrameCount by1\relax
   \ifnum\OLPClassicalFrameCount>2\par\clearpage\fi}{}%
 }
+
+% Increase descent clearance at the rules of the operator and
+% propositions-as-types tables only. Leave upper row clearance unchanged.
+\AtBeginEnvironment{tabular}{%
+ \ifboolexpr{(test {\ifdefstring{\theolpart}{fol}} and test {\ifdefstring{\theolchapter}{syn}} and test {\ifdefstring{\theolsection}{mai}}) or
+ (test {\ifdefstring{\theolpart}{int}} and test {\ifdefstring{\theolchapter}{pty}} and test {\ifdefstring{\theolsection}{int}})}{%
+  \dp\strutbox=\dimexpr\dp\strutbox+1pt\relax}{}}
+% Keep the three state marks just below the tape-head rings.
+\AtBeginEnvironment{figure}{%
+ \ifboolexpr{test {\ifdefstring{\theolpart}{tur}} and test {\ifdefstring{\theolchapter}{mac}} and test {\ifdefstring{\theolsection}{int}}}{%
+  \tikzset{every node/.append style={yshift=-1.1pt,scale=.84}}}{}}
+
+\makeatletter
+\AddToHook{env/proof/end}[olp-ac-end]{%
+  \ifsetendmark
+    \ifnum\value{endproofctr}=0
+      \ifvmode
+        \nobreak
+        \begingroup
+          \dimen@=\prevdepth
+          \nointerlineskip
+          \vbox to0pt{\vss\hbox to\linewidth{\hss\proofSymbol}\kern2pt}%
+          \prevdepth=\dimen@
+        \endgroup
+        \setendmarkfalse
+        \typeout{OLP-AC-PROOF-END=\arabic{currproofctr}}%
+      \fi
+    \fi
+  \fi}
+\makeatother
