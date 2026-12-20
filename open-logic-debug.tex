@@ -16,14 +16,16 @@
 % babel language name of your translation
 \newcommand*{\ollangid}{ar}
 \newcommand*{\ollanguage}{arabic}
+% cleveref has no names for Arabic. They are in open-logic-locale.sty.
+\newcommand*{\olreferencelanguage}{english}
+
+\input{\olpath/locale/\ollangid/open-logic-rtl.tex}
+
+\newcommand*{\oljobname}{open-logic-debug}
 
 \usepackage{gitinfo2}
 
-\newcommand*{\olreferencelanguage}{english}
-\input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
-\providecommand*{\oljobname}{open-logic-debug}
 \input{\olpath/sty/open-logic.sty}
-\input{\olpath/locale/\ollangid/open-logic-page-layout.sty}
 \input{\olpath/sty/open-logic-debug.sty}
 
 % all sections have filename & link to GitHub printed
@@ -40,11 +42,6 @@
 
 \pagestyle{openlogic}
 
-% Exact native Arabic citation, bibliography and footer scopes.
-\input{\olpath/locale/\ollangid/open-logic-citation-direction.sty}
-\input{\olpath/locale/\ollangid/open-logic-bibliography-direction.sty}
-\input{\olpath/locale/\ollangid/open-logic-footer-word-direction.sty}
-
 \begin{document}
 
 \begin{titlingpage}
@@ -54,15 +51,17 @@
 \MakeUppercase{\OLTname}
 \vskip 3ex
 \normalfont\huge
-العربية — نسخة التنقيح
+نسخة التنقيح
 \ifdefined\ollangid
-  \quad (\texttt{\ollangid})
+  \quad (العربية~/ \ollangid)
 \fi
 \vskip 4ex
 \textbf{\href{http://openlogicproject.org/}{\OLPname}}
 \vskip 4ex
 \Large
-\today
+ترجمة بالذكاء الاصطناعي (مجموعة KokunoYumeto)\\
+المراجعة\gitRel: \gitAbbrevHash{} (\gitBranch)\\
+\gitAuthorDate
 
 \end{raggedleft}
 
@@ -75,7 +74,7 @@
 % make links red green
 \hypersetup{urlcolor=[rgb]{0.5,0,0}}
 
-\pagestyle{headings}
+\pagestyle{giheadings}
 
 \tableofcontents*
 

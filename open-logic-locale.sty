@@ -1,13 +1,10 @@
-% Arabic localization for the Open Logic Project.
-% Keep localization keys and command names invariant.
-% Official Arabic license terminology: https://creativecommons.org/licenses/by/4.0/
+% النصوص الثابتة للترجمة العربية
 
 \setlocalecaption{arabic}{photocredits}{بيانات نسب الصور}
 \setlocalecaption{arabic}{history}{ملاحظات تاريخية}
 \setlocalecaption{arabic}{reading}{قراءات إضافية}
 \setlocalecaption{arabic}{appendix}{ملحق}
 \setlocalecaption{arabic}{appendices}{ملاحق}
-
 \setlocalecaption{arabic}{theorem}{مبرهنة}
 \setlocalecaption{arabic}{example}{مثال}
 \setlocalecaption{arabic}{definition}{تعريف}
@@ -21,7 +18,6 @@
 \setlocalecaption{arabic}{note}{تنبيه}
 \setlocalecaption{arabic}{case}{حالة}
 \setlocalecaption{arabic}{convention}{اصطلاح}
-
 \setlocalecaption{arabic}{OLP}{مشروع المنطق المفتوح}
 \setlocalecaption{arabic}{OLT}{نص المنطق المفتوح}
 \setlocalecaption{arabic}{OLTlink}{https://github.com/OpenLogicProject/OpenLogic}
@@ -30,66 +26,476 @@
 \setlocalecaption{arabic}{editorialboard}{هيئة التحرير}
 \setlocalecaption{arabic}{contributors}{المساهمون}
 
-\addto\extrasarabic{%
-% Localize reference-list separators as well as the object names.  Defining
-% these in the language hook also covers language selection before cleveref's
-% begin-document defaults are installed. Labels and link destinations do not
-% change. Evidence: SOL6_ARABIC_REFERENCE_LOCALIZATION_20260930.json.
-\def\crefrangeconjunction{ إلى\nobreakspace}%
-\def\crefpairconjunction{ و\nobreakspace}%
-\def\crefmiddleconjunction{، }%
-\def\creflastconjunction{، و\nobreakspace}%
-\def\crefpairgroupconjunction{ و\nobreakspace}%
-\def\crefmiddlegroupconjunction{، }%
-\def\creflastgroupconjunction{، و\nobreakspace}%
-\crefname{enumi}{بند}{بنود}%
-\Crefname{enumi}{بند}{بنود}%
-\crefname{enumii}{بند}{بنود}%
-\Crefname{enumii}{بند}{بنود}%
-\crefname{enumiii}{بند}{بنود}%
-\Crefname{enumiii}{بند}{بنود}%
-\crefname{enumiv}{بند}{بنود}%
-\Crefname{enumiv}{بند}{بنود}%
-\crefname{part}{جزء}{أجزاء}%
-\Crefname{part}{جزء}{أجزاء}%
-\crefname{chapter}{فصل}{فصول}%
-\Crefname{chapter}{فصل}{فصول}%
-\crefname{section}{قسم}{أقسام}%
-\Crefname{section}{قسم}{أقسام}%
-\crefname{page}{صفحة}{صفحات}%
-\Crefname{page}{صفحة}{صفحات}%
-\crefname{thm}{مبرهنة}{مبرهنات}%
-\Crefname{thm}{مبرهنة}{مبرهنات}%
-\crefname{ex}{مثال}{أمثلة}%
-\Crefname{ex}{مثال}{أمثلة}%
-\crefname{defn}{تعريف}{تعريفات}%
-\Crefname{defn}{تعريف}{تعريفات}%
-\crefname{lem}{قضية مساعدة}{قضايا مساعدة}%
-\Crefname{lem}{قضية مساعدة}{قضايا مساعدة}%
-\crefname{prop}{قضية}{قضايا}%
-\Crefname{prop}{قضية}{قضايا}%
-\crefname{prob}{مسألة}{مسائل}%
-\Crefname{prob}{مسألة}{مسائل}%
-\crefname{rem}{ملاحظة}{ملاحظات}%
-\Crefname{rem}{ملاحظة}{ملاحظات}%
-\crefname{cor}{نتيجة لازمة}{نتائج لازمة}%
-\Crefname{cor}{نتيجة لازمة}{نتائج لازمة}%
-\crefname{axiom}{بديهية}{بديهيات}%
-\Crefname{axiom}{بديهية}{بديهيات}%
-\crefname{note}{تنبيه}{تنبيهات}%
-\Crefname{note}{تنبيه}{تنبيهات}%
-\crefname{case}{حالة}{حالات}%
-\Crefname{case}{حالة}{حالات}%
-\crefname{conv}{اصطلاح}{اصطلاحات}%
-\Crefname{conv}{اصطلاح}{اصطلاحات}%
-\crefname{figure}{شكل}{أشكال}%
-\Crefname{figure}{شكل}{أشكال}%
-\crefname{table}{جدول}{جداول}%
-\Crefname{table}{جدول}{جداول}%
-\crefname{equation}{معادلة}{معادلات}%
-\Crefname{equation}{معادلة}{معادلات}%
-}
+% babel sets the fixed texts of a language that it loads from its locale files
+% inside a language switch. The address of the source has to stay without it.
+\babelensure[exclude=\OLTlinkname]{arabic}
 
+% Names for cross-references. The texts use \zcref and \zcpageref.
+\ifdefined\zcsetup
+% sty/open-logic.sty loads zref-clever.
+% Examples, lemmas, propositions, corollaries and definitions share the theorem
+% counter, and exercises restart in every chapter. Without this line, lists of
+% references to several chapters come out in the wrong order.
+\zcsetup{counterresetby={ex=chapter,lem=chapter,prop=chapter,cor=chapter,defn=chapter,probd=chapter}}
+% In an appendix, a section keeps the name of a section.
+\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section}}}
+\zcDeclareLanguage[gender={m,f},variants={nom,acc,gen}]{arabic}
+\zcsetup{cap=false,lang=arabic}
+\zcLanguageSetup{arabic}{
+  namesep={\nobreakspace},
+  rangesep={ إلى\nobreakspace},
+  pairsep={ و\nobreakspace},
+  listsep={، },
+  lastsep={، و\nobreakspace},
+  tpairsep={ و\nobreakspace},
+  tlistsep={، },
+  tlastsep={، و\nobreakspace},
+  type=appendix,
+    gender=m,
+    variant=nom,
+    name-sg={ملحق},
+    name-pl={ملاحق},
+    Name-sg={ملحق},
+    Name-pl={ملاحق},
+    variant=acc,
+    name-sg={ملحق},
+    name-pl={ملاحق},
+    Name-sg={ملحق},
+    Name-pl={ملاحق},
+    variant=gen,
+    name-sg={ملحق},
+    name-pl={ملاحق},
+    Name-sg={ملحق},
+    Name-pl={ملاحق},
+  type=axiom,
+    gender=f,
+    variant=nom,
+    name-sg={بديهية},
+    name-pl={بديهيات},
+    Name-sg={بديهية},
+    Name-pl={بديهيات},
+    variant=acc,
+    name-sg={بديهية},
+    name-pl={بديهيات},
+    Name-sg={بديهية},
+    Name-pl={بديهيات},
+    variant=gen,
+    name-sg={بديهية},
+    name-pl={بديهيات},
+    Name-sg={بديهية},
+    Name-pl={بديهيات},
+  type=case,
+    gender=f,
+    variant=nom,
+    name-sg={حالة},
+    name-pl={حالات},
+    Name-sg={حالة},
+    Name-pl={حالات},
+    variant=acc,
+    name-sg={حالة},
+    name-pl={حالات},
+    Name-sg={حالة},
+    Name-pl={حالات},
+    variant=gen,
+    name-sg={حالة},
+    name-pl={حالات},
+    Name-sg={حالة},
+    Name-pl={حالات},
+  type=chapter,
+    gender=m,
+    variant=nom,
+    name-sg={فصل},
+    name-pl={فصول},
+    Name-sg={فصل},
+    Name-pl={فصول},
+    variant=acc,
+    name-sg={فصل},
+    name-pl={فصول},
+    Name-sg={فصل},
+    Name-pl={فصول},
+    variant=gen,
+    name-sg={فصل},
+    name-pl={فصول},
+    Name-sg={فصل},
+    Name-pl={فصول},
+  type=conv,
+    gender=m,
+    variant=nom,
+    name-sg={اصطلاح},
+    name-pl={اصطلاحات},
+    Name-sg={اصطلاح},
+    Name-pl={اصطلاحات},
+    variant=acc,
+    name-sg={اصطلاح},
+    name-pl={اصطلاحات},
+    Name-sg={اصطلاح},
+    Name-pl={اصطلاحات},
+    variant=gen,
+    name-sg={اصطلاح},
+    name-pl={اصطلاحات},
+    Name-sg={اصطلاح},
+    Name-pl={اصطلاحات},
+  type=corollary,
+    gender=f,
+    variant=nom,
+    name-sg={نتيجة لازمة},
+    name-pl={نتائج لازمة},
+    Name-sg={نتيجة لازمة},
+    Name-pl={نتائج لازمة},
+    variant=acc,
+    name-sg={نتيجة لازمة},
+    name-pl={نتائج لازمة},
+    Name-sg={نتيجة لازمة},
+    Name-pl={نتائج لازمة},
+    variant=gen,
+    name-sg={نتيجة لازمة},
+    name-pl={نتائج لازمة},
+    Name-sg={نتيجة لازمة},
+    Name-pl={نتائج لازمة},
+  type=definition,
+    gender=m,
+    variant=nom,
+    name-sg={تعريف},
+    name-pl={تعريفات},
+    Name-sg={تعريف},
+    Name-pl={تعريفات},
+    variant=acc,
+    name-sg={تعريف},
+    name-pl={تعريفات},
+    Name-sg={تعريف},
+    Name-pl={تعريفات},
+    variant=gen,
+    name-sg={تعريف},
+    name-pl={تعريفات},
+    Name-sg={تعريف},
+    Name-pl={تعريفات},
+  type=equation,
+    gender=f,
+    variant=nom,
+    name-sg={معادلة},
+    name-pl={معادلات},
+    Name-sg={معادلة},
+    Name-pl={معادلات},
+    refbounds-first-sg={,(,),},
+    refbounds={(,,,)},
+    variant=acc,
+    name-sg={معادلة},
+    name-pl={معادلات},
+    Name-sg={معادلة},
+    Name-pl={معادلات},
+    variant=gen,
+    name-sg={معادلة},
+    name-pl={معادلات},
+    Name-sg={معادلة},
+    Name-pl={معادلات},
+  type=example,
+    gender=m,
+    variant=nom,
+    name-sg={مثال},
+    name-pl={أمثلة},
+    Name-sg={مثال},
+    Name-pl={أمثلة},
+    variant=acc,
+    name-sg={مثال},
+    name-pl={أمثلة},
+    Name-sg={مثال},
+    Name-pl={أمثلة},
+    variant=gen,
+    name-sg={مثال},
+    name-pl={أمثلة},
+    Name-sg={مثال},
+    Name-pl={أمثلة},
+  type=figure,
+    gender=m,
+    variant=nom,
+    name-sg={شكل},
+    name-pl={أشكال},
+    Name-sg={شكل},
+    Name-pl={أشكال},
+    variant=acc,
+    name-sg={شكل},
+    name-pl={أشكال},
+    Name-sg={شكل},
+    Name-pl={أشكال},
+    variant=gen,
+    name-sg={شكل},
+    name-pl={أشكال},
+    Name-sg={شكل},
+    Name-pl={أشكال},
+  type=item,
+    gender=m,
+    variant=nom,
+    name-sg={بند},
+    name-pl={بنود},
+    Name-sg={بند},
+    Name-pl={بنود},
+    variant=acc,
+    name-sg={بند},
+    name-pl={بنود},
+    Name-sg={بند},
+    Name-pl={بنود},
+    variant=gen,
+    name-sg={بند},
+    name-pl={بنود},
+    Name-sg={بند},
+    Name-pl={بنود},
+  type=lemma,
+    gender=f,
+    variant=nom,
+    name-sg={قضية مساعدة},
+    name-pl={قضايا مساعدة},
+    Name-sg={قضية مساعدة},
+    Name-pl={قضايا مساعدة},
+    variant=acc,
+    name-sg={قضية مساعدة},
+    name-pl={قضايا مساعدة},
+    Name-sg={قضية مساعدة},
+    Name-pl={قضايا مساعدة},
+    variant=gen,
+    name-sg={قضية مساعدة},
+    name-pl={قضايا مساعدة},
+    Name-sg={قضية مساعدة},
+    Name-pl={قضايا مساعدة},
+  type=note,
+    gender=m,
+    variant=nom,
+    name-sg={تنبيه},
+    name-pl={تنبيهات},
+    Name-sg={تنبيه},
+    Name-pl={تنبيهات},
+    variant=acc,
+    name-sg={تنبيه},
+    name-pl={تنبيهات},
+    Name-sg={تنبيه},
+    Name-pl={تنبيهات},
+    variant=gen,
+    name-sg={تنبيه},
+    name-pl={تنبيهات},
+    Name-sg={تنبيه},
+    Name-pl={تنبيهات},
+  type=page,
+    gender=f,
+    variant=nom,
+    name-sg={صفحة},
+    name-pl={صفحات},
+    Name-sg={صفحة},
+    Name-pl={صفحات},
+    variant=acc,
+    name-sg={صفحة},
+    name-pl={صفحات},
+    Name-sg={صفحة},
+    Name-pl={صفحات},
+    variant=gen,
+    name-sg={صفحة},
+    name-pl={صفحات},
+    Name-sg={صفحة},
+    Name-pl={صفحات},
+  type=part,
+    gender=m,
+    variant=nom,
+    name-sg={جزء},
+    name-pl={أجزاء},
+    Name-sg={جزء},
+    Name-pl={أجزاء},
+    variant=acc,
+    name-sg={جزء},
+    name-pl={أجزاء},
+    Name-sg={جزء},
+    Name-pl={أجزاء},
+    variant=gen,
+    name-sg={جزء},
+    name-pl={أجزاء},
+    Name-sg={جزء},
+    Name-pl={أجزاء},
+  type=problem,
+    gender=f,
+    variant=nom,
+    name-sg={مسألة},
+    name-pl={مسائل},
+    Name-sg={مسألة},
+    Name-pl={مسائل},
+    variant=acc,
+    name-sg={مسألة},
+    name-pl={مسائل},
+    Name-sg={مسألة},
+    Name-pl={مسائل},
+    variant=gen,
+    name-sg={مسألة},
+    name-pl={مسائل},
+    Name-sg={مسألة},
+    Name-pl={مسائل},
+  type=proposition,
+    gender=f,
+    variant=nom,
+    name-sg={قضية},
+    name-pl={قضايا},
+    Name-sg={قضية},
+    Name-pl={قضايا},
+    variant=acc,
+    name-sg={قضية},
+    name-pl={قضايا},
+    Name-sg={قضية},
+    Name-pl={قضايا},
+    variant=gen,
+    name-sg={قضية},
+    name-pl={قضايا},
+    Name-sg={قضية},
+    Name-pl={قضايا},
+  type=remark,
+    gender=f,
+    variant=nom,
+    name-sg={ملاحظة},
+    name-pl={ملاحظات},
+    Name-sg={ملاحظة},
+    Name-pl={ملاحظات},
+    variant=acc,
+    name-sg={ملاحظة},
+    name-pl={ملاحظات},
+    Name-sg={ملاحظة},
+    Name-pl={ملاحظات},
+    variant=gen,
+    name-sg={ملاحظة},
+    name-pl={ملاحظات},
+    Name-sg={ملاحظة},
+    Name-pl={ملاحظات},
+  type=section,
+    gender=m,
+    variant=nom,
+    name-sg={قسم},
+    name-pl={أقسام},
+    Name-sg={قسم},
+    Name-pl={أقسام},
+    variant=acc,
+    name-sg={قسم},
+    name-pl={أقسام},
+    Name-sg={قسم},
+    Name-pl={أقسام},
+    variant=gen,
+    name-sg={قسم},
+    name-pl={أقسام},
+    Name-sg={قسم},
+    Name-pl={أقسام},
+  type=table,
+    gender=m,
+    variant=nom,
+    name-sg={جدول},
+    name-pl={جداول},
+    Name-sg={جدول},
+    Name-pl={جداول},
+    variant=acc,
+    name-sg={جدول},
+    name-pl={جداول},
+    Name-sg={جدول},
+    Name-pl={جداول},
+    variant=gen,
+    name-sg={جدول},
+    name-pl={جداول},
+    Name-sg={جدول},
+    Name-pl={جداول},
+  type=theorem,
+    gender=f,
+    variant=nom,
+    name-sg={مبرهنة},
+    name-pl={مبرهنات},
+    Name-sg={مبرهنة},
+    Name-pl={مبرهنات},
+    variant=acc,
+    name-sg={مبرهنة},
+    name-pl={مبرهنات},
+    Name-sg={مبرهنة},
+    Name-pl={مبرهنات},
+    variant=gen,
+    name-sg={مبرهنة},
+    name-pl={مبرهنات},
+    Name-sg={مبرهنة},
+    Name-pl={مبرهنات},
+}
+% keep the names declared here for the types that the style files set up without a name
+\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+}
+\else
+% sty/open-logic.sty loads cleveref: pass \zcref on to it.
+\makeatletter
+\DeclareRobustCommand*\zcref[2][]{%
+  \def\olzcreftype{#1}\def\olzcrefS{S}\def\olzcrefrange{range}%
+  \ifx\olzcreftype\olzcrefS \Cref{#2}%
+  \else\ifx\olzcreftype\olzcrefrange \olzcrefranges#2\@nil
+  \else \cref{#2}\fi\fi}
+\def\olzcrefranges#1,#2\@nil{\crefrange{#1}{#2}}
+\DeclareRobustCommand*\zcpageref[1]{\cpageref{#1}}
+\makeatother
+\newcommand*\olreferencenames{%
+  \Crefname{axiom}{بديهية}{بديهيات}%
+  \Crefname{case}{حالة}{حالات}%
+  \Crefname{chapter}{فصل}{فصول}%
+  \Crefname{conv}{اصطلاح}{اصطلاحات}%
+  \Crefname{cor}{نتيجة لازمة}{نتائج لازمة}%
+  \Crefname{defn}{تعريف}{تعريفات}%
+  \Crefname{enumi}{بند}{بنود}%
+  \Crefname{enumii}{بند}{بنود}%
+  \Crefname{enumiii}{بند}{بنود}%
+  \Crefname{enumiv}{بند}{بنود}%
+  \Crefname{ex}{مثال}{أمثلة}%
+  \Crefname{figure}{شكل}{أشكال}%
+  \Crefname{lem}{قضية مساعدة}{قضايا مساعدة}%
+  \Crefname{note}{تنبيه}{تنبيهات}%
+  \Crefname{page}{صفحة}{صفحات}%
+  \Crefname{part}{جزء}{أجزاء}%
+  \Crefname{prob}{مسألة}{مسائل}%
+  \Crefname{probd}{مسألة}{مسألة}%
+  \Crefname{prop}{قضية}{قضايا}%
+  \Crefname{rem}{ملاحظة}{ملاحظات}%
+  \Crefname{section}{قسم}{أقسام}%
+  \Crefname{table}{جدول}{جداول}%
+  \Crefname{thm}{مبرهنة}{مبرهنات}%
+  \Crefname{equation}{معادلة}{معادلات}%
+  \crefname{axiom}{بديهية}{بديهيات}%
+  \crefname{case}{حالة}{حالات}%
+  \crefname{chapter}{فصل}{فصول}%
+  \crefname{conv}{اصطلاح}{اصطلاحات}%
+  \crefname{cor}{نتيجة لازمة}{نتائج لازمة}%
+  \crefname{defn}{تعريف}{تعريفات}%
+  \crefname{enumi}{بند}{بنود}%
+  \crefname{enumii}{بند}{بنود}%
+  \crefname{enumiii}{بند}{بنود}%
+  \crefname{enumiv}{بند}{بنود}%
+  \crefname{ex}{مثال}{أمثلة}%
+  \crefname{figure}{شكل}{أشكال}%
+  \crefname{lem}{قضية مساعدة}{قضايا مساعدة}%
+  \crefname{note}{تنبيه}{تنبيهات}%
+  \crefname{page}{صفحة}{صفحات}%
+  \crefname{part}{جزء}{أجزاء}%
+  \crefname{prob}{مسألة}{مسائل}%
+  \crefname{probd}{مسألة}{مسألة}%
+  \crefname{prop}{قضية}{قضايا}%
+  \crefname{rem}{ملاحظة}{ملاحظات}%
+  \crefname{section}{قسم}{أقسام}%
+  \crefname{table}{جدول}{جداول}%
+  \crefname{thm}{مبرهنة}{مبرهنات}%
+  \crefname{equation}{معادلة}{معادلات}%
+  \creflabelformat{equation}{##2\babelsublr{(##1)}##3}%
+  \def\crefpairconjunction{ و\nobreakspace}%
+  \def\crefmiddleconjunction{، }%
+  \def\creflastconjunction{، و\nobreakspace}%
+  \def\crefpairgroupconjunction{ و\nobreakspace}%
+  \def\crefmiddlegroupconjunction{، }%
+  \def\creflastgroupconjunction{، و\nobreakspace}%
+  \def\crefrangeconjunction{ إلى\nobreakspace}%
+  \crefname{appendix}{ملحق}{ملاحق}\Crefname{appendix}{ملحق}{ملاحق}%
+  \crefname{subappendix}{ملحق}{ملاحق}\Crefname{subappendix}{ملحق}{ملاحق}%
+}
+% here, so that cleveref prepares its formats for lists, and again after babel
+% has switched the language
+\olreferencenames
+\AddToHook{begindocument/end}{\olreferencenames}
+\fi
+
+% نصوص الترخيص والغلاف والصفحات الأولى
 \renewcommand*{\ollicensetext}[3]
   {\textit{#1}
   من إعداد
@@ -97,10 +503,8 @@
   مرخَّص بموجب
   #3.}
 \renewcommand*{\olshortlicensetext}[1]
-  {\textit{\href{\OLTlinkname}{\jobname}}
-  \ifgitinfo\space
-  من إعداد #1 /
-  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}
+  {\babelsublr{\textit{\href{\OLTlinkname}{\jobname}} \ifgitinfo}، من إعداد
+  \babelsublr{#1 / \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}}.}
 \renewcommand*{\oluselicensetext}
   {وهو مبني على
   \textit{\href{\OLTlinkname}{\OLTname}}
@@ -127,23 +531,7 @@
   \href{https://creativecommons.org/licenses/by-nc/4.0/}{رخصة المشاع الإبداعي:
   نَسْبُ المُصنَّف، غير تجاري 4.0 الدولية}.}
 \renewcommand*{\olcolophon}
-  {صُفَّ النص بخطي Baskervald X وNimbus Sans باستخدام \LaTeX.}
+  {صُفَّ النص بخطي Scheherazade وTeX Gyre Pagella باستخدام \LaTeX.}
 \renewcommand*{\olbookrevision}
   {هذه النسخة من \emph{\OLPbooktitle} هي المراجعة \gitAbbrevHash{} (\gitAuthorDate)، ومحتواها مولَّد من مراجعة \emph{نص المنطق المفتوح} رقم \OLPrevision. ويمكن تنزيلها مجانًا من:\\[.5ex]
   \url{\OLPsourcelink}}
-
-% Keep the repository URL directly expandable in footer hyperlinks.
-\usetikzlibrary{babel}
-\AddToHook{begindocument/end}{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
-\expandafter\addto\csname extrasarabic\endcsname{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
-
-\makeatletter
-\AddToHook{begindocument/end}{%
- \typeout{OLP-ENSURE-BEFORE: \expandafter\meaning\csname bbl@e@arabic\endcsname}%
- \expandafter\xpatchcmd\csname bbl@e@arabic\endcsname{\today}{\today\OLTlinkname}%
-  {\typeout{OLP-URL-ENSURE-EXCLUSION-MATCHED}}{\PackageError{olp-url-probe}{Exact exclusion token not found}{Stop}}%
- \typeout{OLP-ENSURE-AFTER: \expandafter\meaning\csname bbl@e@arabic\endcsname}%
-}
-\makeatother
-
-\input{\olpath/locale/\ollangid/open-logic-latin-accents.sty}
