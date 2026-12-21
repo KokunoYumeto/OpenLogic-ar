@@ -42,6 +42,70 @@
 
 \pagestyle{openlogic}
 
+\makeatletter
+% a portrait of the biographies (wrapfig) whose text ends before the portrait does: the further reading, and the next
+% portrait, start below it instead of across it (Codex found eight such pages, 21 Dec 2026; ported to ar-classical
+% from locale/ar, round 5)
+\newcommand*{\OLP@wfclear}{\par
+  \ifnum\c@WF@wrappedlines>\@ne
+    \vspace{\dimexpr\numexpr\c@WF@wrappedlines-\@ne\relax\baselineskip\relax}%
+  \fi
+  \WFclear}
+\AddToHook{env/reading/begin}{\OLP@wfclear}
+\expandafter\pretocmd\csname\string\olphoto\endcsname{\OLP@wfclear}{}%
+  {\PackageWarning{OpenLogic}{photos: the space below a portrait is left as it is}}
+% headings left alone at the foot of a page (the textbooks of all translations, 21 Dec 2026): a label written after a
+% heading, or a box that cannot be broken after it, lets the page break right after the heading. A heading needs the
+% room of a few lines of what follows it, or it goes to the next page with them: a section seven lines (the problems
+% at the end of a chapter included), a subsection six. A biography needs eight: when its portrait does not fit below the
+% heading, wrapfig breaks the page right after the heading (Codex found two such headings); a portrait still beside the
+% text above ends first.
+\RequirePackage{needspace}
+\def\OLP@bio{bio}
+\AddToHook{cmd/section/before}{\edef\OLP@tmp{\theolchapter}%
+  \ifx\OLP@tmp\OLP@bio\OLP@wfclear\Needspace{8\baselineskip}\else\if@nobreak\else\Needspace{7\baselineskip}\fi\fi}
+\AddToHook{cmd/subsection/before}{\if@nobreak\else\Needspace{6\baselineskip}\fi}
+% a heading directly after another one (a subsection after its section) asks for no room of its own, which would
+% break the page between the two; and the label a section writes after its heading allows no page break there
+\AddToHook{cmd/olsection/after}{\nobreak}
+% PDF bookmarks (Codex, 21 Dec 2026): a formula in a heading is written out instead of dropped ("β-reduction" and
+% "βη-reduction" both read "-reduction"), and a term token in a heading gives the translated term, not its key.
+% Classical Arabic: the set symbols are written as ℕ ℤ ℚ ℝ (not the hexadecimal code points of their Arabic glyphs), a
+% Greek \OLId (alpha, Gamma, Delta) as its Greek letter, Z^- as Z⁻, and !!, !!^ and !!a all give the singular term (no
+% article, as in the text; open-logic-config.sty). Debug: the token colour (open-logic-debug.sty) is left out.
+\pdfstringdefDisableCommands{%
+  \def\alpha{α}\def\beta{β}\def\gamma{γ}\def\delta{δ}\def\epsilon{ε}\def\varepsilon{ε}\def\eta{η}\def\theta{θ}%
+  \def\lambda{λ}\def\mu{μ}\def\pi{π}\def\sigma{σ}\def\tau{τ}\def\phi{φ}\def\varphi{φ}\def\psi{ψ}\def\omega{ω}%
+  \def\Gamma{Γ}\def\Delta{Δ}\def\Lambda{Λ}\def\Pi{Π}\def\Sigma{Σ}\def\Phi{Φ}\def\Psi{Ψ}\def\Omega{Ω}\def\aleph{ℵ}%
+  \def\land{∧}\def\lor{∨}\def\lnot{¬}\def\lif{→}\def\liff{↔}\def\lfalse{⊥}\def\ltrue{⊤}\def\lforall{∀}\def\lexists{∃}%
+  \def\forall{∀}\def\exists{∃}\def\neg{¬}\def\wedge{∧}\def\vee{∨}%
+  \def\Nat{ℕ}\def\Int{ℤ}\def\Rat{ℚ}\def\Real{ℝ}\def\True{T}\def\False{F}\def\ZFminus{ZF⁻}\def\Z{Z\OLP@pdfsupminus}%
+  \def\Th#1{#1}\def\Log#1{#1}\def\Ax#1{#1}\def\mathbf#1{#1}\def\mathrm#1{#1}\def\mathsf#1{#1}\def\mathbb#1{#1}%
+  \def\tokenformat#1{#1}\def\article#1{}\def\Article#1{}\let\@printtoken\OLP@pdftok}
+% active Arabic comma (open-logic-classical-runtime.tex): write plain U+060C in bookmarks instead of \char"060C
+\begingroup\lccode`\~="060C\lowercase{\endgroup
+  \pdfstringdefDisableCommands{\def~{\string،}}}
+% Z^- : the superscript minus is written as ⁻ (hyperref drops the ^)
+\def\OLP@pdfsupminus#1{\ifx^#1⁻\expandafter\@gobble\else\expandafter#1\fi}
+% !!{t}, !!^{t}, !!a{t}, !!^a{t}: the singular term
+\def\OLP@pdftok#1{\OLP@pdfifmarker{#1}{\OLP@pdftok}{\usetoken{s}{#1}}}
+\ExplSyntaxOn
+\cs_new:Npn \OLP@pdfifmarker #1
+  { \str_if_eq:nnTF {#1} {^} { \use_i:nn } { \str_if_eq:nnTF {#1} {a} { \use_i:nn } { \use_ii:nn } } }
+\ExplSyntaxOff
+% \OLId{kind}{name}: open-logic-classical-runtime.tex writes the name (its bookmark definition is made when the
+% document begins); a Greek name is written as its letter
+\def\OLP@pdfid#1#2{\ifcsname OLP@pdfgr@#2\endcsname\csname OLP@pdfgr@#2\endcsname\else#2\fi}
+\@namedef{OLP@pdfgr@alpha}{α}\@namedef{OLP@pdfgr@beta}{β}\@namedef{OLP@pdfgr@gamma}{γ}\@namedef{OLP@pdfgr@delta}{δ}%
+\@namedef{OLP@pdfgr@epsilon}{ε}\@namedef{OLP@pdfgr@varepsilon}{ε}\@namedef{OLP@pdfgr@eta}{η}\@namedef{OLP@pdfgr@theta}{θ}%
+\@namedef{OLP@pdfgr@lambda}{λ}\@namedef{OLP@pdfgr@mu}{μ}\@namedef{OLP@pdfgr@pi}{π}\@namedef{OLP@pdfgr@sigma}{σ}%
+\@namedef{OLP@pdfgr@tau}{τ}\@namedef{OLP@pdfgr@phi}{φ}\@namedef{OLP@pdfgr@varphi}{φ}\@namedef{OLP@pdfgr@psi}{ψ}%
+\@namedef{OLP@pdfgr@omega}{ω}\@namedef{OLP@pdfgr@Gamma}{Γ}\@namedef{OLP@pdfgr@Delta}{Δ}\@namedef{OLP@pdfgr@Lambda}{Λ}%
+\@namedef{OLP@pdfgr@Pi}{Π}\@namedef{OLP@pdfgr@Sigma}{Σ}\@namedef{OLP@pdfgr@Phi}{Φ}\@namedef{OLP@pdfgr@Psi}{Ψ}%
+\@namedef{OLP@pdfgr@Omega}{Ω}%
+\AddToHook{begindocument/end}{\pdfstringdefDisableCommands{\let\OLId\OLP@pdfid\let\OLBuildBoldId\OLP@pdfid}}
+\makeatother
+
 \begin{document}
 
 \begin{titlingpage}
