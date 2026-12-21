@@ -1,0 +1,145 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: g1-halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ar-classical]{inc}{cpi}{hal}
+\olsection{عدم الاكتمال عبر مشكلة التوقف}
+
+\begin{thm}\ollabel{thm:undecidable}
+إذا كانت $\Th{T}$ نظرية متسقة-$\omega$ تمثل جميع
+العلاقات العودية البدائية، فإن~$\Th{T}$ غير قابلة للقرار.
+\end{thm}
+
+\begin{proof}
+  بما أن $\Th{T}$ تمثل جميع الدوال العودية البدائية، فإنها
+  تمثل على الخصوص محمول كليني $T$. أي إنه توجد
+  !!{formula}~$!T(e, x, s)$ بحيث:
+  \begin{enumerate}
+    \item\ollabel{case:def} إذا كان $\cfind{e}(n) \fdefined$، وُجد~$k \in \Nat$
+    يحقق $\Th{T} \Proves !T(\num{e}, \num{n}, \num{k})$، و
+    \item\ollabel{case:undef} إذا كان $\cfind{e}(n) \fundefined$، فلكل $k \in \Nat$،
+    $\Th{T} \Proves \lnot !T(\num{e}, \num{n}, \num{k})$.
+  \end{enumerate}
+  سنبين أنه إذا كانت $\Th{T}$ متسقة-$\omega$ وتمثل
+  جميع العلاقات العودية البدائية، أمكننا البت في
+  المجموعة $K = \Setabs{e}{\cfind{e}(e) \fdefined}$، أي «مشكلة التوقف
+  الذاتي».
+
+  بما أن $\Th{T}$ نظرية، فهي مغلقة تحت الاستلزام. وعلى
+  الخصوص، إذا كان $\Th{T} \Proves !T(\num{e}, \num{e}, \num{k})$، فإن
+  $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$ أيضًا. وإذا ضممنا هذا
+  إلى~\olref{case:def}، عنى ذلك أنه إذا كان $\cfind{e}(e) \fdefined$،
+  فإن $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$. ومن جهة
+  أخرى، لما كانت $\Th{T}$ متسقة-$\omega$، لا يمكن أن يجتمع لدينا
+  أن $\Th{T} \Proves \lnot !T(\num{e}, \num{e}, \num{k})$ لكل $k
+  \in \Nat$ وأن يكون أيضًا $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e},
+  z)]$. إذن، بمقتضى \olref{case:undef}، إذا كان $\cfind{e}(e) \fundefined$، فإن $\Th{T} \Proves/
+  \lexists[z][!T(\num{e}, \num{n}, z)]$. ومجمل الأمر أن لدينا
+  $\cfind{e}(e) \fdefined$ إذا وفقط إذا كان $\Th{T} \Proves \lexists[z][!T(\num{e},
+  \num{n}, z)]$.
+
+  ولو كانت $\Th{T}$ قابلة للقرار، لأتاح لنا ذلك أن نجيب
+  عما إذا كانت $\cfind{e}(e)$ معرّفة، أي ما إذا كان $e \in K$، بأن نقرر
+  ما إذا كان $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$.
+  غير أن $K$ غير قابلة للقرار (\olref[cmp][thy][ncp]{thm:K}).
+\end{proof}
+
+\begin{thm}
+  \ollabel{thm:complete-decidable}
+  إذا كانت $\Th{T}$ نظرية !!a{complete} ومتسقة و!!{c.e.}، فإن
+  $\Th{T}$ قابلة للقرار.
+\end{thm}
+
+\begin{proof}
+  بصورة غير صورية، يمكننا أن نعدّد حسابيًا جميع مبرهنات نظرية !!a{c.e.}.
+  وللقرار ما إذا كان $\Th{T} \Proves !A$ لـ~$!A$ معطاة، يكفي أن
+  نبحث في هذا التعداد لجميع المبرهنات حتى نجد إما
+  $!A$ وإما~$\lnot !A$. ولما كانت $\Th{T}$ !!{complete}، فلا بد أن
+  يحدث هذا في نهاية المطاف. وعندما تظهر $!A$ في التعداد
+  نعلم أن $\Th{T} \Proves !A$. ويضمن الاتساق ألا تكون سوى واحدة من $!A$ أو
+  $\lnot !A$ مبرهنةً. وهكذا، فعندما تظهر $\lnot !A$ في التعداد
+  نعلم أن $\Th{T} \Proves/ !A$.
+
+  وعلى نحو أشد صورية، بما أن $\Th{T}$ تامة ومتسقة
+  وتعدّدها دالة قابلة للحساب~$f$، فإن
+  متممة مجموعة أعداد غودل لمبرهنات $\Th{T}$ هي
+  \[\Complement{\Gn{\Th{T}}} = \Setabs{n}{\lexists[k][(\lnot
+  \fn{Sent}(n) \lor (\Gn{\lnot} \concat f(k)) = n)]},\] ($\Gn{!A} \in
+  \Nat \setminus \Gn{\Th{T}}$ إذا وفقط إذا لم تكن $!A$ جملة أصلًا أو كان
+  نفيها مبرهنة في~$\Th{T}$. وبمقتضى
+  \olref[cmp][thy][eqc]{thm:exists-char}، فإن $\Complement{\Gn{\Th{T}}}$
+  !!{c.e.}، ومن ثم فبمقتضى \olref[cmp][thy][cmp]{thm:ce-comp} تكون $\Th{T}$
+  قابلة للقرار.
+\end{proof}
+
+\begin{cor}
+  إذا كانت $\Th{T}$ متسقة-$\omega$ و!!{c.e.} وتمثل جميع
+  العلاقات العودية البدائية، فإنها غير تامة.
+\end{cor}
+
+\begin{proof}
+  افترض أن $\Th{T}$ تامة. وبما أن النظريات المتسقة-$\omega$
+  متسقة، فإن $\Th{T}$ متسقة وقابلة للقرار بمقتضى
+  \olref{thm:complete-decidable}. وهذا يناقض
+  \olref{thm:undecidable}.
+\end{proof}
+
+لا يقدّم هذا البرهان لمبرهنة غودل الأولى في عدم الاكتمال
+مثالًا لجملة غير قابلة للقرار على النحو الذي يقدمه البرهان باللمّة القطرية
+(انظر \olref[inc][inp][1in]{sec}).
+
+\begin{thm}\ollabel{thm:g1} افترض أن $\Th{T}$ نظرية متسقة-$\omega$
+  و!!{c.e.} تمثل جميع العلاقات العودية البدائية.
+  عندئذ توجد !!a{sentence}~$G$ بحيث $\Th{T} \Proves/ G$
+  و$\Th{T} \Proves/ \lnot G$. ويمكن تعيين~$G$ صراحةً من
+  التعداد الحسابي لـ~$\Th{T}$.
+\end{thm}
+
+\begin{proof}
+  لتكن $f$ تعدادًا حسابيًا لـ~$\Th{T}$. لننظر في
+  الدالة~$g(e)$ التي تعيد $0$ إذا نجح البحث عن برهان
+  لـ~$\lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ باستعمال~$f$،
+  وتكون غير معرّفة إذا لم ينجح. ليكن $k$ فهرس~$g$، أي $g
+  = \cfind{k}$. عندئذ يكون $g(e) \fdefined$ إذا وفقط إذا كان $\Th{T} \Proves
+  \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ بحسب تعريف $g$.
+  ومن ثم يوجد $m$ يحقق $T(k, e, m)$ إذا وفقط إذا كان $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$. وبأخذ $e = k$،
+  يكون لدينا أنه يوجد $m$ يحقق $T(k, k, m)$ إذا وفقط إذا كان $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$.
+
+  افترض أن $g(k) \fdefined$، أي $\cfind{k}(k) \fdefined$، أي
+  أنه لبعض $m$ تصدق $T(k, k, m)$. وبمقتضى التكافؤ السابق،
+  لدينا أن $\Th{T} \Proves \lnot\lexists[z][!T(\num{k}, \num{k},
+  z)]$. ومن جهة أخرى، بما أن $\Th{T}$ تمثل~$T$، فإن لدينا
+  $\Th{T} \Proves !T(\num{k}, \num{k}, \num{m})$، ومن ثم أيضًا $\Th{T}
+  \Proves \lexists[z][!T(\num{k}, \num{k}, z)]$. وهذا يناقض
+  اتساق~$\Th{T}$. فنستطيع أن نستنتج أن $g(k) \fundefined$،
+  أي $\Th{T} \Proves/ \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$.
+
+  وبما أن $g(k) \fundefined$، فإن $T(k, k, m)$ لا تصدق لأي~$m$. ولما كانت
+  $\Th{T}$ تمثل~$T$، فإن لدينا $\Th{T} \Proves \lnot
+  !T(\num{k}, \num{k}, \num{m})$ لجميع~$m$. ولما كانت $\Th{T}$
+  متسقة-$\omega$، فإن $\Th{T} \Proves/ \lexists[z][!T(\num{k},
+  \num{k}, z)]$.
+
+  لقد بيّنّا أنه يمكننا اتخاذ الجملة $G$ لتكون
+  $\lnot\lexists[z][!T(\num{k}, \num{k}, z)]$. وإذا كان لدينا وصف صريح
+  لـ~$g$، أمكننا تحديد الفهرس~$k$ لـ~$g$. وبضم هذا
+  إلى وصف صريح لـ~$T$ وبرهان فعّال على
+  قابلية تمثيل~$T$ في~$\Th{T}$ بوصفها !!a{formula}~$!T$، نخلص إلى
+  أنه يمكن إيجاد $G$ إيجادًا فعّالًا من التعداد الحسابي
+  لـ~$\Th{T}$.
+\end{proof}
+
+تذكّر أن $\lexists[z][!T(\num{e}, \num{k}, z)]$ «تقول إن»
+$\cfind{e}(k)\fdefined$. وعليه، فإن $\lexists[z][!T(\num{k},
+\num{k}, z)]$ «تقول إن» $g(k) = \cfind{k}(k)\fdefined$، أو إن
+$g$ تتوقف ذاتيًا. وبعبارة أخرى إذن، تبحث $g$ عن برهان
+في~$\Th{T}$ لصيغة تقول «$g$ لا تتوقف ذاتيًا»
+وتتوقف إذا وُجد مثل هذا البرهان، ولا تتوقف إذا لم يوجد.
+
+\end{document}

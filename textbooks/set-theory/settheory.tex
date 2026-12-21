@@ -1,0 +1,347 @@
+% !TeX root = ./settheory-screen.tex
+% settheory.tex
+%
+% driver file settheory.tex to produce text
+
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{ملخص}\addcontentsline{toc}{section}{ملخص}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\part{توطئة}
+
+\olchapter{his}{set}{التاريخ والأساطير}
+
+لفهم الأهمية الفلسفية لنظرية المجموعات، مما يعين
+أن يكون لدينا إلمام بسبب نشوء نظرية المجموعات أصلًا. ولفهم
+ذلك، مما يعين أن نفكر قليلًا في تاريخ الرياضيات
+وأساطيرها. ولذلك، قبل أن نشرع في بحث نظرية
+المجموعات أصلًا، سنبدأ بـ«تاريخ» موجز جدًا. وإنما نضع
+هذا بين علامتي تنصيص تحفّظًا، لأنه موجز جدًا، وانتقائي إلى أبعد حد،
+وقابل للنقاش إلى حد ما.
+
+\olimport*[history/set-theory]{infinitesimals}
+\olimport*[history/set-theory]{limits}
+\olimport*[history/set-theory]{pathologies}
+\olimport*[history/set-theory]{mythology}
+
+\section{خارطة الطريق}
+
+جزء من العبرة في القسم السابق أن تاريخ
+الرياضيات قد كتبه المنتصرون في معظمه. وكانت لهم مآرب
+يسعون إليها؛ مآرب فلسفية ورياضية. إن الدراسة الجادة
+لتاريخ الرياضيات عسيرة حقًا (ومجزية)،
+وبومة منيرفا لا تحلّق إلا عند الغسق.
+
+ومع ذلك كله، فمما لا جدال فيه أن النتائج «الشاذة»
+استلزمت تطوير أدوات رياضية جديدة بديعة، وإعادة
+النظر في معايير الصرامة الرياضية. فعلى سبيل المثال،
+اقتضت التفكير في المتصل العددي («المستقيم الحقيقي») على نحو
+مخصوص، والتفكير في الدوال بوصفها تطبيقات نقطةً بنقطة. وفي
+النهاية، اقتضى التطوير الكامل لهذه الأدوات جميعًا بناءً
+صارمًا لنظرية المجموعات. وسيشرح سائر هذا الكتاب طرفًا من
+ذلك البناء.
+
+سيعرض \Olref[sfr][][]{part} صورةً من نظرية المجموعات \emph{الساذجة}،
+وهي كافية بيسر لتطوير كل الرياضيات التي
+وُصفت للتو. وسيستغرق ذلك بعض الوقت. ولكن بنهاية
+\olref[sfr][][]{part} سنكون في موضع يمكّننا من فهم كيفية
+معاملة الأعداد الحقيقية بوصفها مجموعات معينة، وكيفية معاملة الدوال المعرّفة
+عليها---بما في ذلك المنحنيات المالئة للفضاء---بوصفها مجموعات \emph{أخرى}.
+
+غير أن \emph{سذاجة} نظرية المجموعات هذه ستتكشف في
+\olref[sth][][]{part}، حين نواجه مفارقات نظرية المجموعات،
+والحاجة الملموسة إلى وصف الأمور بدقة أكبر بكثير. وعند هذه النقطة،
+سنحتاج إلى تطوير معالجة بديهية للمجموعات، يمكننا
+استعمالها لاستعادة جميع نتائجنا الساذجة، مع تجنب المفارقات
+(كما نأمل). (وبومة الصرامة الرياضية لا تحلّق إلا
+عند الغسق أيضًا.)
+
+\OLEndChapterHook
+
+\olpart{sfr}{نظرية المجموعات الساذجة}
+
+\section*{مقدمة إلى \Olref[sfr][][]{part}}
+
+في \olref[sfr][][]{part}، سنتناول المجموعات على نحو ساذج غير
+صوري. وسيقدّم \Olref[sfr][set][]{chap} الفكرة الأساسية، وهي أن المجموعات
+تجمعات يُنظر إليها امتداديًا، وسيقدّم بعض العمليات
+الأساسية جدًا. ثم سيشرح \zcref[range]{sfr:rel::chap,sfr:fun::chap}
+كيف تتيح لنا نظرية المجموعات الحديث عن العلاقات،
+ومن ثم عن الدوال.
+
+ثم سينظر \zcref[S,range]{sfr:siz::chap,sfr:infinite::chap} في بعض
+الإنجازات المبكرة لنظرية المجموعات الساذجة. ففي
+\olref[sfr][siz][]{chap}، نستكشف كيفية مقارنة المجموعات من جهة
+حجمها. وفي \olref[sfr][arith][]{chap}، نستكشف كيف يمكن للمرء
+أن يختزل الأعداد الصحيحة والنسبية والحقيقية إلى نظرية المجموعات مضافًا إليها
+الحساب الأساسي. وفي \olref[sfr][infinite][]{chap}، ننظر في كيف يمكن للمرء
+أن ينفّذ الحساب الأساسي داخل نظرية المجموعات.
+
+وتكرارًا، سيُنجز هذا كله \emph{بصورة ساذجة}. غير أن كل ما
+نفعله في \olref[sfr][][]{part} يمكن إنجازه بصرامة تامة، في
+نظرية المجموعات الصورية التي نقدمها في \olref[sth][][]{part}.
+
+\olchapter{sfr}{set}{البدايات الأولى}
+
+\olimport*[sets-functions-relations/sets]{basics}
+\olimport*[sets-functions-relations/sets]{subsets}
+\olimport*[sets-functions-relations/sets]{important-sets}
+\olimport*[sets-functions-relations/sets]{unions-and-intersections}
+\olimport*[sets-functions-relations/sets]{pairs-and-products}
+\olimport*[sets-functions-relations/sets]{russells-paradox}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{rel}{العلاقات}
+
+\olimport*[sets-functions-relations/relations]{relations-as-sets}
+\olimport*[sets-functions-relations/relations]{reflections}
+\olimport*[sets-functions-relations/relations]{special-properties}
+\olimport*[sets-functions-relations/relations]{equivalence-relations}
+\olimport*[sets-functions-relations/relations]{orders}
+\olimport*[sets-functions-relations/relations]{operations}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{fun}{الدوال}
+
+\olimport*[sets-functions-relations/functions]{function-basics}
+\olimport*[sets-functions-relations/functions]{function-kinds}
+\olimport*[sets-functions-relations/functions]{functions-relations}
+\olimport*[sets-functions-relations/functions]{inverses}
+\olimport*[sets-functions-relations/functions]{composition}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{siz}{حجم المجموعات}
+
+\olimport*[sets-functions-relations/size-of-sets]{introduction}
+\olimport*[sets-functions-relations/size-of-sets]{enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{zig-zag}
+\olimport*[sets-functions-relations/size-of-sets]{pairing}
+\olimport*[sets-functions-relations/size-of-sets]{non-enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{reduction-alt}
+\olimport*[sets-functions-relations/size-of-sets]{equinumerous-sets}
+\olimport*[sets-functions-relations/size-of-sets]{comparing-size}
+\olimport*[sets-functions-relations/size-of-sets]{schroder-bernstein}
+\olimport*[history/set-theory]{cantor-plane}
+\olimport*[history/set-theory]{hilbert-curve}
+
+\OLEndChapterHook
+
+\olsetchapter{nosection}
+\chapter{البناء الحسابي للنظم العددية}
+
+في \olref[his][set][]{chap}، تناولنا شيئًا من الخلفية التاريخية،
+بشأن \emph{السبب} الذي لأجله وُجدت نظرية المجموعات أصلًا.
+ثم استعرض \zcref[range]{sfr:set::chap,sfr:siz::chap}
+بعض مبادئ نظرية المجموعات الساذجة. ومن ثم صرنا نفهم الآن،
+على نحو ساذج، كيف ننشئ العلاقات والدوال ونقارن
+أحجام المجموعات، و\emph{أشياء من هذا القبيل}.
+
+وبعد أن صار هذا في حوزتنا، يمكننا التطرق إلى بعض الإنجازات
+المبكرة لنظرية المجموعات، في اختزال أجزاء واسعة (بمعنى ما)
+من الرياضيات إلى نظرية المجموعات والحساب. وذلك هو مقصد هذا
+الفصل.
+
+\olimport*[sets-functions-relations/arithmetization]{arithmetization}
+
+\chapter{المجموعات اللانهائية}
+
+في الفصل السابق، بيّنّا كيف ننشئ طائفة من
+الأشياء---الأعداد الصحيحة والنسبية والحقيقية---بافتراض شيء من نظرية
+المجموعات الساذجة والأعداد الطبيعية. والسؤال المطروح لهذا الفصل هو: أيمكننا
+إنشاء مجموعة الأعداد الطبيعية \emph{نفسها} باستعمال نظرية
+المجموعات؟
+
+\olimport*[sets-functions-relations/infinite]{infinite}
+\olresetchapter
+
+\OLEndPartHook
+
+\olpart{sth}{التصور التكراري}
+
+\section*{مقدمة إلى \Olref[sth][][]{part}}
+
+ناقش \Olref[sfr][][]{part} المجموعات على نحو ساذج غير صوري. وقد
+آن الأوان لإحكام هذا الأمر، وتقديم نظرية صورية للمجموعات.
+وذلك هو مقصد \olref[sth][][]{part}.
+
+ونظريتنا الصورية نظرية من الرتبة الأولى ليس لها إلا محمول ثنائي
+الموضع واحد، هو $\in$. وسنضع عدة مسلّمات تحكم
+سلوك علاقة الانتماء. غير أننا لن نقدّم هذه
+المسلّمات إلا عند الحاجة إليها، وسننظر في كيف يمكننا تسويغها كلما
+صادفناها. ونتيجة لذلك، سنقدّم مسلّماتنا
+\emph{على امتداد} الفصول الآتية.
+
+على أنه قد يعين القارئ أن يجد قائمة بجميع
+المسلّمات في موضع واحد. فإليك \emph{جميع} المسلّمات التي
+سننظر فيها في \olref[sth][][]{part}. وكما في \olref[sfr][][]{part}، لا يوجّه
+اختيار الحروف الصغيرة والكبيرة إلا
+تيسير القراءة:
+
+\begin{defish}
+\emph{الامتدادية.}
+\[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
+\end{defish}
+
+\begin{defish}
+\emph{الاتحاد.}
+\[
+\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b),
+\]
+أي إن $\bigcup A$ موجودة لأي مجموعة~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{الأزواج.}
+\[
+\forall a \forall b \exists P \forall x (x \in P \liff
+(x = a \lor x = b)),
+\]
+أي إن $\{a, b\}$ موجودة لأي $a$ و$b$.
+\end{defish}
+
+\begin{defish}
+\emph{مجموعات القوى.}
+\[
+\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A),
+\]
+أي إن $\Pow{A}$ موجودة لأي مجموعة~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{اللانهاية.}
+\begin{multline*}
+\exists I((\exists o \in I)\forall x(x \notin o) \land {}\\
+(\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x))),
+\end{multline*}
+أي توجد مجموعة تضم $\emptyset$ بصفة !!a{element} وتكون
+مغلقة تحت $x \mapsto x \cup \{x\}$.
+\end{defish}
+
+\begin{defish}
+\emph{التأسيس.}
+\[
+\forall A(\forall x\, x \notin A \lor (\exists b \in A)(\forall x \in A)x \notin b),
+\]
+أي إن $A = \emptyset$ أو $(\exists b \in A)A\cap b = \emptyset$.
+\end{defish}
+
+\begin{defish}
+\emph{الترتيب الجيد.}
+لكل مجموعة $A$، توجد علاقة ترتّب $A$ ترتيبًا جيدًا.
+(وكتابة هذه المسلّمة في منطق الرتبة الأولى من العسر بحيث لا تستحق العناء.)
+\end{defish}
+
+\begin{defish}
+\emph{مخطط الفصل.}
+لأي صيغة $\phi(x)$ لا تحتوي~«$S$»:
+\[
+\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)),
+\]
+أي إن $\Setabs{x \in A}{\phi(x)}$ موجودة لأي مجموعة~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{مخطط الاستبدال.} لأي صيغة $\phi(x, y)$ لا تحتوي~«$B$»:
+\[
+\forall A((\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B \forall y (y \in B \liff (\exists x \in A)\phi(x,y))),
+\]
+أي إن $\Setabs{y}{(\exists x \in A)\phi(x,y)}$ موجودة لأي $A$، إذا كانت $\phi$ «دالية».
+\end{defish}
+
+وفي كلا المخططين، يجوز أن تشتمل الصيغ على معلمات. بل إننا
+على امتداد \olref[sth][][]{part}، نتبع الاصطلاح القائل بأن أي
+صيغة يجوز أن تشتمل على معلمات. (انظر
+\olref[sfr][infinite][induction]{sec} للتذكير بمعنى
+القول إن الصيغة يجوز أن تشتمل على معلمات.)
+
+\begin{description}
+\item[$\Zminus$] هي الامتدادية، والاتحاد، والأزواج، ومجموعات القوى، واللانهاية، والفصل.
+\item[$\Z$] هي $\Zminus$ مضافًا إليها التأسيس.
+\item[$\ZFminus$] هي $\Z$ مضافًا إليها الاستبدال.
+\item[$\ZF$] هي $\ZFminus$ مضافًا إليها التأسيس.
+\item[$\ZFC$] هي $\ZF$ مضافًا إليها الترتيب الجيد.
+\end{description}
+
+\olimport*[set-theory/story]{story}
+
+\chapter{في الطريق إلى $\Z$}
+
+في الفصل السابق، تناولنا التصور التكراري
+للمجموعة. وفي هذا الفصل، سنحاول استخلاص معظم مسلّمات
+نظرية زيرميلو للمجموعات، أي~$\Z$. والنهج مستلهم \emph{بالكلية}
+من \citet{Boolos1971}، و\citet{Scott1974}،
+و\citet{Shoenfield:AST}.
+
+\olsetchapter{nosection}
+\olimport*[set-theory/z]{z}
+\olresetchapter
+
+\olimport*[set-theory/ordinals]{ordinals}
+
+\olimport*[set-theory/spine]{spine}
+
+\olimport*[set-theory/replacement]{replacement}
+
+\olimport*[set-theory/ord-arithmetic]{ord-arithmetic}
+
+\olimport*[set-theory/cardinals]{cardinals}
+
+\chapter{حساب الكاردينالات}
+
+في \olref[sth][cardinals][]{chap}، بنينا نظرية للأعداد الكاردينالية.
+وخطوتنا التالية هي رسم معالم نظرية لحساب الكاردينالات. ويلخّص
+هذا الفصل بإيجاز بعض الحقائق الأولية، ثم
+يشير إلى بعض الصعوبات، التي يتبين أنها بديعة
+وغنية فلسفيًا.
+
+\olsetchapter{nosection}
+\olimport*[set-theory/card-arithmetic]{card-arithmetic}
+\olresetchapter
+
+\olimport*[set-theory/choice]{choice}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\appendix
+\part*{ملحق}\addcontentsline{toc}{part}{ملحق}
+\def\figurename{شكل}
+\setlength{\olphotowidth}{.45\textwidth}
+
+\chapter{السير}
+
+\olimport*[history/biographies]{georg-cantor}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{bertrand-russell}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\olimport*[history/biographies]{ernst-zermelo}
+
+\backmatter
+
+\clearpage
+
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

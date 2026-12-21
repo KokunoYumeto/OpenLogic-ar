@@ -1,0 +1,88 @@
+% Configuration file for Logic II textbook
+
+% Let's be unpretentious and use A, B, C, etc. for formulas ...
+
+\ollatinformulas
+
+% ... and use bold italic instead of Fraktur for structures
+
+\DeclareMathAlphabet{\mathbi}{OT1}{pplx}{b}{it}
+
+% use the complex formula in induction cases rather
+
+\DeclareDocumentCommand \indcase { s t{!} m m +m }{%
+  \DeclareDocumentMacro \indfrm {#3}%
+  \DeclareDocumentMacro \indfrmp {#3}%
+  \DeclareDocumentMacro \indcomplex {#4}%
+  \IfBooleanTF{#1}
+     {$#3$ ذرية: }{$#3 \ident #4$: }
+  \IfBooleanTF{#2}
+     {تمرين.}
+     {#5}}
+
+% no Fraktur
+
+\DeclareDocumentCommand \Struct { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \mModel { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \pAssign { m }{\applytofirst{\mathbi}{#1}}
+
+% Rule names
+
+\DeclareDocumentMacro \FalseInt {\ensuremath{\mathrm{X}}}
+\DeclareDocumentMacro \FalseCl {\ensuremath{\mathrm{IP}}}
+
+\DeclareDocumentCommand \Intro { m o } {\ensuremath{{#1}\mathrm{I}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentCommand \Elim { m o } {\ensuremath{{#1}\mathrm{E}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentMacro \TAss {AS}
+
+% I think I like ``countable'' and ``uncountable'' better?
+
+\settexttoken{enumerable}{قابلة للتعداد}{قابلة للتعداد}[قابلة للتعداد][قابلة للتعداد]
+
+\settexttoken{nonenumerable}{غير قابلة للتعداد}{غير قابلة للتعداد}[غير قابلة للتعداد][غير قابلة للتعداد]
+
+\settexttoken{denumerable}{لا نهائية قابلة للتعداد}{لا نهائية قابلة للتعداد}[لا نهائية قابلة للتعداد][لا نهائية قابلة للتعداد]
+
+% proof theory - so say "proof", "provable", etc.
+
+% - `derivation`: derivation in a calculus, proof
+
+\settexttoken{derivation}{برهان}{براهين}[برهان][براهين]
+
+% - `derive`: derive in a calculus, prove
+
+\settexttoken{derive}{برهنة}{يبرهن}[برهنة][يبرهن]
+
+% - `derivable`: derivable in a calculus, provable
+
+\settexttoken{derivable}{قابلة للبرهنة}{قابلة للبرهنة}[قابلة للبرهنة][قابلة للبرهنة]
+
+% - `derivability`: derivability in a calculus, provability
+
+\settexttoken{derivability}{قابلية البرهنة}{قابلية البرهنة}[قابلية البرهنة][قابلية البرهنة]
+
+% - `nonderivability`: derivability in a calculus, unprovability
+
+\settexttoken{nonderivability}{عدم قابلية البرهنة}{عدم قابلية البرهنة}[عدم قابلية البرهنة][عدم قابلية البرهنة]
+
+
+% Biconditional, verum are defined symbols
+
+\tagtrue{defIff,defTrue}
+\tagfalse{prvIff,prvTrue}
+
+% I'll leave cases for conditional, universal quantifier as exercises
+
+\tagtrue{probAnd,probIf,probAll}
+
+% Proof theory, so "proof" instead of "derivation"
+
+\settexttoken{proof}{برهان}{براهين}[برهان][براهين]
+\settexttoken{prove}{نبرهن}{يبرهن}[نبرهن][يبرهن]
+\settexttoken{proving}{برهنة}{برهنة}[برهنة][برهنة]
+\settexttoken{provable}{قابلة للبرهنة}{قابلة للبرهنة}[قابلة للبرهنة][قابلة للبرهنة]
+\settexttoken{provability}{قابلية البرهنة}{قابلية البرهنة}[قابلية البرهنة][قابلية البرهنة]
+\settexttoken{nonprovability}{عدم قابلية البرهنة}{عدم قابلية البرهنة}[عدم قابلية البرهنة][عدم قابلية البرهنة]
+
