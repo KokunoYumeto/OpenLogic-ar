@@ -13,7 +13,9 @@ sub olgloss {
   my ($base)=@_;
   open(my $in,'<:raw',"$base.glo") or return 1;
   my $t=do { local $/; <$in> }; close $in;
-  $t =~ s/\\babelsublr\s*\{([0-9ivxlcdm]+)\}/$1/gi;
+  my %ed = ("\xd9\xa0"=>0,"\xd9\xa1"=>1,"\xd9\xa2"=>2,"\xd9\xa3"=>3,"\xd9\xa4"=>4,
+            "\xd9\xa5"=>5,"\xd9\xa6"=>6,"\xd9\xa7"=>7,"\xd9\xa8"=>8,"\xd9\xa9"=>9);
+  $t =~ s/\\babelsublr\s*\{((?:[0-9ivxlcdm]|\xd9[\xa0-\xa9])+)\}/(my $d=$1)=~s|(\xd9[\xa0-\xa9])|$ed{$1}|ge;$d/gie;
   open(my $out,'>:raw',"$base-plain.glo") or return 1; print $out $t; close $out;
   my $r=system('makeindex','-s',"$base.ist",'-t',"$base.glg",'-o',"$base.gls","$base-plain.glo");
   if (open(my $g,'<:raw',"$base.gls")) {

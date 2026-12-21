@@ -2,9 +2,9 @@
 %
 % driver file slc.tex to produce text
 
-\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\OLClassicalASCIIChapter}
         {\section*{ملخص}\addcontentsline{toc}{section}{ملخص}
-        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+        \let\emph\textbf\input{include/summary-\OLClassicalASCIIChapter}\let\emph\textit}{}}
 
 \problemsperchapter
 
@@ -60,7 +60,9 @@
 \vfill
 
 \appendix
-\part*{ملاحق}\addcontentsline{toc}{part}{ملاحق}
+% the entry in the contents is written on the part page itself (memoir has set its link target there)
+\AddToHookNext{cmd/mempartstarinfo/after}{\addcontentsline{toc}{part}{ملاحق}}
+\part*{ملاحق}
 
 \olimport*[methods/proofs]{proofs}
 
@@ -97,7 +99,7 @@
 %\backmatter
 
 \glsaddall
-\printglossaries
+\printglossary[title={مسرد المصطلحات},toctitle={مسرد المصطلحات}]
 
 \clearpage
 \photocredits
