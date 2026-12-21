@@ -11,6 +11,23 @@
 - [Open Logic Text، النص الكامل](open-logic-complete-ar.pdf): ملف PDF كبير فيه كل المواد، بلا علامات إضافية.
 - [Open Logic Text، نسخة التنقيح](open-logic-debug-ar.pdf): ملف PDF كبير فيه علامات تبيّن ملفات المصدر وأوامر Open Logic Text الخاصة.
 
+## الكتاب الدراسي
+
+### [*المجموعات، المنطق، الحساب (Sets, Logic, Computation)*](textbooks/sets-logic-computation/)
+
+[![](textbooks/sets-logic-computation/slc.png)](textbooks/sets-logic-computation/)«المجموعات، المنطق، الحساب» هو الترجمة العربية لكتاب
+_[Sets, Logic, Computation](https://slc.openlogicproject.org/)_، الكتاب
+الدراسي التمهيدي في المنطق الفوقي من تأليف ريتشارد زاك. يتناول الكتاب
+نظرية المجموعات الساذجة، ومنطق الرتبة الأولى، وحساب التتابعيات والاستنتاج
+الطبيعي، ومبرهنات الاكتمال والتراص ولوفنهايم–سكولم، وآلات تورنغ، وعدم
+قابلية مسألة التوقف ومنطق الرتبة الأولى للقرار. وهو موجّه إلى طلاب
+المرحلة الجامعية الأولى الذين لهم بعض الإلمام بالمنطق الصوري، كالذي
+يقدمه _[forall x](https://forallx.openlogicproject.org)_.
+
+- [نسخة للقراءة على الشاشة (PDF)](textbooks/sets-logic-computation/slc-screen-ar.pdf)
+- [نسخة للطباعة (PDF)](textbooks/sets-logic-computation/slc-print-ar.pdf)
+- [GitHub](https://github.com/KokunoYumeto/OpenLogic-ar/tree/main/textbooks/sets-logic-computation): `textbooks/sets-logic-computation`
+
 الترجمة من عمل الذكاء الاصطناعي (مجموعة KokunoYumeto).
 
 ---

@@ -6,7 +6,7 @@
 
 .PHONY: FORCE_MAKE all print clean
 
-all: slc-screen-ar.pdf slc-print-ar.pdf slc-print-cover-ar.pdf
+all: slc-screen-ar.pdf slc-print-ar.pdf slc-print-cover-ar.pdf index.html
 
 print: slc-print-ar.pdf slc-print-cover-ar.pdf
 
@@ -15,6 +15,11 @@ slc-print-cover-ar.pdf: slc-print-ar.pdf
 
 %-ar.pdf: %.tex FORCE_MAKE
 	latexmk -r ../../latexmkrc $<
+
+# the page of the book on builds.openlogicproject.org, made from README.md
+index.html: README.md ../../../../misc/index-template.html slc-screen-ar.pdf
+	convert slc-screen-ar.pdf[0] slc.png
+	pandoc --template ../../../../misc/index-template.html -f markdown -t html -o index.html README.md
 
 clean:
 	latexmk -r ../../latexmkrc -c slc-screen.tex slc-print.tex slc-print-cover.tex

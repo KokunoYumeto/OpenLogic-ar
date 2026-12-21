@@ -1,5 +1,7 @@
 # المجموعات، المنطق، الحساب
 
+[![المجموعات، المنطق، الحساب](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-ar.png)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-screen-ar.pdf)
+
 «المجموعات، المنطق، الحساب» هو الترجمة العربية لكتاب
 _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_، الكتاب
 الدراسي التمهيدي في المنطق الفوقي من تأليف ريتشارد زاك. يتناول الكتاب
@@ -9,10 +11,14 @@ _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_، الكتاب
 المرحلة الجامعية الأولى الذين لهم بعض الإلمام بالمنطق الصوري، كالذي
 يقدمه _[forall x](https://forallx.openlogicproject.org)_.
 
+- [نسخة للقراءة على الشاشة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-screen-ar.pdf)
+- [نسخة للطباعة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-print-ar.pdf)
+- [الغلاف (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-print-cover-ar.pdf)
+
 الترجمة من عمل الذكاء الاصطناعي، ولم يراجعها أي إنسان. ترجم تمهيد هذا
 الكتاب وملخصات فصوله ومسرد مصطلحاته Claude Opus 5.5 (Anthropic, effort
 max)؛ أما الفصول فهي فصول [الترجمة العربية لنص المنطق
-المفتوح](../../README.md) (مجموعة KokunoYumeto)، ويذكر ملف README لتلك
+المفتوح](https://github.com/KokunoYumeto/OpenLogic-ar/blob/main/README.md) (مجموعة KokunoYumeto)، ويذكر ملف README لتلك
 الترجمة النماذج التي ترجمتها.
 
 لا يحتوي هذا المجلد إلا ملفات LaTeX والرسوم الخاصة بالكتاب. أما باقي
