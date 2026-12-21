@@ -2,7 +2,7 @@
 
 هذا الفرع (`ar-classical`) هو الطبعة العربية التراثية لـ[Open Logic Text](https://openlogicproject.org/)، بالترميز الرياضي العربي الشرقي من اليمين إلى اليسار (الأرقام العربية الشرقية، الحروف الرياضية العربية في خط XITS Math، والصيغ المكتوبة من اليمين إلى اليسار). والطبعة العربية بالفصحى المعاصرة على الفرع [`main`](https://github.com/KokunoYumeto/OpenLogic-ar/tree/main).
 
-**[تنزيل النص الكامل (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/open-logic-complete-ar-classical.pdf)**
+**[تنزيل النص الكامل (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/download/ar-classical-v2026-12-21/open-logic-complete-ar-classical.pdf)**
 
 ## البناء
 
