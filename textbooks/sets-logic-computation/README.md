@@ -14,6 +14,8 @@ _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_، الكتاب
 - [نسخة للقراءة على الشاشة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-screen-ar.pdf)
 - [نسخة للطباعة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-print-ar.pdf)
 - [الغلاف (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-print-cover-ar.pdf)
+- [نسخة للقراءة على الشاشة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-screen-machrek-ar.pdf)
+- [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-print-machrek-ar.pdf)
 
 الترجمة من عمل الذكاء الاصطناعي، ولم يراجعها أي إنسان. ترجم تمهيد هذا
 الكتاب وملخصات فصوله ومسرد مصطلحاته Claude Opus 5.5 (Anthropic, effort

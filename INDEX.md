@@ -10,6 +10,7 @@
 
 - [Open Logic Text، النص الكامل](open-logic-complete-ar.pdf): ملف PDF كبير فيه كل المواد، بلا علامات إضافية.
 - [Open Logic Text، نسخة التنقيح](open-logic-debug-ar.pdf): ملف PDF كبير فيه علامات تبيّن ملفات المصدر وأوامر Open Logic Text الخاصة.
+- [Open Logic Text، النص الكامل بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/open-logic-complete-machrek-ar.pdf): النص الكامل نفسه، وأرقام الصيغ والجداول فيه بأرقام المشرق.
 
 ## الكتاب الدراسي
 
@@ -26,6 +27,8 @@ _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_، الكتاب
 
 - [نسخة للقراءة على الشاشة (PDF)](textbooks/sets-logic-computation/slc-screen-ar.pdf)
 - [نسخة للطباعة (PDF)](textbooks/sets-logic-computation/slc-print-ar.pdf)
+- [نسخة للقراءة على الشاشة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-screen-machrek-ar.pdf)
+- [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-print-machrek-ar.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-ar/tree/main/textbooks/sets-logic-computation): `textbooks/sets-logic-computation`
 
 الترجمة من عمل الذكاء الاصطناعي (مجموعة KokunoYumeto).

@@ -6,6 +6,8 @@
 
 **الكتاب الدراسي:** [المجموعات، المنطق، الحساب](textbooks/sets-logic-computation)، وهو ترجمة كتاب ريتشارد زاك _Sets, Logic, Computation_: [نسخة للقراءة على الشاشة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-screen-ar.pdf)، [نسخة للطباعة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-print-ar.pdf)، [الغلاف (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/slc-print-cover-ar.pdf).
 
+[النص الكامل بأرقام المشرق (٠–٩) في الصيغ (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/open-logic-complete-machrek-ar.pdf)
+
 وللعربية الكلاسيكية فرع خاص في هذا المستودع: [`ar-classical`](https://github.com/KokunoYumeto/OpenLogic-ar/tree/ar-classical).
 
 ## البناء
