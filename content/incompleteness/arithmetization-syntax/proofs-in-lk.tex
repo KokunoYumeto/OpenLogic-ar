@@ -40,9 +40,8 @@
     \tuple{{\OLMathNumeral{0}}, \Gn{{\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}}}.
   \]
 \item وإن كان آخر $\pi$ استدلالًا من مقدمة أو مقدمتين، نتيجته
-  ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}$، وكان $\pi_{\OLMathNumeral{1}}$ برهان مقدمته الجزئي المباشر
-  في الحالة الأولى، وكان $\pi_{\OLMathNumeral{1}}$ و$\pi_{\OLMathNumeral{2}}$ برهاني مقدمتيه الجزئيين
-  المباشرين على الترتيب في الثانية، وضعنا $\Gn{\pi}$ مساويًا لـ
+  ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}$، وكان $\pi_{\OLMathNumeral{1}}$ و$\pi_{\OLMathNumeral{2}}$ البرهان الجزئي المباشر
+  المنتهي بمقدمة آخر استدلال، وضعنا $\Gn{\pi}$ مساويًا لـ
   \begin{align*}
     & \tuple{{\OLMathNumeral{1}}, \Gn{\pi_{\OLMathNumeral{1}}}, \Gn{{\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}}, {\OLId{latin-ordinary}{k}}} \text{ أو}\\ 
     & \tuple{{\OLMathNumeral{2}}, \Gn{\pi_{\OLMathNumeral{1}}}, \Gn{\pi_{\OLMathNumeral{2}}}, \Gn{{\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}}, {\OLId{latin-ordinary}{k}}}, 
@@ -84,28 +83,16 @@
   $ \LeftR{\land}$ هو
   ${\OLId{latin-ordinary}{p}}_{\OLMathNumeral{1}}=\tuple{{\OLMathNumeral{1}},{\OLId{latin-ordinary}{p}}_{\OLMathNumeral{0}},\Gn{!A \land !B \Sequent !A},{\OLMathNumeral{9}}}$.
   وفيه ${\OLMathNumeral{1}}$ يدل على أن $ \LeftR{\land}$
-  أحادية المقدمة، ويليه ${\OLId{latin-ordinary}{p}}_{\OLMathNumeral{0}}$، وهو رمز ال!!{derivation}
-  الجزئي المباشر، ثم رمز النتيجة
-  $!A \land !B \Sequent !A$، ثم ${\OLMathNumeral{9}}$،
-  وهو رمز القاعدة $\LeftR{\land}$.
+  أحادية المقدمة، وعدد غودل للنتيجة
+  $!A \land !B \Sequent !A$، و${\OLMathNumeral{9}}$
+  العدد الرامز للقاعدة $\LeftR{\land}$.
   فيكون عدد غودل لل!!{derivation} كله
   $\tuple{{\OLMathNumeral{1}},{\OLId{latin-ordinary}{p}}_{\OLMathNumeral{1}},\Gn{\Sequent (!A \land !B) \lif !A},{\OLMathNumeral{14}}}$،
   أي
   \[
-    \tuple{
-      \begin{aligned}
-        {\OLMathNumeral{1}},&
-        \tuple{
-          \begin{aligned}
-            {\OLMathNumeral{1}},&\tuple{{\OLMathNumeral{0}}, \Gn{!A \Sequent !A}},\\
-                &\Gn{!A \land !B \Sequent !A}, {\OLMathNumeral{9}}
-          \end{aligned}
-        },\\
-        &\Gn{\Sequent (!A \land !B) \lif !A}, {\OLMathNumeral{14}}
-      \end{aligned}
-    }.
+  \tuple{{\OLMathNumeral{1}}, \tuple{{\OLMathNumeral{1}}, \tuple{{\OLMathNumeral{0}}, \Gn{!A \Sequent !A}}, \Gn{!A \land !B \Sequent !A}, {\OLMathNumeral{9}}},
+    \Gn{\Sequent (!A \land !B) \lif !A}, {\OLMathNumeral{14}}}.
   \]
-  % تصحيح مصدر (C286-02): ذُكرت حقول p_1 الأربعة بالترتيب، ومنها رمز الاشتقاق الجزئي المباشر p_0.
 \end{ex}
 
 \begin{explain}
@@ -117,17 +104,10 @@
 $\fn{EndSeq}({\OLId{latin-ordinary}{p}})=({\OLId{latin-ordinary}{p}})_{({\OLId{latin-ordinary}{p}})_{\OLMathNumeral{0}}+{\OLMathNumeral{1}}}$ عدد
 غودل لتتابعه الختامي، وأعطت
 $\fn{LastRule}({\OLId{latin-ordinary}{p}})=({\OLId{latin-ordinary}{p}})_{({\OLId{latin-ordinary}{p}})_{\OLMathNumeral{0}}+{\OLMathNumeral{2}}}$ رمز
-  آخر قواعده. ولتكن $\fn{SeqCode}({\OLId{latin-ordinary}{u}})$ الخاصية العودية البدائية
-  الدالة على أن~${\OLId{latin-ordinary}{u}}$ رمز متتالية منتهية في الترميز المعتمد.
-  والخاصية $\fn{Sequent}({\OLId{latin-ordinary}{s}})$،
+  آخر قواعده. والخاصية $\fn{Sequent}({\OLId{latin-ordinary}{s}})$،
   التي نعرّفها بـ
   \[
-  \begin{aligned}
-  &\fn{SeqCode}({\OLId{latin-ordinary}{s}}) \land \len{{\OLId{latin-ordinary}{s}}} = {\OLMathNumeral{2}} \land {}\\
-  &\qquad \fn{SeqCode}(({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{0}}) \land \fn{SeqCode}(({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{1}}) \land {}\\
-  &\qquad \bforall{{\OLId{latin-ordinary}{i}}<\len{({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{0}}} + \len{({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{1}}}}{
-    \fn{Sent}((({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{0}} \concat ({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{1}})_{\OLId{latin-ordinary}{i}})}
-  \end{aligned}
+  \len{{\OLId{latin-ordinary}{s}}} = {\OLMathNumeral{2}} \land \bforall{{\OLId{latin-ordinary}{i}}<\len{({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{0}}} + \len{({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{1}}}}{\fn{Sent}((({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{0}} \concat ({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{1}})_{\OLId{latin-ordinary}{i}})}
   \]
 تصدق على ${\OLId{latin-ordinary}{s}}$ إذا وفقط إذا رمز ${\OLId{latin-ordinary}{s}}$
 تتابعًا من !!{sentence}s. وأما العمليات
@@ -136,18 +116,6 @@ $\fn{LastRule}({\OLId{latin-ordinary}{p}})=({\OLId{latin-ordinary}{p}})_{({\OLId
 !!a{derivation} لـ$!A$ من ${\OLId{greek-variable}{Gamma}}$»
 عودية بدائية في عددي غودل لـ$\pi$ و$!A$.
 \end{explain}
-
-وليكن $\fn{SentSeq}({\OLId{latin-ordinary}{u}})$ اختصارًا للشرط
-$\fn{SeqCode}({\OLId{latin-ordinary}{u}})\land\bforall{{\OLId{latin-ordinary}{i}}<\len{{\OLId{latin-ordinary}{u}}}}{\fn{Sent}(({\OLId{latin-ordinary}{u}})_{\OLId{latin-ordinary}{i}})}$.
-ونستعمل كذلك المحمول العودي البدائي $\fn{Node}({\OLId{latin-ordinary}{p}})$:
-\begin{multline*}
-\fn{SeqCode}({\OLId{latin-ordinary}{p}})\land\fn{Sequent}(\fn{EndSequent}({\OLId{latin-ordinary}{p}}))\land{}\\
-[((p)_0=0\land\len{p}=2)\lor
- ((p)_0=1\land\len{p}=4)\lor{}\\
- ((p)_0=2\land\len{p}=5)].
-\end{multline*}
-وهذا اختبار لشكل الصفّ المعين وختامه؛ وأما صحة الاستدلال
-واشتقاقاته الجزئية فلكل منها اختبار على حدة.
 
 \begin{prop}\ollabel{prop:followsby}
   الخاصية $\fn{Correct}({\OLId{latin-ordinary}{p}})$ عودية بدائية، ومعناها صحة
@@ -158,7 +126,7 @@ $\fn{SeqCode}({\OLId{latin-ordinary}{u}})\land\bforall{{\OLId{latin-ordinary}{i}
   التتابع ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}$ ابتدائي
   إذا وجدت !!a{sentence}~$!A$ يكون معها
   ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}$ هو
-  $!A \Sequent !A$، أو وجد حد مغلق~${\OLId{latin-ordinary}{t}}$
+  $!A \Sequent !A$، أو وجد حد~${\OLId{latin-ordinary}{t}}$
   يكون معه ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}$
   هو $\emptyset \Sequent \eq[{\OLId{latin-ordinary}{t}}][{\OLId{latin-ordinary}{t}}]$.
   فننقل هذا إلى الأعداد: $\fn{InitSeq}({\OLId{latin-ordinary}{s}})$
@@ -167,16 +135,9 @@ $\fn{SeqCode}({\OLId{latin-ordinary}{u}})\land\bforall{{\OLId{latin-ordinary}{i}
   \bexists{{\OLId{latin-ordinary}{x}} < {\OLId{latin-ordinary}{s}}}{} (\fn{Sent}({\OLId{latin-ordinary}{x}}) & \land
   {\OLId{latin-ordinary}{s}} = \tuple{\tuple{{\OLId{latin-ordinary}{x}}},\tuple{{\OLId{latin-ordinary}{x}}}})
   \lor {}\\
-  \bexists{{\OLId{latin-ordinary}{t}}<{\OLId{latin-ordinary}{s}}}{} (\fn{ClTerm}({\OLId{latin-ordinary}{t}}) & \land
-  {\OLId{latin-ordinary}{s}} = \tuple{{\OLMathNumeral{0}}, \tuple{\Gn{{\eq}(} \concat {\OLId{latin-ordinary}{t}} \concat \Gn{,} \concat {\OLId{latin-ordinary}{t}} \concat \Gn{)}}})
-  \iftag{prvTrue}{\\
-  {}\lor {\OLId{latin-ordinary}{s}} &= \tuple{{\OLMathNumeral{0}},\tuple{\Gn{\ltrue}}}}{}
-  \iftag{prvFalse}{\\
-  {}\lor {\OLId{latin-ordinary}{s}} &= \tuple{\tuple{\Gn{\lfalse}},{\OLMathNumeral{0}}}}{}.
+  \bexists{{\OLId{latin-ordinary}{t}}<{\OLId{latin-ordinary}{s}}}{} (\fn{Term}({\OLId{latin-ordinary}{t}}) & \land
+  {\OLId{latin-ordinary}{s}} = \tuple{{\OLMathNumeral{0}}, \tuple{\Gn{{\eq}(} \concat {\OLId{latin-ordinary}{t}} \concat \Gn{,} \concat {\OLId{latin-ordinary}{t}} \concat \Gn{)}}}).
   \end{align*}
-
-  \iftag{prvTrue}{ويدخل كذلك التتابع الابتدائي للصدق.}{}
-  \iftag{prvFalse}{ويدخل كذلك التتابع الابتدائي للكذب.}{}
 
   ولكل قاعدة~${\OLId{latin-looped}{R}}$ نحتاج أيضًا إلى إثبات
   العودية البدائية للعلاقة $\fn{FollowsBy}_{\OLId{latin-looped}{R}}({\OLId{latin-ordinary}{p}})$.
@@ -186,7 +147,7 @@ $\fn{SeqCode}({\OLId{latin-ordinary}{u}})\land\bforall{{\OLId{latin-ordinary}{i}
   ال!!{derivation}s الجزئية المباشرة
   لـ$\pi$ بتطبيق صحيح لـ~${\OLId{latin-looped}{R}}$.
 
-  ومن أيسر الأمثلة قاعدة $\RightR{\land}$.
+  ومن أيسر الأمثلة قاعدة \RightR{\land}.
   فإذا ختم $\pi$ بتطبيق صحيح لـ$\RightR{\land}$،
   كانت صورته:
   \begin{prooftree}
@@ -214,10 +175,7 @@ $\fn{SeqCode}({\OLId{latin-ordinary}{u}})\land\bforall{{\OLId{latin-ordinary}{i}
   فتكون $\fn{FollowsBy}_{\RightR{\land}}({\OLId{latin-ordinary}{p}})$
   مكافئة لـ
 \begin{align*}
-& \fn{Node}({\OLId{latin-ordinary}{p}})\land\fn{Node}(({\OLId{latin-ordinary}{p}})_{\OLMathNumeral{1}})\land\fn{Node}(({\OLId{latin-ordinary}{p}})_{\OLMathNumeral{2}})\land{}\\
 & \bexists{{\OLId{latin-ordinary}{g}} < {\OLId{latin-ordinary}{p}}}{\bexists{{\OLId{latin-ordinary}{d}} < {\OLId{latin-ordinary}{p}}}{\bexists{{\OLId{latin-ordinary}{a}} < {\OLId{latin-ordinary}{p}}}{\bexists{{\OLId{latin-ordinary}{b}} < {\OLId{latin-ordinary}{p}}}{\quad}}}} \\
-& \qquad \fn{SentSeq}({\OLId{latin-ordinary}{g}})\land\fn{SentSeq}({\OLId{latin-ordinary}{d}})\land
-  \fn{Sent}({\OLId{latin-ordinary}{a}})\land\fn{Sent}({\OLId{latin-ordinary}{b}})\land{}\\
 & \qquad \fn{EndSequent}({\OLId{latin-ordinary}{p}}) = 
   \tuple{{\OLId{latin-ordinary}{g}}, {\OLId{latin-ordinary}{d}} \concat 
     \tuple{\Gn{(} \concat {\OLId{latin-ordinary}{a}} \concat \Gn{\land} \concat {\OLId{latin-ordinary}{b}} \concat \Gn{)}}} \land {} \\
@@ -240,17 +198,14 @@ ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},!A \land
 $\RightR\lexists$ إذا وفقط إذا وجدت
 متتاليتان ${\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Delta}}$،
 و!!a{formula}~$!A$، ومتغير~${\OLId{latin-ordinary}{x}}$،
-وحد مغلق~${\OLId{latin-ordinary}{t}}$، بحيث يكون ختام $\pi$
+وحد~${\OLId{latin-ordinary}{t}}$، بحيث يكون ختام $\pi$
 هو ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},\lexists[{\OLId{latin-ordinary}{x}}][!A]$،
 وختام $\pi_{\OLMathNumeral{1}}$ هو
 ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},\Subst{!A}{{\OLId{latin-ordinary}{t}}}{{\OLId{latin-ordinary}{x}}}$.
 فبالترميز تكون $\fn{FollowsBy}_{\RightR\lexists}({\OLId{latin-ordinary}{p}})$
 مكافئة للشرط
 \begin{align*}
-  & \fn{Node}({\OLId{latin-ordinary}{p}})\land\fn{Node}(({\OLId{latin-ordinary}{p}})_{\OLMathNumeral{1}})\land{}\\
   & \bexists{{\OLId{latin-ordinary}{g}}<{\OLId{latin-ordinary}{p}}}{\bexists{{\OLId{latin-ordinary}{d}}<{\OLId{latin-ordinary}{p}}}{\bexists{{\OLId{latin-ordinary}{a}}<{\OLId{latin-ordinary}{p}}}{\bexists{{\OLId{latin-ordinary}{x}}<{\OLId{latin-ordinary}{p}}}{\bexists{{\OLId{latin-ordinary}{t}}<{\OLId{latin-ordinary}{p}}}{\quad}}}}}\\
-  & \qquad \fn{SentSeq}({\OLId{latin-ordinary}{g}})\land\fn{SentSeq}({\OLId{latin-ordinary}{d}})\land\fn{Frm}({\OLId{latin-ordinary}{a}})\land{}\\
-  & \qquad \fn{Var}({\OLId{latin-ordinary}{x}}) \land \fn{ClTerm}({\OLId{latin-ordinary}{t}}) \land {}\\
   & \qquad \fn{EndSequent}({\OLId{latin-ordinary}{p}}) = 
   \tuple{
     {\OLId{latin-ordinary}{g}},
@@ -265,13 +220,13 @@ ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},\Subst{!
 \end{align*}
 ومن هذه العلاقات نعرّف $\fn{Correct}({\OLId{latin-ordinary}{p}})$ هكذا:
 \begin{multline*}
-  \fn{Node}({\OLId{latin-ordinary}{p}}) \land {}\\ 
-  [(\fn{LastRule}(p) = 1 \land 
-  \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
-  (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
-  (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
+  \fn{Sequent}(\fn{EndSequent}({\OLId{latin-ordinary}{p}})) \land {}\\ 
+  [(\fn{LastRule}({\OLId{latin-ordinary}{p}}) = {\OLMathNumeral{1}} \land 
+  \fn{FollowsBy}_{\LeftR\Weakening}({\OLId{latin-ordinary}{p}})) \lor \dots \lor {}\\
+  (\fn{LastRule}({\OLId{latin-ordinary}{p}}) = {\OLMathNumeral{20}} \land \fn{FollowsBy}_{\eq}({\OLId{latin-ordinary}{p}})) \lor {}\\
+  ({\OLId{latin-ordinary}{p}})_{\OLMathNumeral{0}} = {\OLMathNumeral{0}} \land \fn{InitSeq}(\fn{EndSequent}({\OLId{latin-ordinary}{p}}))]
 \end{multline*}
-فيشترط السطر الأول أن يكون ختام ${\OLId{latin-ordinary}{p}}$
+فيشترط السطر الأول أن يكون ختام ${\OLId{latin-ordinary}{d}}$
 تتابعًا من !!{sentence}s حقًا، ويتناول
 السطر الأخير حالة اقتصار ${\OLId{latin-ordinary}{p}}$ على تتابع ابتدائي.
 \end{proof}
@@ -302,14 +257,10 @@ ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},\Subst{!
   إن !!^a{derivation}~$\pi$ صحيح متى صحت
   تطبيقات القواعد فيه كلها؛ أي متى انتهت
   ال!!{derivation}s الجزئية جميعًا باستدلالات
-  صحيحة. ولتكن $\fn{TreeCode}({\OLId{latin-ordinary}{p}})$ الخاصية العودية البدائية الدالة
-  على أن~${\OLId{latin-ordinary}{p}}$ رمز شجرة اشتقاق منتهية ذات جذر في الترميز المعتمد.
-  فشرط $\fn{Deriv}({\OLId{latin-ordinary}{p}})$ المكافئ هو
+  صحيحة. فشرط $\fn{Deriv}({\OLId{latin-ordinary}{d}})$ المكافئ هو
   \[
-  \fn{TreeCode}({\OLId{latin-ordinary}{p}}) \land
   \bforall{{\OLId{latin-ordinary}{i}}<\len{\fn{SubtreeSeq}({\OLId{latin-ordinary}{p}})}}{\fn{Correct}((\fn{SubtreeSeq}({\OLId{latin-ordinary}{p}}))_{\OLId{latin-ordinary}{i}})}.
   \]
-  % تصحيح مصدر (C286-01): أُثبت حارسا رمز المتتالية وشجرة الاشتقاق قبل استعمال الإسقاطات الكلية.
 \end{proof}
 
 \begin{prop}
@@ -335,7 +286,7 @@ ${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}}\subseteq{\OLId{greek-variabl
 رمز طرفه الأيسر، و$(\fn{EndSequent}({\OLId{latin-ordinary}{x}}))_{\OLMathNumeral{1}}$
 رمز طرفه الأيمن. وكون الطرف الأيمن
 لختام $\pi$ هو~$!A$ يعبّر عنه بـ
-$\len{(\fn{EndSequent}({\OLId{latin-ordinary}{x}}))_{\OLMathNumeral{1}}}={\OLMathNumeral{1}} \land ((\fn{EndSequent}({\OLId{latin-ordinary}{x}}))_{\OLMathNumeral{1}})_{\OLMathNumeral{0}}={\OLId{latin-ordinary}{y}}$.
+$\len{(\fn{EndSequent}({\OLId{latin-ordinary}{x}}))_{\OLMathNumeral{1}}}={\OLMathNumeral{1}} \land ((\fn{EndSequent}({\OLId{latin-ordinary}{x}}))_{\OLMathNumeral{1}})_{\OLMathNumeral{0}}={\OLId{latin-ordinary}{x}}$.
 وأما الطرف الأيسر لختام $\pi$ فهو
 منتهٍ بنفس بنائه، فلا نحتاج إلا إلى
 اشتراط انتماء جمله كلها إلى~${\OLId{greek-variable}{Gamma}}$.

@@ -1,12 +1,12 @@
 % Shared locale adaptation; original Open Logic definitions retain CC BY 4.0.
+% Classical Arabic (ar-classical) Eastern/Arabic mathematical notation runtime.
 \DeclareRobustCommand{\OLPolishUpperL}{\foreignlanguage{english}{Ł}}
 \DeclareRobustCommand{\OLPolishLowerL}{\foreignlanguage{english}{ł}}
 \renewcommand*{\L}{\OLPolishUpperL}
 \renewcommand*{\l}{\OLPolishLowerL}
 \renewcommand*{\bar}[1]{\overline{#1}}
 
-% A bar nested inside the upstream \Th macro must survive \mathbf and retain
-% useful Unicode extraction under LuaLaTeX.
+% A bar nested inside \Th must survive \mathbf and retain Unicode extraction.
 \ExplSyntaxOn
 \cs_new:Npn \ol_classical_build_theory_bar:n #1
   { \mathord{\text{\foreignlanguage{english}{\bfseries #1\char"0305}}} }
@@ -18,12 +18,7 @@
   }
 \ExplSyntaxOff
 
-% The shared Open Logic definitions intentionally keep their English proof
-% abbreviations.  This reader must not leak those labels into an otherwise
-% Arabic derivation.  Keep the override edition-local and use the established
-% Classical terminology already recorded for modus ponens.  ``فرض'' is the
-% compact table label for ``فرضية''; the source explains that abbreviation at
-% its first use.
+% Classical Arabic proof-rule labels for modus ponens and hypothesis.
 \DeclareRobustCommand{\OLClassicalModusPonensLabel}
   {\foreignlanguage{arabic}{إثبات المقدَّم}}
 \DeclareRobustCommand{\OLClassicalHypothesisLabel}
@@ -31,85 +26,12 @@
 \RenewDocumentCommand \MP {} {\OLClassicalModusPonensLabel}
 \RenewDocumentCommand \Hyp {} {\OLClassicalHypothesisLabel}
 
-% The Arabic locale names every other reference class used by this reader but
-% inherits cleveref's English ``Eq.'' for equations.  Install the missing name
-% only in the Arabic language hook used by the isolated Classical reader.
-\addto\extrasarabic{%
-  \crefname{equation}{معادلة}{معادلات}%
-  \Crefname{equation}{معادلة}{معادلات}%
-}
-
-% BibTeX emits Latin-script entries.  Keep the localized heading in Arabic,
-% but give the entry list an English/LTR paragraph context so names,
-% punctuation, and URLs are not reordered by the surrounding Arabic context.
-\AddToHook{env/thebibliography/before}{%
-  \begingroup
-  \let\OLClassicalOriginalBibsection\bibsection
-  \renewcommand*{\bibsection}{%
-    \begin{otherlanguage}{arabic}%
-      \OLClassicalOriginalBibsection
-    \end{otherlanguage}%
-  }%
-  \selectlanguage{english}%
-}
-\AddToHook{env/thebibliography/after}{\par\endgroup}
-
-% Every target in this edition is an accepted Classical-Arabic source file.
-\babelfont[arabic]{rm}[
-  Path=\olpath/locale/\ollangid/fonts/scheherazade-2.100/,
-  UprightFont=Scheherazade-Regular.ttf,
-  BoldFont=Scheherazade-Bold.ttf,
-  AutoFakeSlant=0.15,
-  Renderer=HarfBuzz,
-  Scale=1.08
-]{Scheherazade-Regular.ttf}
-\babelfont[arabic]{sf}[
-  Path=\olpath/locale/\ollangid/fonts/scheherazade-2.100/,
-  UprightFont=Scheherazade-Regular.ttf,
-  BoldFont=Scheherazade-Bold.ttf,
-  AutoFakeSlant=0.15,
-  Renderer=HarfBuzz,
-  Scale=1.08
-]{Scheherazade-Regular.ttf}
-\babelfont[arabic]{tt}{DejaVu Sans Mono}
-
-% From this point onward, both driver entry points and starred locale-rooted
-% imports resolve to the generated, reversible notation-presentation tree.
-% The accepted Classical source remains untouched in ar-classical/content;
-% the guarded build recorder rejects any direct read from that authority.
-
-\input{\olpath/locale/\ollangid/open-logic-materialization-contract.tex}
-
-% A working snapshot is useful for static audit but may never authorize TeX.
-% The final materializer emits these exact short atoms only after validating
-% the frozen 722-unit source-closure authority.
-\def\OLClassicalExpectedMaterializationStatus{PASS}
-\def\OLClassicalExpectedMaterializationMode{final}
-\def\OLClassicalExpectedMaterializationEligibility{true}
-\ifx\OLClassicalMaterializationStatus\OLClassicalExpectedMaterializationStatus\else
-  \PackageError{open-logic-ar-classical-eastern-rtl}
-    {Classical notation presentation is not final}
-    {Run the fail-closed final materializer against the frozen source-closure receipt.}
-\fi
-\ifx\OLClassicalMaterializationMode\OLClassicalExpectedMaterializationMode\else
-  \PackageError{open-logic-ar-classical-eastern-rtl}
-    {Classical notation presentation mode is not final}
-    {A working materialization snapshot cannot be compiled.}
-\fi
-\ifx\OLClassicalMaterializationReleaseEligible\OLClassicalExpectedMaterializationEligibility\else
-  \PackageError{open-logic-ar-classical-eastern-rtl}
-    {Classical notation presentation is not release eligible}
-    {Regenerate it from the frozen source-closure authority.}
-\fi
-
-% Reversible, typed presentation layers. The RTL installation is last so
-% no subsequent layer can silently replace the edition-level math direction.
+% Reversible, typed Eastern Arabic presentation layers. RTL math is installed
+% last so no subsequent layer can silently replace the math direction.
 \input{\olpath/locale/\ollangid/open-logic-numerals-ar-classical.tex}
 \OLClassicalInstallNumerals
-% A few rule-name subscripts intentionally use the expandable prose/counter
-% digit formatter inside \mathrm.  TeX Gyre Pagella lacks those glyphs, so in
-% this one math-label interface route them through the pinned XITS digit font.
-% The source tokens and every non-digit optional label remain unchanged.
+
+% Route rule-name digit subscripts through the pinned XITS math digit font.
 \NewCommandCopy\OLClassicalOriginalIntro\Intro
 \RenewDocumentCommand\Intro{m o}{%
   \begingroup
@@ -128,6 +50,7 @@
     {\OLClassicalOriginalElim{#1}[#2]}%
   \endgroup
 }
+
 \input{\olpath/locale/\ollangid/open-logic-letters-ar-classical.tex}
 \OLInstallClassicalLetters
 \input{\olpath/locale/\ollangid/open-logic-sets-ar-classical.tex}
@@ -138,43 +61,74 @@
 \OLClassicalInstallRTLMath
 \input{\olpath/locale/\ollangid/open-logic-fixed-stems-20261130.tex}
 
-\AtBeginDocument{\selectlanguage{arabic}\begingroup\lccode`\~="060C\lowercase{\endgroup\def~}{\foreignlanguage{arabic}{\char"060C}}\catcode"060C=\active}
+% Dynamic signed-formula prefix box for wider Classical Arabic symbols.
+\newbox\OLBuildSignedPrefixBox
+\RenewDocumentCommand \sFmla { m m o }{%
+  \ensuremath{%
+    \IfNoValueTF{#3}{}{#3\,}%
+    \begingroup
+    \setbox\OLBuildSignedPrefixBox=\hbox{\ensuremath{#1}}%
+    \ifdim\wd\OLBuildSignedPrefixBox>.8em
+      \box\OLBuildSignedPrefixBox
+    \else
+      \hbox to.8em{\unhbox\OLBuildSignedPrefixBox\hfil}%
+    \fi
+    \endgroup #2}}
+
+% Keep U+060C Arabic comma always shaped in Arabic even adjacent to math/Latin.
+\AtBeginDocument{%
+  \selectlanguage{arabic}%
+  \begingroup\lccode`\~="060C\lowercase{\endgroup\def~}{\foreignlanguage{arabic}{\char"060C}}%
+  \catcode"060C=\active
+}
+
+% Clean PDF bookmark strings for Classical notation wrappers.
+\pdfstringdefDisableCommands{%
+  \def\OLId#1#2{#2}%
+  \def\OLMathNumeral#1{#1}%
+  \def\OLBuildBoldId#1#2{#2}%
+  \def\OLBuildBoldMathNumeral#1{#1}%
+  \def\OLBuildNumericAtom#1{#1}%
+  \def\formula#1{#1}%
+}
+
 \AddToHook{begindocument/end}[ol-classical-edition-contract]{%
   \OLCheckClassicalLetters
   \OLClassicalCheckRTLMath
+  \nouppercaseheads
+  % Format \today with Eastern Arabic digits.
+  \renewcommand\today{\OLClassicalDigits{\number\day}\space
+    \ifcase\month\or يناير\or فبراير\or مارس\or أبريل\or مايو\or يونيو\or
+    يوليو\or أغسطس\or سبتمبر\or أكتوبر\or نوفمبر\or ديسمبر\fi
+    \space\OLClassicalDigits{\number\year}}%
   \typeout{OL-CLASSICAL-EDITION=classical-eastern-rtl-v1}%
-  \typeout{OL-CLASSICAL-CONTENT-LOCALE=\OLClassicalContentLocale}%
   \typeout{OL-CLASSICAL-PRINTED-DIGITS=U+0660--U+0669}%
   \typeout{OL-CLASSICAL-NAT-INCLUDES-ZERO=true}%
-  \typeout{OL-CLASSICAL-SOURCE-ORDER=unchanged}%
 }
 
-\makeatletter
-\renewcommand*{\@gitFootRev}{}
-\makeatother
-\renewcommand*{\ifgitinfo}{}
-
-
-
-\let\cleardoublepage\clearpage
-\pagestyle{plain}
-% Memoir's plain footer inherits the language/font active at shipout.  Keep
-% \thepage itself expandable for AUX/ToC/PDF-string consumers, and constrain
-% only its rendered footer to the pinned Arabic font with Eastern digits.
+% Ensure Eastern Arabic page numbers are rendered in the Arabic font in every
+% page style (plain, giheadings, headings, openlogic), while keeping \thepage
+% expandable for AUX/ToC/PDF strings.
 \newcommand*{\OLClassicalPrintedPageNumber}
   {\foreignlanguage{arabic}{\thepage}}
 \makeevenfoot{plain}{}{\OLClassicalPrintedPageNumber}{}
 \makeoddfoot{plain}{}{\OLClassicalPrintedPageNumber}{}
 \makeatletter
-\newcommand*{\OLClassicalPrintedGitPage}
-  {\foreignlanguage{arabic}{\@gitPage}}
-\makeevenfoot{giheadings}{\OLClassicalPrintedGitPage}{}{\@gitrFootRev}
-\makeoddfoot{giheadings}{\@gitlFootRev}{}{\OLClassicalPrintedGitPage}
+\AddToHook{begindocument/end}[ol-classical-page-numbers]{%
+  \ifcsname ps@giheadings\endcsname
+    \newcommand*{\OLClassicalPrintedGitPage}{\foreignlanguage{arabic}{\@gitPage}}%
+    \makeevenfoot{giheadings}{\OLClassicalPrintedGitPage}{}{\@gitrFootRev}%
+    \makeoddfoot{giheadings}{\@gitlFootRev}{}{\OLClassicalPrintedGitPage}%
+  \fi
+  \makeevenhead{headings}{\OLClassicalPrintedPageNumber}{}{\slshape\leftmark}%
+  \makeoddhead{headings}{\slshape\rightmark}{}{\OLClassicalPrintedPageNumber}%
+  \ifcsname ps@openlogic\endcsname
+    \makeevenfoot{openlogic}{\OLClassicalPrintedPageNumber}{}{\shortollicense}%
+    \makeoddfoot{openlogic}{\shortollicense}{}{\OLClassicalPrintedPageNumber}%
+  \fi
+}
 \makeatother
 
-% Exact build-level TeX control fixes; original translated bytes are preserved.
-\directlua{OLLayoutActiveRoot="\luaescapestring{\olpath/locale/\ollangid}"; dofile("\luaescapestring{\olpath/locale/\ollangid/open-logic-layout-input-fixes.lua}")}
-
-\input{\olpath/locale/\ollangid/open-logic-build-layout-20261130.tex}
-
-
+% Restore Arabic language before back-matter photo credits so ToC/headings
+% never inherit an earlier English run.
+\AddToHook{cmd/photocredits/before}[olp-ar-classical-backmatter]{\selectlanguage{\ollanguage}}

@@ -107,7 +107,7 @@ $(!A\lif !B)\land(!B\lif !A)$. بيّن أن القاعدتين
 \item \Axiom${\OLId{greek-variable}{Gamma}}, !A, !B \fCenter {\OLId{greek-variable}{Delta}}$
 \Axiom${\OLId{greek-variable}{Gamma}} \fCenter {\OLId{greek-variable}{Delta}}, !A, !B$
 \RightLabel{\LeftR{\liff}}
-\BinaryInf$!A \liff !B, {\OLId{greek-variable}{Gamma}} \fCenter {\OLId{greek-variable}{Delta}}$
+\BinaryInf${\OLId{greek-variable}{Gamma}} \fCenter {\OLId{greek-variable}{Delta}}, !A \liff !B$
 \DisplayProof
 \item
 \Axiom$!A, {\OLId{greek-variable}{Gamma}} \fCenter {\OLId{greek-variable}{Delta}}, !B$
@@ -116,7 +116,7 @@ $(!A\lif !B)\land(!B\lif !A)$. بيّن أن القاعدتين
 \BinaryInf${\OLId{greek-variable}{Gamma}} \fCenter {\OLId{greek-variable}{Delta}}, !A \liff !B$
 \DisplayProof
 \end{enumerate}
-قابلتان للاشتقاق في~\Log{G1c}. وفي~\Log{G3c}، بيّن أن القاعدة اليمنى قابلة للاشتقاق وأن القاعدتين مقبولتان.
+قابلتان للاشتقاق في (أ)~\Log{G1c} و(ب)~\Log{G3c}.
 \end{prob}
 
 \begin{ex}\ollabel{ex:weak-adm}
@@ -128,9 +128,9 @@ $(!A\lif !B)\land(!B\lif !A)$. بيّن أن القاعدتين
 \DisplayProof
 \]
 مقبولة في~\Log{G3c}. وفكرة البرهان بسيطة: افترض وجود~!!a{proof}~$\pi$
-للمقدمة~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ في~\Log{G3c}. أعد أولًا تسمية المتغيرات المميزة في~$\pi$ بحيث لا يرد أي منها في~$!A$، من غير تغيير ارتفاعه. أضف~!!{formula}~$!A$ إلى
+للمقدمة~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ في~\Log{G3c}. أضف~!!{formula}~$!A$ إلى
 تالي كل متتالية في~$\pi$. تبقى البديهيات بديهيات، وتبقى الاستدلالات الصحيحة
-صحيحة. وبعد إضافة~!!{formula}~$!A$ تكون المتتالية النهائية لـ~!!{proof} الجديد هي
+صحيحة. وتكون~!!{formula} النهائية لـ~!!{proof} الجديد هي
 ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A$.
 
 غير أن قاعدة~$\RightR{\Weakening}$ ليست قابلة للاشتقاق في~\Log{G3c}.
@@ -169,9 +169,8 @@ $\quad\Sequent\lfalse$، وهو لا يفعل.
 \DisplayProof
 \]
 \emph{مقبولة مع حفظ~!!{height}}، أو \emph{مقبولة مع~!!{hp}}، في حساب إذا
-كان لكل براهين~$\pi_{\OLId{latin-ordinary}{i}}$ لمقدماتها~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$، حيث
-${\OLId{latin-ordinary}{h}}_{\OLId{latin-ordinary}{i}}=\pheight{\pi_{\OLId{latin-ordinary}{i}}}$، برهان~$\pi$ للنتيجة~${\OLId{latin-looped}{S}}$ يحقق
-$\pheight{\pi}\le\max({\OLId{latin-ordinary}{h}}_{\OLMathNumeral{1}},\dots,{\OLId{latin-ordinary}{h}}_{\OLId{latin-ordinary}{n}})$.
+كان، كلما ثبت~$\Proves[{\OLId{latin-ordinary}{h}}_{\OLId{latin-ordinary}{i}}] {\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ لكل~${\OLId{latin-ordinary}{i}} = {\OLMathNumeral{1}}$، \dots،~${\OLId{latin-ordinary}{n}}$،
+ثبت~$\Proves_{\OLId{latin-ordinary}{m}} {\OLId{latin-looped}{S}}$ حيث~${\OLId{latin-ordinary}{m}} = \max({\OLId{latin-ordinary}{h}}_{\OLMathNumeral{1}}, \dots, {\OLId{latin-ordinary}{h}}_{\OLId{latin-ordinary}{n}})$.
 \end{defn}
 
 ويكفي لكي تكون قاعدة مقبولة مع حفظ~!!{height} أنه كلما كان للمقدمات~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$
@@ -192,9 +191,9 @@ $\pheight{\pi}=\pheight{\pi_{\OLMathNumeral{1}}}$، غير أن المساواة
   $\Log{G3c}\Proves{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ بـ~!!{proof}~$\pi$ ذي
   !!{height}~$\pheight{\pi}={\OLId{latin-ordinary}{n}}$، وُجد~!!{proof}~$\pi'$ في~\Log{G3c}
   لـ~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A$ وارتفاعه~$\pheight{\pi'}={\OLId{latin-ordinary}{n}}$. نبرهن ذلك
-  بالاستقراء في~${\OLId{latin-ordinary}{n}}$. إذا كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{0}}$، كانت~$\pi$ بديهية: فإما أن تقع صيغة
-  ذرية~$!C$ في~${\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Delta}}$ معًا، وإما أن تقع~$\lfalse$ في~${\OLId{greek-variable}{Gamma}}$.
-  وفي الحالتين تبقى~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A$ بديهية.
+  بالاستقراء في~${\OLId{latin-ordinary}{n}}$. إذا كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{0}}$، لم تكن~$\pi$ سوى البديهية~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$
+  (أي تقع صيغة ذرية~$!C$ في كل من~${\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Delta}}$)،
+  وعندئذ تكون~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A$ بديهية كذلك.
 
   وإذا كان~${\OLId{latin-ordinary}{n}}=\pheight{\pi}>{\OLMathNumeral{0}}$، كان لـ~!!{proof}~$\pi$ استدلال أخير.
   نميّز الحالات بحسب القاعدة المستعملة. ولنورد مثالًا واحدًا: لنفرض أن

@@ -16,13 +16,13 @@ $!B$ بـ!!{proof}~$!A$ من~$!B$، حتى نحصل على~!!a{proof} لـ$!A$ �
 يستند إلى الفرض~$!B$؟
 
 ومن الوجوه أن نحذف الفرض~$!B$ من~!!{proof}~$!A$ بإعمال
-$\Intro{\lif}$، ثم نصل~!!{proof} الناتج لـ$!B \lif !A$
+\Intro{\lif}، ثم نصل~!!{proof} الناتج لـ$!B \lif !A$
 بـ!!{proof}~$!B$، فينتج
 \[
 \AxiomC{$\Discharge{!B}{{\OLId{latin-ordinary}{x}}}$}
 \DeduceC{$!A$}
 \DischargeRule{\Intro{\lif}}{{\OLId{latin-ordinary}{x}}}
-\UnaryInfC{$!B \lif !A$}
+\UnaryInfC{$!B \lif !C$}
 \AxiomC{}
 \DeduceC{$!B$}
 \RightLabel{\Elim{\lif}}
@@ -46,44 +46,34 @@ $\Subst{\delta_{\OLMathNumeral{1}}}{\delta_{\OLMathNumeral{2}}}{!B^{\OLId{latin-
 \end{defn}
 
 إذا لم تكن في~$\delta_{\OLMathNumeral{1}}$ و$\delta_{\OLMathNumeral{2}}$~!!{formula}s فرض مختلفة تحمل
-العلامة نفسها، ولم تُبرأ في~$\delta_{\OLMathNumeral{1}}$ أي علامة لفرض مفتوح في~$\delta_{\OLMathNumeral{2}}$،
-ولم يحتو فرض مفتوح في~$\delta_{\OLMathNumeral{2}}$ متغيرًا مميزًا من~$\delta_{\OLMathNumeral{1}}$، كان
-$\Subst{\delta_{\OLMathNumeral{1}}}{\delta_{\OLMathNumeral{2}}}{!B^{\OLId{latin-ordinary}{x}}}$~!!{proof} صحيحًا. وفروضه المفتوحة هي
-فروض~$\delta_{\OLMathNumeral{1}}$ عدا الورودات المستبدلة لـ~$!B^{\OLId{latin-ordinary}{x}}$، مع فروض~$\delta_{\OLMathNumeral{2}}$.
-وتتحقق هذه الشروط عادة عند التطعيم. ويحصل توافق العلامات متى كان
-$\delta_{\OLMathNumeral{1}}$ و$\delta_{\OLMathNumeral{2}}$ برهانين جزئيين من~!!{proof} أكبر. وتُضمن الشروط
-الباقية بإعادة تسمية علامات الفروض المبرأة والمتغيرات المميزة في
-$\delta_{\OLMathNumeral{1}}$ على نحو متسق. وتُجدد علامات الفروض المبرأة الداخلية في النسخ
-المدخلة عند الحاجة، مع حفظ علاماتها المفتوحة.
+العلامة نفسها، ولم يحتو فرض مفتوح في~$\delta_{\OLMathNumeral{2}}$ متغيرًا مميزًا من~$\delta_{\OLMathNumeral{1}}$، كان
+$\Subst{\delta_{\OLMathNumeral{1}}}{\delta_{\OLMathNumeral{2}}}{!B^{\OLId{latin-ordinary}{x}}}$~!!{proof} صحيحًا، وفروضه المفتوحة هي
+فروض~$\delta_{\OLMathNumeral{1}}$ مع فروض~$\delta_{\OLMathNumeral{2}}$.
+وتتحقق هذه الشروط عادة عند التطعيم. فالأول يتحقق متى كان
+$\delta_{\OLMathNumeral{1}}$ و$\delta_{\OLMathNumeral{2}}$ برهانين جزئيين من~!!{proof} أكبر. وإذا لم يتحقق الثاني،
+أمكننا إعادة تسمية المتغيرات المميزة في~$\delta_{\OLMathNumeral{1}}$ حتى يتحقق.
 
 ولهذا التعريف نظير في~\Log{N2c} و\Log{N2i}.
 
 \begin{defn}
 إذا كان~$\delta_{\OLMathNumeral{1}}$~!!{proof} في~\Log{N2c} (أو~!!{proof} في
 \Log{N2i}) لـ${\OLId{latin-ordinary}{x}}:!B, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \Sequent !A$، وكان~$\delta_{\OLMathNumeral{2}}$~!!{proof}
-في~\Log{N2c} (أو~!!{proof} في~\Log{N2i}) لـ
+في~\Log{N1c} (أو~!!{proof} في~\Log{N1i}) لـ
 ${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}} \Sequent !B$، فإن~$\Subst{\delta_{\OLMathNumeral{1}}}{\delta_{\OLMathNumeral{2}}}{{\OLId{latin-ordinary}{x}}:!B}$ هو
-ناتج استبدال~$\delta_{\OLMathNumeral{2}}$ بكل مسلّمة~${\OLId{latin-ordinary}{x}}:!B \Sequent !B$ تقابل الفرض
-المفتوح المعين، وإحلال~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$ محل~${\OLId{latin-ordinary}{x}}:!B$ في سياق كل متتالية تحت
-مسلّمة مستبدلة. وتُعاد تسمية علامات الفروض المبرأة أولًا عند الحاجة،
-لئلا يشتبه ورود مبرأ من قبل بالفرض المفتوح المعين.
+ناتج استبدال~$\delta_{\OLMathNumeral{2}}$ بكل مسلّمة~${\OLId{latin-ordinary}{x}}:!B \Sequent !B$ في~$\delta_{\OLMathNumeral{1}}$،
+وإضافة~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$ إلى سياق كل متتالية تحت تلك المسلّمات.
 \end{defn}
 
 \begin{prop}
 إذا كان~$\delta_{\OLMathNumeral{1}} \Proves {\OLId{latin-ordinary}{x}}:!B, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \Sequent !A$ و
 $\delta_{\OLMathNumeral{2}} \Proves {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}} \Sequent !B$، فإن
 $\Subst{\delta_{\OLMathNumeral{1}}}{\delta_{\OLMathNumeral{2}}}{{\OLId{latin-ordinary}{x}}:!B} \Proves {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}} \Sequent
-!A$، بشرط توافق العلامات، وألا تُبرأ أي علامة في~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$ داخل
-$\delta_{\OLMathNumeral{1}}$، وألا يظهر أي متغير مميز من~$\delta_{\OLMathNumeral{1}}$ في~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$.
+\formula{A}$، بشرط ألا يظهر أي متغير مميز من~$\delta_{\OLMathNumeral{1}}$ في~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$.
 \end{prop}
 
 
 \begin{proof}
-  بالاستقراء على~$\pheight{\delta_{\OLMathNumeral{1}}}$. عند المسلّمة المعينة نستعمل~$\delta_{\OLMathNumeral{2}}$،
-  ونترك سائر المسلّمات كما هي. وعند الاستدلال نطبق فرض الاستقراء على
-  براهينه الجزئية المباشرة ثم نعيد الاستدلال بالسياقات المحدّثة. وتمنع
-  شروط العلامات الأسر بالإبراء، ويبقى شرط المتغير المميز محفوظًا لأن
-  الفروض المفتوحة الجديدة لا تحتوي أي متغير مميز من~$\delta_{\OLMathNumeral{1}}$.
+  بالاستقراء على~$\pheight{\delta}$.
 \end{proof}
 
 \end{document}

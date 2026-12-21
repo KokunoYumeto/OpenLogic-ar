@@ -15,42 +15,17 @@
 % babel language name of your translation
 \newcommand*{\ollangid}{ar-classical}
 \newcommand*{\ollanguage}{arabic}
-
+% cleveref has no names for Arabic. They are in open-logic-locale.sty.
 \newcommand*{\olreferencelanguage}{english}
-\input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
-\input{\olpath/locale/\ollangid/open-logic-jobname.sty}
+
+\input{\olpath/locale/\ollangid/open-logic-rtl.tex}
 \input{\olpath/sty/open-logic.sty}
-\input{\olpath/locale/\ollangid/open-logic-page-layout.sty}
 \input{\olpath/sty/open-logic-debug.sty}
 
 
 \def\thechapter{\theolchapter}
 
 \pagestyle{openlogic}
-
-% Exact native Classical Arabic citation scope; native Arabic notes retain their family.
-\input{\olpath/locale/\ollangid/open-logic-citation-direction.sty}
-
-% Standalone drivers inherit a debug source link. The output suffix
-% belongs to the PDF job, never to the original section filename.
-\edef\olfilename{\oljobname.tex}
-\edef\olfilebase{\directlua{
- local dir = lfs.currentdir():gsub(string.char(92),"/")
- local rel = dir:match("/locale/ar[-]classical/(content/.*)$")
- if rel then tex.sprint(-2,rel.."/") end
-}}
-% Avoid empty end lists. Photo-bearing texts and nonempty bibliographies
-% continue through the usual debug commands.
-\newif\ifClassicalPhotoUsed
-\NewCommandCopy\ClassicalPhotoList\photocredits
-\AddToHook{begindocument/end}{%
-  \NewCommandCopy\ClassicalActualPhoto\olphoto
-  \renewcommand*\olphoto{\global\ClassicalPhotoUsedtrue\ClassicalActualPhoto}}
-\renewcommand*\photocredits{\ifClassicalPhotoUsed\ClassicalPhotoList\fi}
-\NewCommandCopy\ClassicalActualBiblio\thebibliography
-\renewcommand*\thebibliography[1]{%
-  \ifstrequal{#1}{0}{\let\bibsection\relax}{}%
-  \ClassicalActualBiblio{#1}}
 
 \begin{document}
 

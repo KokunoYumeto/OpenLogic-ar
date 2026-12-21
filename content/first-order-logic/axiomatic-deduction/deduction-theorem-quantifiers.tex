@@ -16,11 +16,6 @@
 \end{thm}
 
 \begin{proof}
-نختار دعمًا منتهيًا لل!!{derivation} المعطى، ونجدد أسماء الثوابت المميَّزة
-لقواعد المكمّمات كما في~\olref[ptn]{prop:transitivity}، بحيث يجوز إلحاق~$!A$
-بالمقدمات. يكفي إثبات الدعوى لهذه المجموعة المنتهية من المقدمات الأخرى،
-التي نسميها أيضًا~${\OLId{greek-variable}{Gamma}}$؛ ثم تتبع النتيجة للمجموعة الأصلية بالرتابة.
-
 نعيد الاستقراء على طول !!{derivation} الصيغة~$!B$
 من~${\OLId{greek-variable}{Gamma}} \cup \{!A\}$.
 
@@ -30,52 +25,25 @@
 وأما الخطوة، فنفرض أن !!{derivation} الصيغة~$!B$ من
 ${\OLId{greek-variable}{Gamma}} \cup \{!A\}$ ينتهي إلى~$!B$ بقاعدة استدلال.
 إن كانت إثبات المقدَّم، جرى برهان
-\olref[ded]{thm:deduction-thm}. وإن كانت~\QR، فنأخذ أولًا الحالة
-$!B \ident !C \lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})]$.
-وقد سبقت !!a{formula} صورتها~$!C \lif !D({\OLId{latin-ordinary}{a}})$
-في ال!!{derivation}، ولم يرد~${\OLId{latin-ordinary}{a}}$ في~$!C$ ولا~$!A$ ولا~$!D({\OLId{latin-ordinary}{x}})$ ولا~${\OLId{greek-variable}{Gamma}}$.
+\olref[ded]{thm:deduction-thm}. وإن كانت~\QR، علمنا أن
+$!B \ident !C \lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})]$ وأن !!a{formula} صورتها~$!C \lif !D({\OLId{latin-ordinary}{a}})$
+تسبقها في ال!!{derivation}، حيث لا يرد~${\OLId{latin-ordinary}{a}}$ في~$!C$ أو~$!A$ أو~${\OLId{greek-variable}{Gamma}}$.
 فيكون لدينا
 \begin{align*}
   {\OLId{greek-variable}{Gamma}} \cup \{!A\} & \Proves !C \lif !D({\OLId{latin-ordinary}{a}}),\\
   \intertext{فيشمله فرض الاستقراء، ونحصل على}
     {\OLId{greek-variable}{Gamma}} & \Proves !A \lif (!C \lif !D({\OLId{latin-ordinary}{a}})).\\
+  \intertext{ثم نأخذ}
+  & \Proves (!A \lif (!C \lif !D({\OLId{latin-ordinary}{a}}))) \lif ((!A \land !C) \lif !D({\OLId{latin-ordinary}{a}}))\\
+  \intertext{ونجري إثبات المقدَّم فينتج}
+  {\OLId{greek-variable}{Gamma}} & \Proves (!A \land !C) \lif !D({\OLId{latin-ordinary}{a}}).\\
+  \intertext{ولم يختل شرط المتغير المميَّز، فيصح إلحاق خطوة بهذا ال!!{derivation} بقاعدة \QR، فيحصل}
+    {\OLId{greek-variable}{Gamma}} & \Proves (!A \land !C) \lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})].\\
+    \intertext{ولدينا كذلك}
+    & \Proves ((!A \land !C) \lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})]) \lif (!A \lif (!C \lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})])),\\
+    \intertext{فينتهي إثبات المقدَّم إلى}
+    {\OLId{greek-variable}{Gamma}} & \Proves !A \lif (!C \lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})]),
 \end{align*}
-ثم نأخذ
-\[
-  \begin{aligned}
-    &\Proves (!A \lif (!C \lif !D({\OLId{latin-ordinary}{a}})))\\
-    &\qquad {}\lif ((!A \land !C) \lif !D({\OLId{latin-ordinary}{a}}))
-  \end{aligned}
-\]
-ونجري إثبات المقدَّم فينتج
-\[
-  \begin{aligned}
-    &{\OLId{greek-variable}{Gamma}} \Proves (!A \land !C)\\
-    &\qquad {}\lif !D({\OLId{latin-ordinary}{a}}).
-  \end{aligned}
-\]
-ولم يختل شرط المتغير المميَّز، فيصح إلحاق خطوة بهذا ال!!{derivation}
-بقاعدة \QR، فيحصل
-\[
-  \begin{aligned}
-    &{\OLId{greek-variable}{Gamma}} \Proves (!A \land !C)\\
-    &\qquad {}\lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})].
-  \end{aligned}
-\]
-ولدينا كذلك
-\[
-  \begin{aligned}
-    &\Proves ((!A \land !C) \lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})])\\
-    &\qquad {}\lif (!A \lif (!C \lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})])),
-  \end{aligned}
-\]
-فينتهي إثبات المقدَّم إلى
-\[
-  \begin{aligned}
-    &{\OLId{greek-variable}{Gamma}} \Proves !A\\
-    &\qquad {}\lif (!C \lif \lforall[{\OLId{latin-ordinary}{x}}][!D({\OLId{latin-ordinary}{x}})]),
-  \end{aligned}
-\]
 أي إن ${\OLId{greek-variable}{Gamma}} \Proves !A \lif !B$.
 
 ونترك تمرينًا الحالة التي يكون فيها~$!B$ مبرَّرًا بقاعدة~\QR{}،

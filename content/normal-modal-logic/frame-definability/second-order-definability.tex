@@ -21,14 +21,10 @@
 
 \begin{defn}
   تُعرّف \emph{الترجمة القياسية}~$\ST_{\OLId{latin-ordinary}{x}}(!A)$ استقرائيًا كما يأتي:
-  % تصحيح مصدر (0426-I1): يُمنع أسر المتغيرات بتجديد المتغير المقيد في كل تداخل.
-  وفي فرعي المؤثرين يُختار المتغير المقيد جديدًا، مباينًا لمتغير
-  الترجمة الجاري ولكل متغير مقيد محيط به، ويجدد الاختيار عند كل تداخل؛
-  فالرمز المبين أدناه مثال تخطيطي لذلك المتغير الجديد.
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) = \lfalse$.}}{}
-  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) = \ltrue$.}}{}
-  \item \indcase{!A}{\Obj p_i}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) = \Atom{P_i}{x}$.}
+  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) = \ltrue$.}}{}
+  \item \indcase{!A}{\Obj p_{\OLId{latin-ordinary}{i}}}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) = \Atom{P_i}{x}$.}
   \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) = \lnot \ST_{\OLId{latin-ordinary}{x}}(!B)$.}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) = (\ST_{\OLId{latin-ordinary}{x}}(!B)
       \land \ST_{\OLId{latin-ordinary}{x}}(!C))$.}}{}
@@ -38,7 +34,6 @@
       \lif \ST_{\OLId{latin-ordinary}{x}}(!C))$.}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) = (\ST_{\OLId{latin-ordinary}{x}}(!B)
       \liff \ST_{\OLId{latin-ordinary}{x}}(!C))$.}}{}
-  % تصحيح مصدر (0426-S1): أُعيد إغلاق صيغة فرع التكافؤ داخل حجة \indcase.
   \tagitem{prvBox}{\indcase{!A}{\Box !B}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) =
       \lforall[{\OLId{latin-ordinary}{y}}][(\Atom{Q}{x,y} \lif \ST_{\OLId{latin-ordinary}{y}}(!B))]$.}}{}
   \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_{\OLId{latin-ordinary}{x}}(\indfrm) =
@@ -88,8 +83,7 @@ $\lforall[{\OLId{latin-ordinary}{y}}][(\Atom{Q}{x,y} \lif \Atom{P}{y})] \lif \At
 
 \begin{proof}
   معنى~$\Sat{{\OLId{latin-looped}{F}}'}{!A'}$ أن كل !!{structure}
-  $\Struct{M'}$ توسع~$\Struct{F'}$ مع~$\Domain{{\OLId{latin-looped}{M}}'} = {\OLId{latin-looped}{W}}$
-  و$\Assign{{\OLId{latin-looped}{Q}}}{{\OLId{latin-looped}{M}}'} = {\OLId{latin-looped}{R}}$ و$\Assign{{\OLId{latin-looped}{P}}_{\OLId{latin-ordinary}{i}}}{{\OLId{latin-looped}{M}}'} \subseteq {\OLId{latin-looped}{W}}$ لكل
+  $\mModel{M'}$ حيث~$\Assign{{\OLId{latin-looped}{P}}_{\OLId{latin-ordinary}{i}}}{{\OLId{latin-looped}{M}}'} \subseteq {\OLId{latin-looped}{W}}$ لكل
   ${\OLId{latin-ordinary}{i}} = {\OLMathNumeral{1}}$، و\dots، و${\OLId{latin-ordinary}{n}}$، تحقق، لكل~${\OLId{latin-ordinary}{s}}$ حيث~${\OLId{latin-ordinary}{s}}({\OLId{latin-ordinary}{x}}) \in {\OLId{latin-looped}{W}}$،
   $\Sat{{\OLId{latin-looped}{M}}'}{\ST_{\OLId{latin-ordinary}{x}}(!A)}[{\OLId{latin-ordinary}{s}}]$. وبالرجوع إلى~\olref{prop:st}
   يساوي هذا أن كل نموذج~$\mModel{M}$ مبني على~$\mModel{F}$
@@ -97,14 +91,13 @@ $\lforall[{\OLId{latin-ordinary}{y}}][(\Atom{Q}{x,y} \lif \Atom{P}{y})] \lif \At
   وهذا بعينه~$\mModel{F} \Entails !A$.
 \end{proof}
 
-% تصحيح مصدر (0426-I2): وُحِّد رمز المحمول الثنائي مع Q المستعمل في الترجمة والبنية.
 \begin{defn}
   يكون صنف الأطر~$\mClass{F}$ \emph{قابلًا للتعريف من الرتبة
   الثانية} إذا وُجدت !!a{sentence}~$!A$ في لغة الرتبة الثانية ذات
-  !!{predicate} ثنائي واحد~${\OLId{latin-looped}{Q}}$ وذات مكممات من الرتبة الثانية لا تقع إلا على متغيرات
+  !!{predicate} ثنائي واحد~${\OLId{latin-looped}{P}}$ وذات مكممات من الرتبة الثانية لا تقع إلا على متغيرات
   مجموعات أحادية، بحيث~$\mModel{F} = \tuple{{\OLId{latin-looped}{W}}, {\OLId{latin-looped}{R}}} \in \mClass{F}$
   إذا وفقط إذا كان~$\Sat{{\OLId{latin-looped}{M}}}{!A}$ في ال!!{structure}~$\Struct{M}$ ذات
-  $\Domain{{\OLId{latin-looped}{M}}} = {\OLId{latin-looped}{W}}$ و$\Assign{{\OLId{latin-looped}{Q}}}{{\OLId{latin-looped}{M}}} = {\OLId{latin-looped}{R}}$.
+  $\Domain{{\OLId{latin-looped}{M}}} = {\OLId{latin-looped}{W}}$ و$\Assign{{\OLId{latin-looped}{P}}}{{\OLId{latin-looped}{M}}} = {\OLId{latin-looped}{R}}$.
 \end{defn}
 
 \begin{cor}
@@ -129,10 +122,10 @@ $\lforall[{\OLId{latin-ordinary}{y}}][(\Atom{Q}{x,y} \lif \Atom{P}{y})] \lif \At
 بهذا مباشرة: افترض أولًا أن جملة الرتبة الثانية صادقة في
 !!a{structure}~$\Struct{M}$. ولما كان~${\OLId{latin-ordinary}{x}}$ و${\OLId{latin-looped}{X}}$ مكممين كليًا، وجب أن
 يصدق الباقي لأي~${\OLId{latin-ordinary}{x}} \in {\OLId{latin-looped}{W}}$ ومجموعة~${\OLId{latin-looped}{X}} \subseteq {\OLId{latin-looped}{W}}$، ومنها مثلًا
-المجموعة~$\Setabs{{\OLId{latin-ordinary}{z}}}{Rxz}$ حيث~${\OLId{latin-looped}{R}} = \Assign{{\OLId{latin-looped}{Q}}}{{\OLId{latin-looped}{M}}}$. ومن ثم، لأي~${\OLId{latin-ordinary}{s}}$
-يحقق~${\OLId{latin-ordinary}{s}}({\OLId{latin-ordinary}{x}}) \in {\OLId{latin-looped}{W}}$ و${\OLId{latin-ordinary}{s}}({\OLId{latin-looped}{X}}) = \Setabs{{\OLId{latin-ordinary}{z}}}{{\OLId{latin-looped}{R}} {\OLId{latin-ordinary}{s}}({\OLId{latin-ordinary}{x}}) {\OLId{latin-ordinary}{z}}}$، يكون
+المجموعة~$\Setabs{{\OLId{latin-ordinary}{z}}}{{\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{z}}}$ حيث~${\OLId{latin-looped}{R}} = \Assign{{\OLId{latin-looped}{Q}}}{{\OLId{latin-looped}{M}}}$. ومن ثم، لأي~${\OLId{latin-ordinary}{s}}$
+يحقق~${\OLId{latin-ordinary}{s}}({\OLId{latin-ordinary}{x}}) \in {\OLId{latin-looped}{W}}$ و${\OLId{latin-ordinary}{s}}({\OLId{latin-looped}{X}}) = \Setabs{{\OLId{latin-ordinary}{z}}}{{\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{z}}}$، يكون
 $\Sat{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{y}}][(\Atom{Q}{x,y} \lif
-    \Atom{X}{y})] \lif \Atom{X}{x}}[{\OLId{latin-ordinary}{s}}]$. لكن طريقة اختيارنا لـ${\OLId{latin-ordinary}{s}}({\OLId{latin-looped}{X}})$
+    \Atom{X}{y})] \lif \Atom{X}{x}}$. لكن طريقة اختيارنا لـ${\OLId{latin-ordinary}{s}}({\OLId{latin-looped}{X}})$
 تعني أن~$\Sat{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{y}}][(\Atom{Q}{x,y} \lif
     \Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[{\OLId{latin-ordinary}{s}}]$، وهذا يكافئ
 $\Atom{Q}{x,x}$ لأن المقدَّم صالح. ولما كان~${\OLId{latin-ordinary}{s}}({\OLId{latin-ordinary}{x}})$ اعتباطيًا، كان

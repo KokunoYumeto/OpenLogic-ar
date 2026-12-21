@@ -51,28 +51,17 @@
 
 \begin{thm}[السلامة]
 \ollabel{thm:soundness}
-إذا كانت ${\OLId{greek-variable}{Gamma}}$ مجموعة من ال!!{sentence}s، وكانت $!A$ !!a{sentence}،
-وكان ${\OLId{greek-variable}{Gamma}} \Proves !A$، فإن ${\OLId{greek-variable}{Gamma}} \Entails !A$.
+إذا كان ${\OLId{greek-variable}{Gamma}} \Proves !A$، فإن ${\OLId{greek-variable}{Gamma}} \Entails !A$.
 \end{thm}
 
 \begin{proof}
-\iftag{FOL}{نختار دعمًا منتهيًا للمقدمات. نستبدل بكل متغير حر في
-ال!!{derivation} المنتهي ثابتًا جديدًا متميزًا، باستبدال موحد في جميع
-وروداته الحرة. فلا تتغير المقدمات والخاتمة، لأنها جمل، وتصير الصيغ
-الوسطى كلها جملًا. وتحفظ الاستبدالات حالات البديهيات وإثبات المقدَّم
-وقواعد المكمّمات، لأن الثوابت الجديدة تختلف عن كل ثابت مميَّز سبق في
-ال!!{derivation}. ولكل بنية للغة الأصلية توسيع يفسر هذه الثوابت الجديدة
-المتناهية العدد. فيكفي إذن إثبات السلامة لهذا ال!!{derivation} الجملي
-من الدعم المنتهي، الذي نسميه أيضًا~${\OLId{greek-variable}{Gamma}}$.}{}
-البرهان بالاستقراء على عدد مرات تطبيق قواعد الاستدلال في !!{derivation}
+البرهان بالاستقراء على طول !!{derivation}
 الصيغة $!A$ من ${\OLId{greek-variable}{Gamma}}$. فأما إذا لم تطبق قاعدة استدلال قط، فال!!{sentence}s
 الواردة في ال!!{derivation} كلها إما حالات من البديهيات وإما أعضاء
 في~${\OLId{greek-variable}{Gamma}}$. وقد ثبت في القضية السابقة أن البديهيات
 \iftag{FOL}{صالحة}{تحصيل حاصل}؛ فإذا كانت $!A$ بديهية، لزم
 ${\OLId{greek-variable}{Gamma}} \Entails !A$. وأما إذا كان $!A \in {\OLId{greek-variable}{Gamma}}$، فحينئذ
 ${\OLId{greek-variable}{Gamma}} \Entails !A$ بلا مزيد برهان.
-
-ويصح التعليل المباشر نفسه متى كان السطر الأخير بديهية أو مقدمة، بصرف النظر عن خطوات الاستدلال السابقة.
 
 وأما إذا انتهى !!{derivation} الصيغة~$!A$ بتطبيق قاعدة إثبات المقدَّم،
 فقد سبقته !!{sentence}s هما $!B$ و$!B \lif !A$ في
@@ -89,7 +78,7 @@ ${\OLId{greek-variable}{Gamma}} \Entails !A$ بمقتضى
 $!C \lif \lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$، وقد سبقتها
 $!C \lif !B({\OLId{latin-ordinary}{c}})$، على أن ${\OLId{latin-ordinary}{c}}$ لا يقع في ${\OLId{greek-variable}{Gamma}}$ ولا في $!C$ ولا في
 $\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$. فيعطينا فرض الاستقراء ${\OLId{greek-variable}{Gamma}} \Entails !C \lif
-!B({\OLId{latin-ordinary}{c}})$، وتفيد \olref[syn][sem]{thm:sem-deduction}
+\formula{B}({\OLId{latin-ordinary}{c}})$، وتفيد \olref[syn][sem]{thm:sem-deduction}
 ${\OLId{greek-variable}{Gamma}} \cup \{!C\} \Entails !B({\OLId{latin-ordinary}{c}})$.
 
 خذ بنية~$\Struct{M}$ بحيث $\Sat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}} \cup \{!C\}}$. والمطلوب
@@ -126,12 +115,12 @@ $\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})] \lif !C$؛
 
 \begin{cor}
 \ollabel{cor:weak-soundness}
-إذا كان $\Proves !A$\iftag{FOL}{ وكانت~$!A$ جملة}{}، فإن $!A$ \iftag{FOL}{صالحة}{تحصيل حاصل}.
+إذا كان $\Proves !A$، فإن $!A$ \iftag{FOL}{صالحة}{تحصيل حاصل}.
 \end{cor}
 
 \begin{cor}
 \ollabel{cor:consistency-soundness}
-إذا كانت ${\OLId{greek-variable}{Gamma}}$ \iftag{FOL}{مجموعة جمل قابلة للإرضاء}{قابلة للإرضاء}، فهي متسقة.
+إذا كانت ${\OLId{greek-variable}{Gamma}}$ قابلة للإرضاء، فهي متسقة.
 \end{cor}
 
 \begin{proof}

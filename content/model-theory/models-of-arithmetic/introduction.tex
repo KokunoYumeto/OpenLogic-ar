@@ -19,8 +19,7 @@ $\Obj{0}$ هو~${\OLMathNumeral{0}}$، وتأويل $\prime$ دالة الخلف
   \Assign{\Obj{0}}{{\OLId{latin-looped}{N}}} & = {\OLMathNumeral{0}}\\
   \Assign{\prime}{{\OLId{latin-looped}{N}}}({\OLId{latin-ordinary}{n}}) & = {\OLId{latin-ordinary}{n}} + {\OLMathNumeral{1}}\\
   \Assign{+}{{\OLId{latin-looped}{N}}}({\OLId{latin-ordinary}{n}}, {\OLId{latin-ordinary}{m}}) & = {\OLId{latin-ordinary}{n}} + {\OLId{latin-ordinary}{m}}\\
-  \Assign{\times}{{\OLId{latin-looped}{N}}}({\OLId{latin-ordinary}{n}}, {\OLId{latin-ordinary}{m}}) & = nm\\
-  \Assign{<}{{\OLId{latin-looped}{N}}} & = \Setabs{\tuple{{\OLId{latin-ordinary}{n}},{\OLId{latin-ordinary}{m}}} \in \Nat^{\OLMathNumeral{2}}}{{\OLId{latin-ordinary}{n}}<{\OLId{latin-ordinary}{m}}}
+  \Assign{\times}{{\OLId{latin-looped}{N}}}({\OLId{latin-ordinary}{n}}, {\OLId{latin-ordinary}{m}}) & = {\OLId{latin-ordinary}{n}}{\OLId{latin-ordinary}{m}}
 \end{align*}
 ولا يلزم أن يكون مجال كل بنية للغة $\Lang{L_A}$ هو~$\Nat$.
 فلنأخذ، مثلًا، $\Struct{M}$ ذات المجال $\Domain{{\OLId{latin-looped}{M}}} = \{{\OLId{latin-ordinary}{a}}\}^*$،
@@ -29,9 +28,8 @@ $\emptyset$، ${\OLId{latin-ordinary}{a}}$، $aa$، $aaa$، \dots. ولتكن ا
 \begin{align*}
   \Assign{\Obj{0}}{{\OLId{latin-looped}{M}}} & = \emptyset\\
   \Assign{\prime}{{\OLId{latin-looped}{M}}}({\OLId{latin-ordinary}{s}}) & = {\OLId{latin-ordinary}{s}} \concat {\OLId{latin-ordinary}{a}}\\
-  \Assign{+}{{\OLId{latin-looped}{M}}}({\OLId{latin-ordinary}{s}}, {\OLId{latin-ordinary}{t}}) & = {\OLId{latin-ordinary}{s}} \concat {\OLId{latin-ordinary}{t}}\\
-  \Assign{\times}{{\OLId{latin-looped}{M}}}({\OLId{latin-ordinary}{s}}, {\OLId{latin-ordinary}{t}}) & = {\OLId{latin-ordinary}{a}}^{\lvert {\OLId{latin-ordinary}{s}}\rvert\lvert {\OLId{latin-ordinary}{t}}\rvert}\\
-  \Assign{<}{{\OLId{latin-looped}{M}}} & = \Setabs{\tuple{{\OLId{latin-ordinary}{s}},{\OLId{latin-ordinary}{t}}} \in (\{{\OLId{latin-ordinary}{a}}\}^*)^{\OLMathNumeral{2}}}{\lvert {\OLId{latin-ordinary}{s}}\rvert<\lvert {\OLId{latin-ordinary}{t}}\rvert}
+  \Assign{+}{{\OLId{latin-looped}{M}}}({\OLId{latin-ordinary}{n}}, {\OLId{latin-ordinary}{m}}) & = {\OLId{latin-ordinary}{a}}^{{\OLId{latin-ordinary}{n}} + {\OLId{latin-ordinary}{m}}}\\
+  \Assign{\times}{{\OLId{latin-looped}{M}}}({\OLId{latin-ordinary}{n}}, {\OLId{latin-ordinary}{m}}) & = {\OLId{latin-ordinary}{a}}^{{\OLId{latin-ordinary}{n}}{\OLId{latin-ordinary}{m}}}
 \end{align*}
 البنيتان متفقتان في جوهر بنائهما؛ وإنما تختلف !!{element}s
 الـ!!{domain}s، ولا تختلف الصلات التي تقيمها دوال التأويل بين
@@ -46,8 +44,8 @@ $\Struct{N}$ وكل !!{structure}s المتشاكلة معها، تستنفده�
 \[
 \Domain{{\OLId{latin-looped}{N}}} = \Setabs{\Value{\num{{\OLId{latin-ordinary}{n}}}}{{\OLId{latin-looped}{N}}}}{{\OLId{latin-ordinary}{n}} \in \Nat}
 \]
-وأما النموذج غير القياسي لـ~$\Th{Q}$ فلا تستنفده تلك القيم: إذا كانت
-$\Struct{M}$ نموذجًا غير قياسي لـ~$\Th{Q}$، ففيها ${\OLId{latin-ordinary}{x}} \in \Domain{{\OLId{latin-looped}{M}}}$ يحقق
+وأما النماذج غير القياسية فلا تستنفدها تلك القيم: إذا كانت
+$\Struct{M}$ غير قياسية، ففيها على الأقل عنصر ${\OLId{latin-ordinary}{x}} \in \Domain{{\OLId{latin-looped}{M}}}$ يحقق
 ${\OLId{latin-ordinary}{x}} \neq \Value{\num{{\OLId{latin-ordinary}{n}}}}{{\OLId{latin-looped}{M}}}$ لكل~${\OLId{latin-ordinary}{n}}$.
 
 فهذه العناصر بمثابة «أعداد طبيعية لا نهائية». وبها يتبين،
@@ -61,8 +59,8 @@ $\lnot \lexists[{\OLId{latin-ordinary}{x}}][\OPrf[\Th{PA}]({\OLId{latin-ordinary
 $\Struct{N}$ نموذجًا لـ $\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$،
 فكل نموذج لهذه النظرية غير قياسي. ولا بد في نماذج
 $\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$ من !!{element} يشهد
-لصدق $\lexists[{\OLId{latin-ordinary}{x}}][\OPrf[\Th{PA}]({\OLId{latin-ordinary}{x}},\gn{\lfalse})]$؛ أي إنه،
-بحسب النموذج، عدد غودل لـ!!a{derivation} لتناقض من~$\Th{PA}$.
+لصدق $\lexists[{\OLId{latin-ordinary}{x}}][\OPrf[\Th{PA}](\gn{\lfalse})]$؛ أي عدد غودل
+لـ!!a{derivation} لتناقض من~$\Th{PA}$.
 ولا يكون هذا الـ!!a{element} قياسيًا؛ إذ
 $\Th{PA} \Proves \lnot \OPrf[\Th{PA}](\num{{\OLId{latin-ordinary}{n}}}, \gn{\lfalse})$
 لكل~${\OLId{latin-ordinary}{n}}$.

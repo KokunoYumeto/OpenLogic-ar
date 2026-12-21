@@ -27,7 +27,7 @@
 
 \begin{ex}\ollabel{ex:adder}
 \emph{الجمع:}
-لننشئ آلة تحسب ${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{n}},{\OLId{latin-ordinary}{m}})={\OLId{latin-ordinary}{n}}+{\OLId{latin-ordinary}{m}}$. فتبدأ بكتلتين من علامات $\TMstroke$، طولهما ${\OLId{latin-ordinary}{n}}$ و~${\OLId{latin-ordinary}{m}}$، وتقف على كتلة واحدة فيها ${\OLId{latin-ordinary}{n}}+{\OLId{latin-ordinary}{m}}$ من علامات $\TMstroke$. وبين كتلتي الدخل $\TMblank$ واحدة؛ فيكفينا ملء خانة $\TMblank$ بعلامة، ثم محو آخر~$\TMstroke$.
+لننشئ آلة تحسب ${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{n}},{\OLId{latin-ordinary}{m}})={\OLId{latin-ordinary}{n}}+{\OLId{latin-ordinary}{m}}$. فتبدأ بكتلتين من علامات $\TMstroke$، طولهما ${\OLId{latin-ordinary}{n}}$ و~${\OLId{latin-ordinary}{m}}$، وتقف على كتلة واحدة فيها ${\OLId{latin-ordinary}{n}}+{\OLId{latin-ordinary}{m}}$ من علامات $\TMstroke$. وبين كتلتي علامات~$\TMstroke$ في الدخل $\TMblank$ واحدة؛ فيكفينا ملء خانة $\TMblank$ بعلامة، ثم محو آخر~$\TMstroke$.
 \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -38,7 +38,7 @@
   \node[state]         (C) [right of=B] {${\OLId{latin-ordinary}{q}}_{\OLMathNumeral{2}}$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
@@ -53,7 +53,7 @@
 \end{prob}
 
 \begin{explain}
-رأينا في \olref[rep]{ex:doubler} آلة المضاعفة: تأخذ سلسلة من~$\TMstroke$ وتقف وقد كتبت ضعف علاماتها. غير أن في خرجها رموز $\TMblank$ على يسار كتلة $\TMstroke$ المضاعفة؛ ولذلك لا تكون حاسبة للدالة ${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{x}})={\OLMathNumeral{2}}{\OLId{latin-ordinary}{x}}$ بحسب التعريف، وإن أوحى المثال بذلك. ونبين لإصلاح هذا وجهين.
+رأينا في \olref[rep]{ex:doubler} آلة المضاعفة: تأخذ سلسلة من~$\TMstroke$ وتقف وعلى الشريط سلسلة فيها ضعف عدد علامات~$\TMstroke$. غير أن في خرجها رموز $\TMblank$ على يسار كتلة $\TMstroke$ المضاعفة؛ ولذلك لا تكون حاسبة للدالة ${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{x}})={\OLMathNumeral{2}}{\OLId{latin-ordinary}{x}}$ بحسب التعريف، وإن أوحى المثال بذلك. ونبين لإصلاح هذا وجهين.
 \end{explain}
 
 \begin{ex}
@@ -100,16 +100,8 @@
 \begin{ex}\ollabel{ex:mover}
 والوجه الثاني لحساب ${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{x}})={\OLMathNumeral{2}}{\OLId{latin-ordinary}{x}}$ إبقاء آلة المضاعفة الأولى، وإلحاق حالات وتعليمات تنقل كتلة الخرج إلى أول الشريط يسارًا. والآلة في \olref{fig:mover} تختص بهذه النقلة: تبدأ على كتلة~$\TMblank$ تتلوها كتلة~$\TMstroke$، والرأس في أي موضع من كتلة $\TMblank$؛ فتمحو علامات $\TMstroke$ واحدة بعد واحدة، وتكتب بدل كل منها علامة في أول الشريط. وتضع أولًا $\TMendtape$ عند آخر كتلة $\TMstroke$ لتعرف متى يتم العمل، ثم تمحو علامة النهاية المؤقتة عند الفراغ. وبدأنا الحالات من~${\OLId{latin-ordinary}{q}}_{\OLMathNumeral{6}}$ لتلحق بآلة المضاعفة. ولا تحتاج الوصلة إلا التعليمة $\delta({\OLId{latin-ordinary}{q}}_{\OLMathNumeral{0}},\TMblank)=\tuple{{\OLId{latin-ordinary}{q}}_{\OLMathNumeral{6}},\TMblank,\TMstay}$؛ أي سهمًا من~${\OLId{latin-ordinary}{q}}_{\OLMathNumeral{0}}$ إلى~${\OLId{latin-ordinary}{q}}_{\OLMathNumeral{6}}$ عليه~$\TMtrans{\TMblank}{\TMblank}{\TMstay}$. غير أن هنا دقيقة: لا تعمل الآلة الناتجة للدخل~${\OLId{latin-ordinary}{x}}={\OLMathNumeral{0}}$، وإصلاحها متروك للتمرين.
 \begin{figure}
-  \begingroup
-  % تنضيد محلي كامل الحجم يكسر وسم الانتقال بعد الرمز المكتوب.
-  \RenewDocumentCommand \TMtrans { m m m } {%
-    \begin{tabular}{@{}c@{}}
-      \ensuremath{#1, #2,}\\[-.35ex]
-      \ensuremath{#3}
-    \end{tabular}%
-  }
   \[
-  \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.3cm,
+  \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                       semithick]
     \tikzstyle{every state}=[fill=none,draw=black,text=black]
     \node[initial,state] (6)              {${\OLId{latin-ordinary}{q}}_{\OLMathNumeral{6}}$};
@@ -118,35 +110,36 @@
     \node[state]         (9) [below of=8] {${\OLId{latin-ordinary}{q}}_{\OLMathNumeral{9}}$};
     \node[state]         (10) [left of=9] {${\OLId{latin-ordinary}{q}}_{{\OLMathNumeral{10}}}$};
     \node[state]         (11) [left of=10] {${\OLId{latin-ordinary}{q}}_{{\OLMathNumeral{11}}}$};
-    \node[state]         (12) [below of=11,node distance=3.2cm] {${\OLId{latin-ordinary}{q}}_{{\OLMathNumeral{12}}}$};
+    \node[state]         (12) [below of=11] {${\OLId{latin-ordinary}{q}}_{{\OLMathNumeral{12}}}$};
     \node[state]         (13) [right of=12] {${\OLId{latin-ordinary}{q}}_{{\OLMathNumeral{13}}}$};
     \node[state]         (14) [right of=13] {${\OLId{latin-ordinary}{q}}_{{\OLMathNumeral{14}}}$};
     \path
-    (6)  edge node[below] {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
-    (7)  edge[loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
-    (7)  edge node[below] {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
-    (8)  edge[loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
-    (8)  edge node[right] {\TMtrans{\TMblank}{\TMendtape}{\TMleft}} (9)
-    (9)  edge[loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (9)
-    (9)  edge node[below] {\TMtrans{\TMblank}{\TMblank}{\TMright}} (10)
-    (10) edge node[below] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
-    (11) edge[loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (11)
-    (11) edge node[left,align=center,xshift=-1mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}\\[-.2ex]\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (12)
-    (12) edge node[above] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (13)
-    (13) edge[loop below] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (13)
-    (13) edge node[sloped,above] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
-    (13) edge node[above] {\TMtrans{\TMendtape}{\TMblank}{\TMstay}} (14);
+    (6)  edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+    (7)  edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+         edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+    (8)  edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+         edge node {\TMtrans{\TMblank}{\TMendtape}{\TMleft}} (9)
+    (9)  edge [loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (9)
+         edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (10)
+    (10) edge node[above] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (11) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (11)
+         edge node[left] {\begin{tabular}{@{}l@{}}
+          \TMtrans{\TMendtape}{\TMendtape}{\TMright}\\
+          \TMtrans{\TMstroke}{\TMstroke}{\TMright}
+         \end{tabular}} (12)
+    (12) edge node[] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (13)
+    (13) edge [loop below] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (13)
+         edge node[sloped] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (13) edge node {\TMtrans{\TMendtape}{\TMblank}{\TMstay}} (14);
   \end{tikzpicture}
   \]
-  \endgroup
   \caption{نقلة كتلة $\TMstroke$ إلى أول الشريط يسارًا}
   \ollabel{fig:mover}
 \end{figure}
 \end{ex}
 
 \begin{prob}
-وصفنا في \olref[tur][mac][una]{ex:mover} تركيب آلة المضاعفة الأصلية في \olref[tur][mac][rep]{ex:doubler} مع آلة النقل في \olref[tur][mac][una]{fig:mover}. فماذا يحدث عند تشغيل المركبة على~${\OLId{latin-ordinary}{x}}={\OLMathNumeral{0}}$، أي على شريط خال؟ وكيف تعدلها لتقف حينئذ بخرج~${\OLMathNumeral{2}}{\OLId{latin-ordinary}{x}}={\OLMathNumeral{0}}$؟ ينبغي أن تكفيك حالة واحدة وانتقال واحد زائدان.
-% تصحيح مصدر (C258-01): يحيل التركيب الموصوف إلى آلة المضاعفة الأصلية، لا الرسم المصحح اللاحق.
+وصفنا في \olref[tur][mac][una]{ex:mover} تركيب آلة المضاعفة في \olref[tur][mac][rep]{ex:doubler} مع آلة النقل في \olref[tur][mac][una]{fig:mover}. فماذا يحدث عند تشغيل المركبة على~${\OLId{latin-ordinary}{x}}={\OLMathNumeral{0}}$، أي على شريط خال؟ وكيف تعدلها لتقف حينئذ بخرج~${\OLMathNumeral{2}}{\OLId{latin-ordinary}{x}}={\OLMathNumeral{0}}$؟ ينبغي أن تكفيك حالة واحدة وانتقال واحد زائدان.
 \end{prob}
 
 \begin{prob}
@@ -158,8 +151,8 @@
 \[
 \fn{equality}({\OLId{latin-ordinary}{n}},{\OLId{latin-ordinary}{m}}) =
 \begin{cases}
-  \text{1} & \text{إذا كان~${\OLId{latin-ordinary}{n}} = {\OLId{latin-ordinary}{m}}$} \\
-  \text{0} & \text{إذا كان~${\OLId{latin-ordinary}{n}} \neq {\OLId{latin-ordinary}{m}}$}
+  \text{\OLClassicalDigits{1}} & \text{إذا كان~${\OLId{latin-ordinary}{n}} = {\OLId{latin-ordinary}{m}}$} \\
+  \text{\OLClassicalDigits{0}} & \text{إذا كان~${\OLId{latin-ordinary}{n}} \neq {\OLId{latin-ordinary}{m}}$}
 \end{cases}
 \]
 على أن~${\OLId{latin-ordinary}{n}}$ و~${\OLId{latin-ordinary}{m}} \in \PosInt$.
@@ -176,7 +169,7 @@
 \begin{enumerate}
 \item تقف ${\OLId{latin-looped}{M}}$ على الدخل $\TMstroke^{{\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}}}\concat\TMblank\concat
     \dots \concat\TMblank\concat\TMstroke^{{\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}}}$ بخرج $\TMstroke^{{\OLId{latin-ordinary}{m}}}$ متى كان ${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}},\dots,{\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}})={\OLId{latin-ordinary}{m}}$.
-\item إما أن تستمر ${\OLId{latin-looped}{M}}$ بلا توقف، وإما أن تقف من غير خرج يكون كتلة واحدة من $\TMstroke$، متى كانت ${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}},\dots,{\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}})$ غير معرفة.
+\item لا تقف ${\OLId{latin-looped}{M}}$ أصلًا، أو تقف بخرج ليس كتلة واحدة من~$\TMstroke$، متى كانت ${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}},\dots,{\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}})$ غير معرفة.
 \end{enumerate}
 \end{defn}
 

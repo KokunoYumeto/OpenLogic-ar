@@ -41,10 +41,8 @@
   لتكن~${\OLId{latin-looped}{P}}$ مجموعة بادئات، أي~${\OLId{latin-looped}{P}} \subseteq (\PosInt)^*
   \setminus \{\emptyseq\}$، وليكن~$\mModel{M}$ نموذجًا.
   نسمي الدالة~${\OLId{latin-ordinary}{f}}\colon {\OLId{latin-looped}{P}} \to {\OLId{latin-looped}{W}}$ \emph{تأويلًا لـ}~${\OLId{latin-looped}{P}}$ في~$\mModel{M}$
-  متى حفظت النفاذ، بمعنى أن~$Rf(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})$ كلما كان
+  متى حفظت النفاذ، بمعنى أن~${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})$ كلما كان
   $\sigma$ و$\sigma.{\OLId{latin-ordinary}{n}}$ كلاهما في~${\OLId{latin-looped}{P}}$.
-  ونسمي~${\OLId{latin-looped}{P}}$ \emph{مغلقة تحت السوابق} متى كان~$\sigma.{\OLId{latin-ordinary}{n}} \in {\OLId{latin-looped}{P}}$
-  يوجب~$\sigma \in {\OLId{latin-looped}{P}}$.
 
   وباختيار تأويل للبادئات~${\OLId{latin-looped}{P}}$ يتحدد الإرضاء على الوجه الآتي:
   \begin{enumerate}
@@ -79,19 +77,14 @@
 
 \begin{thm}[السلامة]
   \ollabel{thm:tableau-soundness}
-  إذا كانت~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ مغلقة تحت السوابق وكان لـ${\OLId{greek-variable}{Gamma}}$ !!{tableau}
+  إذا كان لـ${\OLId{greek-variable}{Gamma}}$ !!{tableau}
   مغلق، فإن ${\OLId{greek-variable}{Gamma}}$ غير قابلة للإرضاء.
 \end{thm}
-% تصحيح دلالي (0464-I1): برهان تمديد تأويل بادئة جديدة يحتاج أن يمنع وجود نسل سابق لها في مجموعة البادئات الابتدائية.
 
 \begin{proof}
 نقول عن فرع من !!a{tableau} إنه قابل للإرضاء إذا وفقط إذا أمكن إرضاء
 مجموعة ال!!{signed formula}s عليه؛ وعن !!a{tableau} إنه قابل للإرضاء
 إذا كان له فرع واحد على الأقل كذلك.
-
-وقواعد ال!!{tableau} تحفظ انغلاق بادئات كل فرع تحت السوابق. فمتى كانت
-$\sigma.{\OLId{latin-ordinary}{n}}$ جديدة على الفرع، لم تكن فيه بادئة من صورة~$\sigma.{\OLId{latin-ordinary}{n}}.\tau$؛
-ولهذا لا يوجب تمديد التأويل عند~$\sigma.{\OLId{latin-ordinary}{n}}$ علاقةً بعالم عُيّن من قبل.
 
 وموضع الحجة أن توسيع !!{tableau} قابل للإرضاء بإحدى قواعد الاستدلال
 يبقيه !!{tableau} قابلًا للإرضاء. وبثبوت ذلك تتم المبرهنة؛ إذ كل
@@ -111,8 +104,8 @@ $\sigma.{\OLId{latin-ordinary}{n}}$ جديدة على الفرع، لم تكن �
 التي أُجريت عليها القاعدة. فإن لم تتشعب، وجب إثبات قابلية إرضاء
 ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشعبت، كفى أن يمكن إرضاء أحد الفرعين
 الناتجين على الأقل.
-
-فلنبدأ بالقواعد التي تمدّ الفرع من غير تشعيب.
+\tagfalse{prvDiamond}
+أولًا، ننظر في الاستدلالات الممكنة ذات المقدمة الواحدة فقط.
 \begin{enumerate}
 \item إذا أُجريت~$\TRule{\True}{\lnot}$ على
   $\sFmla{\True}{\lnot !B}[\sigma] \in {\OLId{greek-variable}{Gamma}}$،
@@ -129,12 +122,12 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
   زيد في الفرع !!{signed formula}s اثنتان، هما
   $\sFmla{\True}{!B}[\sigma]$ و$\sFmla{\True}{!C}[\sigma]$.
   فإن فرضنا~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، لزم خاصةً~$\mSat{{\OLId{latin-looped}{M}}}{!B \land
-    !C}[{\OLId{latin-ordinary}{f}}(\sigma)]$؛ ومنه~$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}(\sigma)]$
+    \formula{C}}[{\OLId{latin-ordinary}{f}}(\sigma)]$؛ ومنه~$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}(\sigma)]$
   و$\mSat{{\OLId{latin-looped}{M}}}{!C}[{\OLId{latin-ordinary}{f}}(\sigma)]$. فيرضي~$\mModel{M}$
   كلاًّ من~$\sFmla{\True}{!B}[\sigma]$
   و$\sFmla{\True}{!C}[\sigma]$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$.
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\lor}$ على
-  $\sFmla{\False}{!B \lor !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$: تمرين.
+  $\sFmla{\False}{!B \lor !C} \in {\OLId{greek-variable}{Gamma}}$: تمرين.
 \item وإذا أُجريت~$\TRule{\False}{\lif}$ على
   $\sFmla{\False}{!B \lif !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$،
   نتجت !!{signed formula}s اثنتان:
@@ -152,15 +145,15 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
       formula}~$\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$ جديدة على الفرع، لبعض
     $\sigma.{\OLId{latin-ordinary}{n}} \in {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ (إذ يجب أن تكون $\sigma.{\OLId{latin-ordinary}{n}}$ مستعملة).
     افترض $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، وبوجه خاص $\mSat{{\OLId{latin-looped}{M}}}{\Box
-      !B}[{\OLId{latin-ordinary}{f}}(\sigma)]$. ولأن ${\OLId{latin-ordinary}{f}}$ تأويل للبادئات، ولأن كلًا من
+      \formula{B}}[{\OLId{latin-ordinary}{f}}(\sigma)]$. ولأن ${\OLId{latin-ordinary}{f}}$ تأويل للبادئات، ولأن كلًا من
     $\sigma$ و$\sigma.{\OLId{latin-ordinary}{n}} \in {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$، نعلم أن
-    $Rf(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})$. ومن ثم $\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})]$،
+    ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})$. ومن ثم $\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})]$،
     أي إن $\mModel{M}, {\OLId{latin-ordinary}{f}}$ يرضيان $\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$.}
 
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\Box}$ على
   $\sFmla{\False}{\Box !B}[\sigma] \in {\OLId{greek-variable}{Gamma}}$:
   \iftag{probBox}{تمرين.}{وينتج من ذلك !!{signed
-      formula}~$\sFmla{\False}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$ جديدة، حيث $\sigma.{\OLId{latin-ordinary}{n}}$
+      formula}~$\sFmla{\False}{!A}[\sigma.{\OLId{latin-ordinary}{n}}]$ جديدة، حيث $\sigma.{\OLId{latin-ordinary}{n}}$
     بادئة جديدة على الفرع، أي $\sigma.{\OLId{latin-ordinary}{n}} \notin {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$.
     ولأن ${\OLId{greek-variable}{Gamma}}$ قابلة للإرضاء، يوجد نموذج~$\mModel{M}$ وتأويل~${\OLId{latin-ordinary}{f}}$
     لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ بحيث $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، وبوجه خاص
@@ -169,9 +162,9 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
     ولهذا نعرّف تأويلًا لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}}) \cup \{\sigma.{\OLId{latin-ordinary}{n}}\}$ كما يأتي:
 
   بما أن $\mSat/{{\OLId{latin-looped}{M}}}{\Box !B}[{\OLId{latin-ordinary}{f}}(\sigma)]$، يوجد ${\OLId{latin-ordinary}{w}} \in {\OLId{latin-looped}{W}}$ بحيث
-  $Rf(\sigma){\OLId{latin-ordinary}{w}}$ و$\mSat/{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$. ولتكن ${\OLId{latin-ordinary}{f}}'$ مثل ${\OLId{latin-ordinary}{f}}$، إلا أن
+  ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{w}}$ و$\mSat/{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$. ولتكن ${\OLId{latin-ordinary}{f}}'$ مثل ${\OLId{latin-ordinary}{f}}$، إلا أن
   ${\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}}) = {\OLId{latin-ordinary}{w}}$. وبما أن ${\OLId{latin-ordinary}{f}}'(\sigma) = {\OLId{latin-ordinary}{f}}(\sigma)$ و
-  $Rf(\sigma){\OLId{latin-ordinary}{w}}$، فإن $Rf'(\sigma){\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})$، ولذلك تكون ${\OLId{latin-ordinary}{f}}'$
+  ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{w}}$، فإن ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}'(\sigma){\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})$، ولذلك تكون ${\OLId{latin-ordinary}{f}}'$
   تأويلًا لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}}) \cup \{\sigma.{\OLId{latin-ordinary}{n}}\}$. ومن الواضح أن
   $\mSat/{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})]$. ولأن ${\OLId{latin-ordinary}{f}}(\sigma') = {\OLId{latin-ordinary}{f}}'(\sigma')$ لكل
   بادئة $\sigma' \in {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$، فإن $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}']$. ومن ثم
@@ -183,7 +176,7 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
 \item يُوسَّع الفرع بتطبيق $\TRule{\True}{\Diamond}$ على
   $\sFmla{\True}{\Diamond !B}[\sigma] \in {\OLId{greek-variable}{Gamma}}$:
   \iftag{probDiamond}{تمرين.}{وينتج من ذلك !!{signed
-      formula}~$\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$ جديدة، حيث $\sigma.{\OLId{latin-ordinary}{n}}$
+      formula}~$\sFmla{\True}{!A}[\sigma.{\OLId{latin-ordinary}{n}}]$ جديدة، حيث $\sigma.{\OLId{latin-ordinary}{n}}$
     بادئة جديدة على الفرع، أي $\sigma.{\OLId{latin-ordinary}{n}} \notin {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$.
     ولأن ${\OLId{greek-variable}{Gamma}}$ قابلة للإرضاء، يوجد نموذج~$\mModel{M}$ وتأويل~${\OLId{latin-ordinary}{f}}$
     لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ بحيث $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، وبوجه خاص
@@ -192,9 +185,9 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
     ولهذا نعرّف تأويلًا لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}}) \cup \{\sigma.{\OLId{latin-ordinary}{n}}\}$ كما يأتي:
 
   بما أن $\mSat{{\OLId{latin-looped}{M}}}{\Diamond !B}[{\OLId{latin-ordinary}{f}}(\sigma)]$، يوجد ${\OLId{latin-ordinary}{w}} \in {\OLId{latin-looped}{W}}$ بحيث
-  $Rf(\sigma){\OLId{latin-ordinary}{w}}$ و$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$. ولتكن ${\OLId{latin-ordinary}{f}}'$ مثل ${\OLId{latin-ordinary}{f}}$، إلا أن
+  ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{w}}$ و$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$. ولتكن ${\OLId{latin-ordinary}{f}}'$ مثل ${\OLId{latin-ordinary}{f}}$، إلا أن
   ${\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}}) = {\OLId{latin-ordinary}{w}}$. وبما أن ${\OLId{latin-ordinary}{f}}'(\sigma) = {\OLId{latin-ordinary}{f}}(\sigma)$ و
-  $Rf(\sigma){\OLId{latin-ordinary}{w}}$، فإن $Rf'(\sigma){\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})$، ولذلك تكون ${\OLId{latin-ordinary}{f}}'$
+  ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{w}}$، فإن ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}'(\sigma){\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})$، ولذلك تكون ${\OLId{latin-ordinary}{f}}'$
   تأويلًا لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}}) \cup \{\sigma.{\OLId{latin-ordinary}{n}}\}$. ومن الواضح أن
   $\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})]$. ولأن ${\OLId{latin-ordinary}{f}}(\sigma') = {\OLId{latin-ordinary}{f}}'(\sigma')$ لكل
   بادئة $\sigma' \in {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$، فإن $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}']$. ومن ثم
@@ -208,11 +201,11 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
     افترض $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، وبوجه خاص
     $\mSat/{{\OLId{latin-looped}{M}}}{\Diamond !B}[{\OLId{latin-ordinary}{f}}(\sigma)]$. ولأن ${\OLId{latin-ordinary}{f}}$ تأويل للبادئات،
     ولأن كلًا من $\sigma$ و$\sigma.{\OLId{latin-ordinary}{n}} \in {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$، نعلم أن
-    $Rf(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})$. ومن ثم $\mSat/{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})]$،
+    ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})$. ومن ثم $\mSat/{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})]$،
     أي إن $\mModel{M}, {\OLId{latin-ordinary}{f}}$ يرضيان $\sFmla{\False}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$.}
   }{}
 \end{enumerate}
-وأما القواعد التي تشعّب الفرع إلى فرعين فبيانها كما يأتي.
+والآن ننظر في الاستدلالات الممكنة ذات المقدمتين.
 \begin{enumerate}
 \item إذا أُجريت~$\TRule{\False}{\land}$ على
   $\sFmla{\False}{!B \land !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$،
@@ -252,7 +245,7 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
   لـ~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})$ في~$\mModel{M}$، ويكون~$\mModel{M}$ مرضيًا
   لـ~${\OLId{greek-variable}{Delta}}$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$. وهذا خلاف
   \olref{thm:tableau-soundness}، فإن~${\OLId{greek-variable}{Delta}}$ لا تقبل الإرضاء لوجود
-  !!{tableau} مغلق لها. فثبت إذن~${\OLId{greek-variable}{Gamma}} \Entails !A$.
+  !!{tableau} مغلق لها. فثبت إذن~${\OLId{greek-variable}{Gamma}} \Proves !A$.
 \end{proof}
 
 \begin{cor}

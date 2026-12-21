@@ -21,35 +21,30 @@
 
 \begin{defn}[!!^{tableau}]
 ال!!^a{tableau} للافتراضات~$\sFmla{{\OLId{latin-looped}{S}}_{\OLMathNumeral{1}}}{!A_{\OLMathNumeral{1}}}$، \dots،
-$\sFmla{{\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{n}}}{!A_{\OLId{latin-ordinary}{n}}}$، حيث كل~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ إما~$\True$ وإما~$\False$،
-شجرة منتهية تحصل من فرع هذه الافتراضات غير الخالي بتطبيقات كاملة، متناهية
-العدد، للقواعد على فروع مختارة. فالقاعدة المشعِّبة تضيف الفرعين كليهما،
-وغير المشعِّبة تضيف نتائجها جميعًا. ويلزم من ذلك الشرطان الآتيان:
+$\sFmla{{\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{n}}}{!A_{\OLId{latin-ordinary}{n}}}$ (حيث كل~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ إما~$\True$ وإما~$\False$) هو
+شجرة منتهية من ال!!{signed formula}s تستوفي الشرطين الآتيين:
 \begin{enumerate}
 \item تكون ال!!{signed formula}s العليا وعددها~${\OLId{latin-ordinary}{n}}$ في الشجرة هي
   $\sFmla{{\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}}{!A_{\OLId{latin-ordinary}{i}}}$، واحدة تحت الأخرى.
 \item تنتج كل !!{signed formula} في الشجرة ليست من الافتراضات عن تطبيق
-  صحيح لقاعدة استدلال باستعمال ال!!{signed formula}s المطلوبة على الفرع
-  فوقها (ولا تتطلب~\Cut{}\iftag{FOL}{ ولا انعكاسية الهوية أيًّا منها،
-  وتتطلب قاعدة التعويض للهوية اثنتين}{ أيًّا منها}).
+  صحيح لقاعدة استدلال على !!a{signed formula} في الفرع فوقها.
 \end{enumerate}
 وفرع !!a{tableau} \emph{مغلق} إذا وفقط إذا اجتمع فيه
-$\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$\iftag{prvTrue}{، أو احتوى على~$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{،
-أو احتوى على~$\sFmla{\True}{\lfalse}$}{}، وإلا فهو \emph{مفتوح}.
+$\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$، وإلا فهو \emph{مفتوح}.
 وال!!^a{tableau} الذي أغلقت فروعه جميعًا هو \emph{!!{tableau} مغلق}
 لمجموعة افتراضاته. وأما !!a{tableau} الذي لم يغلق، أي بقي له فرع
 مفتوح واحد على الأقل، فيسمّى \emph{مفتوحًا}.
 \end{defn}
 
 \begin{ex}
-  كل مجموعة افتراضات منتهية غير خالية بمفردها !!a{tableau}، لكنها لا تكون
-  مغلقة عمومًا. وتغلق إذا وفقط إذا احتوت الافتراضات أصلًا على إحدى
-  حالات الإغلاق المذكورة آنفًا.
+  كل مجموعة افتراضات بمفردها !!a{tableau}، لكنها لا تكون
+  مغلقة عمومًا. (وواضح أنها لا تغلق إلا إذا احتوت الافتراضات أصلًا على زوج من ال!!{signed formula}s
+  هما $\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$.)
 
   ومن !!a{tableau}، مفتوحًا كان أو مغلقًا، نحصل على آخر أكبر منه
   إذا أجرينا قاعدة استدلال على !!a{signed formula}
   $\sFmla{{\OLId{latin-looped}{S}}}{!A}$ فيه. فتُلحق القاعدة !!{signed formula}s، واحدة
-  أو أكثر، بنهاية كل فرع يمر بالورود المقصود من~$\sFmla{{\OLId{latin-looped}{S}}}{!A}$.
+  أو أكثر، بنهاية كل فرع يمر بالورود المقصود من~$!A$ الذي نطبّق عليه القاعدة.
 
 
   خذ مثلًا الافتراض~$\sFmla{\True}{!A \land \lnot !A}$.
@@ -65,8 +60,8 @@ $\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$\iftag{prvTrue}{، أو احتوى ع�
   \begin{center}
     \begin{tableau}{}
       [\sFmla{\True}{\formula{A} \land \lnot \formula{A}}, just=\TAss
-        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[1]},
-          [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\land}[1]}
+        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[{\OLMathNumeral{1}}]},
+          [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\land}[{\OLMathNumeral{1}}]}
           ]
         ]
       ]
@@ -76,14 +71,13 @@ $\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$\iftag{prvTrue}{، أو احتوى ع�
   فمثلًا~$\TRule{\True}{\land} {\OLMathNumeral{1}}$ يدل على أن ال!!{signed formula}
   في ذلك السطر أُخذت بقاعدة~$\TRule{\True}{\land}$ من
   ال!!{signed formula} في السطر~${\OLMathNumeral{1}}$.
-  وقد زيدت في هذا ال!!{tableau} !!{signed formula}s، ولنا إجراء
-  $\TRule{\True}{\lnot}$ على~$\sFmla{\True}{\lnot !A}$. وبإجرائها يغلق ال!!{tableau} هكذا:
+  وقد زيدت في هذا ال!!{tableau} !!{signed formula}s، غير أنه لا يمكننا تطبيق قاعدة إلا على واحدة منها ($\sFmla{\True}{\lnot !A}$)، وهي هنا قاعدة $\TRule{\True}{\lnot}$. ويثمر ذلك ال!!{tableau} المغلق الآتي:
   \begin{center}
     \begin{tableau}{}
       [\sFmla{\True}{\formula{A} \land \lnot \formula{A}}, just=\TAss
-        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[1]}
-          [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\land}[1]}
-            [\sFmla{\False}{\formula{A}}, just={\TRule{\True}{\lnot}[3]}, close]
+        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[{\OLMathNumeral{1}}]}
+          [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\land}[{\OLMathNumeral{1}}]}
+            [\sFmla{\False}{\formula{A}}, just={\TRule{\True}{\lnot}[{\OLMathNumeral{3}}]}, close]
           ]
         ]
       ]

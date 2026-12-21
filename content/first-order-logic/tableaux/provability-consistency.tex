@@ -23,18 +23,14 @@
 
 \begin{proof}
 نأخذ مجموعتين منتهيتين ${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}} = \{!B_{\OLMathNumeral{1}}, \dots, !B_{\OLId{latin-ordinary}{n}}\}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}
-  =\{!C_{\OLMathNumeral{1}}, \dots, !C_{\OLId{latin-ordinary}{m}}\} \subseteq {\OLId{greek-variable}{Gamma}}$ بحيث
+  =\{!C_{\OLMathNumeral{1}}, \dots, !C_{\OLId{latin-ordinary}{n}}\} \subseteq {\OLId{greek-variable}{Gamma}}$ بحيث
   \begin{align*}
     \{\sFmla{\False}{!A}, &
     \sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\} \\
     \{\sFmla{\True}{!A}, &
     \sFmla{\True}{!C_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!C_{\OLId{latin-ordinary}{m}}}\}
   \end{align*}
-  لهما !!{tableau}s مغلقة. \iftag{FOL}{قبل إلحاق أي من الجدولين، نعيد تسمية ثوابته المميَّزة
-تسمية موحدة إلى ثوابت جديدة لا ترد في الافتراضات المجمعة ولا في صيغة القطع.
-ولأن الافتراضات الأصلية لا تحتوي أيًا من هذه الثوابت المميَّزة، تبقى ثابتة؛
-كما تبقى جميع تطبيقات القواعد وإغلاقات الفروع محفوظة.}{}
-وبإجراء~\Cut{} على~$!A$ نضمّهما
+  لهما !!{tableau}s مغلقة. وبإجراء~\Cut{} على~$!A$ نضمّهما
   في !!{tableau} مغلق واحد، فيثبت عدم اتساق~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}}
   \cup {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}$. ولأن~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}}
   \subseteq {\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \subseteq {\OLId{greek-variable}{Gamma}}$، كان~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}} \cup
@@ -58,14 +54,15 @@ ${\OLId{greek-variable}{Gamma}} \Proves !A$ إذا وفقط إذا كانت ${\O
 \sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\}.
 \]
 
-ومن جهة أخرى، افترض وجود !!{tableau} مغلق للمجموعة الأخيرة. نبدأ
-بافتراضات المجموعة الأولى، ونطبق~\Cut{} على~$\lnot !A$. ففي الفرع الذي
-يحتوي على~$\sFmla{\True}{\lnot !A}$ تتوافر افتراضات ال!!{tableau} المغلق
-كلها؛ فنلحق الجزء الواقع تحت افتراضاته مع إبقاء جميع ال!!{signed formula}s
-وتطبيقات القواعد. فتغلق الفروع الناتجة كلها. وعلى الفرع الذي يحتوي
-على~$\sFmla{\False}{\lnot !A}$ نطبق~$\TRule{\False}{\lnot}$ لنحصل
-على~$\sFmla{\True}{!A}$، فيغلق مع الافتراض الأول~$\sFmla{\False}{!A}$.
-إذن للمجموعة الأولى أيضًا !!{tableau} مغلق.
+ومن جهة أخرى، إذا وُجد !!{tableau} مغلق للمجموعة الأخيرة، أمكن تحويله إلى
+!!{tableau} مغلق للمجموعة الأولى بحذف كل صيغة تنتج عن تطبيق \TRule{\True}{\lnot}
+على الافتراض الأول~$\sFmla{\True}{\lnot !A}$ وبحذف هذا الافتراض نفسه، وإضافة
+الافتراض $\sFmla{\False}{!A}$. فإذا كان فرع مغلقًا قبل ذلك لاحتوائه على نتيجة
+تطبيق \TRule{\True}{\lnot} على $\sFmla{\True}{\lnot !A}$، أي $\sFmla{\False}{!A}$،
+فإن الفرع المقابل في ال!!{tableau} الجديد مغلق أيضًا. وإذا كان فرع في الجدول
+القديم مغلقًا لاحتوائه على الافتراض $\sFmla{\True}{\lnot !A}$ وعلى $\sFmla{\False}{\lnot !A}$
+معًا، أمكن تحويله إلى فرع مغلق بتطبيق $\TRule{\False}{\lnot}$ على $\sFmla{\False}{\lnot !A}$
+للحصول على $\sFmla{\True}{!A}$؛ وبذلك يغلق الفرع لأننا أضفنا $\sFmla{\False}{!A}$ افتراضًا.
 \end{proof}
 
 \begin{prob}
@@ -85,9 +82,9 @@ ${\OLId{greek-variable}{Gamma}} \Proves !A$ إذا وفقط إذا كانت ${\O
   \]
   لها جدول دلالي مغلق. نجعل مكان الافتراض~\sFmla{\False}{!A}
   الافتراض~\sFmla{\True}{\lnot !A}، ثم نثبت بعد الافتراضات نتيجة
-  \TRule{\True}{\lnot} على~\sFmla{\True}{\lnot !A}.
+  \TRule{\True}{\lnot} على~\sFmla{\False}{!A}.
   فما كان من !!{sentence} في ال!!{tableau} مبرّرًا بالسطر~${\OLMathNumeral{1}}$
-  من ال!!{tableau} القديم، صار مبرّرًا بالسطر~${\OLId{latin-ordinary}{n}}+{\OLMathNumeral{2}}$.
+  من ال!!{tableau} القديم، صار مبرّرًا بالسطر~${\OLId{latin-ordinary}{n}}+{\OLMathNumeral{1}}$.
   فإغلاق ال!!{tableau} القديم يستتبع إغلاق الجديد، ويثبت به عدم
   اتساق~${\OLId{greek-variable}{Gamma}}$، إذ لم تخرج الافتراضات عن~${\OLId{greek-variable}{Gamma}}$.
 \end{proof}
@@ -113,23 +110,25 @@ ${\OLId{greek-variable}{Gamma}} \Proves !A$ إذا وفقط إذا كانت ${\O
   فينشأ فرعان، أولهما يبتدئ بـ~$\sFmla{\True}{!A}$،
   وثانيهما بـ~$\sFmla{\False}{!A}$.
 
-  % تصحيح مصدر (0106-I1): أغفل الأصل الإنجليزي وخط الأساس العربي تجديد الثوابت المستجدة قبل إلحاق جدولين مستقلين.
-  \iftag{FOL}{قبل إلحاق أي من الجدولين، نعيد تسمية ثوابته المميَّزة
-تسمية موحدة إلى ثوابت جديدة لا ترد في الافتراضات المجمعة ولا في صيغة القطع.
-ولأن الافتراضات الأصلية لا تحتوي أيًا من هذه الثوابت المميَّزة، تبقى ثابتة؛
-كما تبقى جميع تطبيقات القواعد وإغلاقات الفروع محفوظة.}{}
-  نلحق بالجانب الأيسر ما تحت الافتراضات من ال!!{tableau} الأول.
-  وتبقى إجراءاته صحيحة؛ فإن افتراضات ال!!{tableau} الأول جميعًا،
-  ومنها~$\sFmla{\True}{!A}$، حاضرة على هذا الجانب.
-  فتغلق الفروع جميعًا تحت~$\sFmla{\True}{!A}$.
+  في الجانب الأيسر، نضيف الجزء الواقع تحت افتراضات ال!!{tableau} الأول.
+  وهنا يظل كل تطبيق لقاعدة صحيحًا، إذ كل افتراض من افتراضات ال!!{tableau}
+  الأول، ومنها~$\sFmla{\True}{!A}$، متوافر. وهكذا يغلق كل فرع تحت~$\sFmla{\True}{!A}$.
 
-  في الجانب الأيمن، حيث تتوافر~$\sFmla{\False}{!A}$، نطبق~\Cut{}
-  على~$\lnot !A$. وفي فرع~$\sFmla{\True}{\lnot !A}$ تتوافر افتراضات
-  ال!!{tableau} الثاني كلها. نلحق الجزء الواقع تحت افتراضاته، مع إبقاء
-  جميع ال!!{signed formula}s وتطبيقات القواعد؛ فتغلق الفروع الناتجة كلها.
-  وفي فرع~$\sFmla{\False}{\lnot !A}$ نطبق~$\TRule{\False}{\lnot}$
-  فنحصل على~$\sFmla{\True}{!A}$، التي تغلق مع~$\sFmla{\False}{!A}$.
-  وهكذا يغلق جانبا القطع الأصلي، فيثبت عدم اتساق~${\OLId{greek-variable}{Gamma}}$.
+  وفي الجانب الأيمن، نضيف الجزء الواقع تحت افتراضات ال!!{tableau} الثاني،
+  مع حذف نتائج أي تطبيق لـ~$\TRule{\True}{\lnot}$ على $\sFmla{\True}{\lnot !A}$.
+  فنتيجة تطبيق $\TRule{\True}{\lnot}$ على $\sFmla{\True}{\lnot !A}$ هي
+  $\sFmla{\False}{!A}$، وهي مع ذلك متوافرة لكونها نتيجة قاعدة~\Cut{} في الجانب
+  الأيمن من ال!!{tableau} المدمج.
+
+  فإذا كان فرع في الجدول الثاني قد أغلق لاحتوائه على الافتراض
+  $\sFmla{\True}{\lnot !A}$ (الذي لم يعد افتراضًا في ال!!{tableau} المدمج)
+  وعلى $\sFmla{\False}{\lnot !A}$ معًا، أمكننا تطبيق $\TRule{\False}{\lnot}$ على
+  $\sFmla{\False}{\lnot !A}$ لنحصل على $\sFmla{\True}{!A}$. وحينئذ يغلق الفرع المقابل
+  في ال!!{tableau} المدمج أيضًا، لاحتوائه على النتيجة اليمنى لقاعدة~\Cut{}،
+  وهي $\sFmla{\False}{!A}$. وإذا كان فرع في ال!!{tableau} الثاني قد أغلق لأي سبب
+  آخر، أغلق الفرع المقابل في ال!!{tableau} المدمج أيضًا، لأن كل !!{signed formula}
+  غير $\sFmla{\True}{\lnot !A}$ وردت على الفرع في ال!!{tableau} الثاني القديم
+  ترد كذلك على الفرع المقابل في ال!!{tableau} المدمج.
 \end{proof}
 
 \end{document}

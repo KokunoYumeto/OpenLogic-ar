@@ -19,7 +19,7 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$، فنحصل على منطق آ
 \begin{defn}
 مصفوفة \emph{منطق المفارقة}~$\LogLP$ هي:
 \begin{enumerate}
-  \item الجزء الخالي من الثوابت~$\Lang L_{\OLMathNumeral{0}}^{-}$ من لغة القضايا القياسية، ذو الروابط
+  \item لغة القضايا القياسية~$\Lang L_{\OLMathNumeral{0}}$ ذات الروابط
   $\lnot$ و$\land$ و$\lor$ و$\lif$.
   \item مجموعة قيم الصدق~${\OLId{latin-looped}{V}} = \{\True, \Undef, \False\}$.
   \item القيمتان~$\True$ و$\Undef$ مميزتان؛ أي
@@ -31,8 +31,8 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$، فنحصل على منطق آ
 \begin{defn}
 ومصفوفة \emph{منطق اللامعنى} لهالدين~$\LogHal$ هي:
 \begin{enumerate}
-  \item اللغة الناتجة من الجزء الخالي من الثوابت~$\Lang L_{\OLMathNumeral{0}}^{-}$
-  بإضافة الرابط الأحادي~$+$.
+  \item لغة القضايا القياسية~$\Lang L_{\OLMathNumeral{0}}$ ذات الروابط
+  $\lnot$ و$\land$ و$\lor$ و$\lif$ والرابط ذي~${\OLMathNumeral{1}}$ موضع~$+$.
   \item مجموعة قيم الصدق~${\OLId{latin-looped}{V}} = \{\True, \Undef, \False\}$.
   \item القيمتان~$\True$ و$\Undef$ مميزتان؛ أي
   ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$.
@@ -61,14 +61,14 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$، فنحصل على منطق آ
   تفيد \olref[syn][sub]{prop:mvl-cl} أن~$\Entails[\LogLP] !A$ يستلزم
   $\Entails[\LogCL] !A$. ولإثبات الجهة الأخرى يكفينا أن نبين: إذا
   وجد~!!a{valuation}~$\pAssign {\OLId{latin-ordinary}{v}}\colon \PVar \to
-  \{\False, \True, \Undef\}$ يحقق~$\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!A) = \False$،
+  \{\False, \True, \Undef\}$ يحقق~$\pValue {\OLId{latin-ordinary}{v}}(!A)[\LogKs] = \False$،
   وجد~!!a{valuation}~$\pAssign {{\OLId{latin-ordinary}{v}}'}\colon \PVar \to \{\False, \True\}$
-  يحقق~$\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!A) = \False$. وهذه الدعوى تثبت المطلوب
+  يحقق~$\pValue {{\OLId{latin-ordinary}{v}}'}(!A)[\LogCL] = \False$. وهذه الدعوى تثبت المطلوب
   لـ~$\LogLP$؛ فإن~$\LogKs$ و$\LogLP$ مشتركان في دوال الصدق،
   و$\False$ وحدها غير مميزة في~$\LogLP$، وهذا هو الفرق الوحيد بين
   $\LogLP$ و$\LogKs$. فإذا كان~$\Entails/[\LogLP] !A$، كان هناك
   !!{valuation}~$\pAssign {\OLId{latin-ordinary}{v}}$ بحيث
-  $\pValue {\OLId{latin-ordinary}{v}}[\LogLP](!A) = \pValue {\OLId{latin-ordinary}{v}}[\LogKs](!A) = \False$.
+  $\pValue {\OLId{latin-ordinary}{v}}(!A)[\LogLP] = \pValue {\OLId{latin-ordinary}{v}}[\LogKs](!A) = \False$.
   وبالدعوى يكون~$\pValue{{\OLId{latin-ordinary}{v}}'}[\LogCL](!A) = \False$؛ أي
   $\Entails/[\LogCL] !A$.
   
@@ -81,52 +81,47 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$، فنحصل على منطق آ
   \end{cases}
   \]
   ثم نثبت بالاستقراء على~$!A$ خاصتين: (أ)~إذا كان
-  $\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!A) = \False$، كان
-  $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!A) = \False$؛ و(ب)~إذا كان
-  $\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!A) = \True$، كان
-  $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!A) = \True$.
+  $\pValue {\OLId{latin-ordinary}{v}}(!A)[\LogKs] = \False$، كان
+  $\pValue {{\OLId{latin-ordinary}{v}}'}(!A)[\LogCL] = \False$؛ و(ب)~إذا كان
+  $\pValue {\OLId{latin-ordinary}{v}}(!A)[\LogKs] = \True$، كان
+  $\pValue {{\OLId{latin-ordinary}{v}}'}(!A)[\LogCL] = \True$.
   \begin{enumerate}
-    \item أساس الاستقراء هو~$!A \ident {\OLId{latin-ordinary}{p}}$. فإذا كان، بحسب
-    \olref[syn][val]{defn:pValue}،
-    $\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!A) = \False$، كان
-    $\pAssign {\OLId{latin-ordinary}{v}}({\OLId{latin-ordinary}{p}}) = \False$؛ ومن تعريف~$\pAssign{{\OLId{latin-ordinary}{v}}'}$ ينتج
-    $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!A) = \pAssign{{\OLId{latin-ordinary}{v}}'}({\OLId{latin-ordinary}{p}}) = \False$، فتثبت
-    (أ). وإذا كان~$\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!A) = \True$، كان
-    $\pAssign {\OLId{latin-ordinary}{v}}({\OLId{latin-ordinary}{p}}) = \True$، ومن ثم
-    $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!A) = \pAssign{{\OLId{latin-ordinary}{v}}'}({\OLId{latin-ordinary}{p}}) = \True$، فتثبت
-    (ب).
+    \item أساس الاستقراء هو~$!A \ident {\OLId{latin-ordinary}{p}}$. وبحسب
+    \olref[syn][val]{defn:pValue}، يكون
+    $\pValue {\OLId{latin-ordinary}{v}}(!A)[\LogKs] = \pAssign {\OLId{latin-ordinary}{v}}({\OLId{latin-ordinary}{p}}) = \pValue {{\OLId{latin-ordinary}{v}}'}(!A)[\LogCL]$،
+    ومن ذلك يثبت كل من (أ) و(ب).
     
     وأما خطوة الاستقراء فتفصل إلى الحالات الآتية:
     \item $!A \ident \lnot !B$.
     \begin{enumerate}
-      \item إذا كان~$\pValue {\OLId{latin-ordinary}{v}}[\LogKs](\lnot!B) = \False$، أفاد
+      \item إذا كان~$\pValue {\OLId{latin-ordinary}{v}}(\lnot!B)[\LogKs] = \False$، أفاد
       تعريف~$\tf{\lnot}[\LogKs]$ أن
-      $\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!B) = \True$. وبالحالة~(ب) من فرض
-      الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!B) = \True$؛ ولذلك
-      $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](\lnot !B) = \False$.
-      \item وإذا كان~$\pValue {\OLId{latin-ordinary}{v}}[\LogKs](\lnot!B) = \True$، أفاد
+      $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \True$. وبالحالة~(ب) من فرض
+      الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}(!B)[\LogCL] = \True$؛ ولذلك
+      $\pValue {{\OLId{latin-ordinary}{v}}'}(\lnot !B)[\LogCL] = \False$.
+      \item وإذا كان~$\pValue {\OLId{latin-ordinary}{v}}(\lnot!B)[\LogKs] = \True$، أفاد
       تعريف~$\tf{\lnot}[\LogKs]$ أن
-      $\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!B) = \False$. وبالحالة~(أ) من فرض
-      الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!B) = \False$؛ ولذلك
-      $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](\lnot !B) = \True$.
+      $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \False$. وبالحالة~(أ) من فرض
+      الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}(!B)[\LogCL] = \False$؛ ولذلك
+      $\pValue {{\OLId{latin-ordinary}{v}}'}(\lnot !B)[\LogCL] = \True$.
     \end{enumerate}
 
     \item $!A \ident (!B \land !C)$.
     \begin{enumerate}
-      \item إذا كان~$\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!B \land !C) = \False$،
+      \item إذا كان~$\pValue {\OLId{latin-ordinary}{v}}(!B \land !C)[\LogKs] = \False$،
       أفاد تعريف~$\tf{\land}[\LogKs]$ أن
-      $\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!B) = \False$ أو
-      $\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!C) = \False$. وبالحالة~(أ) من فرض
-      الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!B) = \False$ أو
-      $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!C) = \False$؛ ومن ثم
-      $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!B \land !C) = \False$.
-      \item وإذا كان~$\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!B \land !C) = \True$،
+      $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \False$ أو
+      $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \False$. وبالحالة~(أ) من فرض
+      الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}(!B)[\LogCL] = \False$ أو
+      $\pValue {{\OLId{latin-ordinary}{v}}'}(!C)[\LogCL] = \False$؛ ومن ثم
+      $\pValue {{\OLId{latin-ordinary}{v}}'}(!B \land !C)[\LogCL] = \False$.
+      \item وإذا كان~$\pValue {\OLId{latin-ordinary}{v}}(!B \land !C)[\LogKs] = \True$،
       أفاد تعريف~$\tf{\land}[\LogKs]$ أن
-      $\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!B) = \True$ و
-      $\pValue {\OLId{latin-ordinary}{v}}[\LogKs](!C) = \True$. وبالحالة~(ب) من فرض
-      الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!B) = \True$ و
-      $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!C) = \True$؛ ومن ثم
-      $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!B \land !C) = \True$.
+      $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \True$ و
+      $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \True$. وبالحالة~(ب) من فرض
+      الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}(!B)[\LogCL] = \True$ و
+      $\pValue {{\OLId{latin-ordinary}{v}}'}(!C)[\LogCL] = \True$؛ ومن ثم
+      $\pValue {{\OLId{latin-ordinary}{v}}'}(!B \land !C)[\LogCL] = \True$.
     \end{enumerate}
   \end{enumerate}
 
@@ -167,8 +162,7 @@ $!A$ و$!B$، كأن تكون~$!B$ تحصيلًا منطقيًا.
   \end{enumerate}
 \end{prob}
 
-فماذا يكون إذا جعلنا~$\Undef$ مميزة في~$\LogLuk[{\OLMathNumeral{3}}]$
-وغيّرنا مع ذلك دالة صدق~$\lif$؟
+فماذا يكون إذا جعلنا~$\Undef$ مميزة في~$\LogLuk[{\OLMathNumeral{3}}]$؟
 
 \begin{defn}
   مصفوفة \emph{منطق R-Mingle الثلاثي القيم}~$\LogRM[{\OLMathNumeral{3}}]$ هي:
@@ -178,19 +172,7 @@ $!A$ و$!B$، كأن تكون~$!B$ تحصيلًا منطقيًا.
     \item مجموعة قيم الصدق~${\OLId{latin-looped}{V}} = \{\True, \Undef, \False\}$.
     \item القيمتان~$\True$ و$\Undef$ مميزتان؛ أي
     ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$.
-    \item دالة صدق الشرط هي:
-    \[
-      \begin{array}{c|ccc}
-        \tf{\lif} & \True & \Undef & \False\\
-        \hline
-        \True & \True & \False & \False\\
-        \Undef & \True & \Undef & \False\\
-        \False & \True & \True & \True
-      \end{array}
-    \]
-    أما دوال الصدق الأخرى فهي نفسها في منطق~\L ukasiewicz~$\LogLuk[{\OLMathNumeral{3}}]$
-    (حيث~$\tf{\lfalse}=\False$).
-    % تصحيح مصدر مشترك (MVL-L0-I1): وُحدت اللغات مع مخزون دوال الصدق المعرّف، وحُذف lfalse غير المفسر من R-Mingle.
+    \item دوال الصدق هي نفسها في منطق~\foreignlanguage{english}{Łukasiewicz}~$\LogLuk[{\OLMathNumeral{3}}]$.
   \end{enumerate}
 \end{defn}
 
@@ -210,7 +192,7 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$ بدل~$\{\True\}$.
 
 \begin{prop}\ollabel{prop:gl-udes}
   المصفوفة التي فيها~${\OLId{latin-looped}{V}} = \{\False, \Undef,\True\}$ و
-  ${\OLId{latin-looped}{V}}^+=\{\True, \Undef\}$، ودوال صدقها دوال منطق غودل الثلاثي،
+  ${\OLId{latin-looped}{V}}^+=\{\True, \Undef\}$، ودوال صدقها دوال منطق غودل ذي~${\OLMathNumeral{3}}$ قيم،
   تعرّف المنطق الكلاسيكي.
 \end{prop}
 
@@ -224,10 +206,10 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$ بدل~$\{\True\}$.
   ${\OLId{greek-variable}{Gamma}} \Entails/[\Log L] !B$ يستلزم~${\OLId{greek-variable}{Gamma}} \Entails/[\LogCL] !B$.
   واستعمل طريقة \olref[mvl][thr][mul]{prop:LP-taut-CL}، غير أنك بدل
   إثبات (أ) و(ب) تبين أن
-  $\pValue {\OLId{latin-ordinary}{v}}[\LogGod](!A) = \False$ إذا وفقط إذا كان
-  $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!A) = \False$، ومن ثم أن
-  $\pValue {\OLId{latin-ordinary}{v}}[\LogGod](!A) \in \{\True,\Undef\}$ إذا وفقط إذا كان
-  $\pValue {{\OLId{latin-ordinary}{v}}'}[\LogCL](!A) = \True$. ثم اشرح كيف تثبت هذه النتيجة
+  $\pValue {\OLId{latin-ordinary}{v}}(!A)[\LogGod] = \False$ إذا وفقط إذا كان
+  $\pValue {{\OLId{latin-ordinary}{v}}'}(!A)[\LogCL] = \False$، ومن ثم أن
+  $\pValue {\OLId{latin-ordinary}{v}}(!A)[\LogGod] \in \{\True,\Undef\}$ إذا وفقط إذا كان
+  $\pValue {{\OLId{latin-ordinary}{v}}'}(!A)[\LogCL] = \True$. ثم اشرح كيف تثبت هذه النتيجة
   القضية.
 \end{prob}
 

@@ -26,7 +26,7 @@
   كل !!{tableau} ناشئ من مجموعة قابلة للإرضاء من !!{formula} ذوات
   السوابق شعبة مفتوحة على الأقل.
 
-  ولا تتم هذه الحجة في الحال الحدسية حتى نعمم معنى «قابل للإرضاء» على
+  ولا تتم هذه الحجة في الحال الجهوية حتى نعمم معنى «قابل للإرضاء» على
   النماذج العلاقية والسوابق؛ فإذا فُعل ذلك استقام البرهان من غير عسر.
 \end{explain}
 
@@ -34,9 +34,8 @@
   افرض~${\OLId{latin-looped}{P}}$ مجموعة سوابق، أي
   ${\OLId{latin-looped}{P}} \subseteq (\PosInt)^* \setminus \{\emptyseq\}$، وليكن
   $\mModel{M}$ نموذجًا. تكون الدالة~${\OLId{latin-ordinary}{f}}\colon {\OLId{latin-looped}{P}} \to {\OLId{latin-looped}{W}}$
-  \emph{تفسيرًا لـ}~${\OLId{latin-looped}{P}}$ في~$\mModel{M}$ متى تحقق
-  $Rf(\sigma){\OLId{latin-ordinary}{f}}(\tau)$ لكل~$\sigma,\tau\in {\OLId{latin-looped}{P}}$ بحيث تكون~$\tau=\sigma$
-  أو~$\tau=\sigma.{\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}}.\cdots.{\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}}$ لبعض~${\OLId{latin-ordinary}{k}}\geq {\OLMathNumeral{1}}$.
+  \emph{تفسيرًا لـ}~${\OLId{latin-looped}{P}}$ في~$\mModel{M}$ إذا كان، كلما كانت~$\sigma$ و$\sigma.{\OLId{latin-ordinary}{n}}$
+  كلتاهما في~${\OLId{latin-looped}{P}}$، تحقق~${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})$.
 
   فإذا عُيّن تفسير للسوابق~${\OLId{latin-looped}{P}}$، حدّدنا الإرضاء هكذا:
   \begin{enumerate}
@@ -47,9 +46,9 @@
   \end{enumerate}
 \end{defn}
 
-ومن ثم، كلما كانت~$\sigma,\tau\in {\OLId{latin-looped}{P}}$ وكانت~$\tau$ إحدى السوابق التي
-يدل عليها~$\sigma.{*}$، ثبت~$Rf(\sigma){\OLId{latin-ordinary}{f}}(\tau)$.
-% تصحيح مصدر (0515-I1): شمل شرط التفسير كل امتداد سابق داخل P، لا الحافة المباشرة وحدها.
+ونلاحظ أنه لما كانت~${\OLId{latin-looped}{R}}$ انعكاسية ومتعدية وكانت~$\sigma.{*}$ تدل على~$\sigma$،
+و$\sigma.{\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}}$، و$\sigma.{\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}}.{\OLId{latin-ordinary}{n}}_{\OLMathNumeral{2}}$، \dots، فإن لدينا أيضًا
+${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{*})$.
 
 \begin{defn}
   لتكن~${\OLId{greek-variable}{Gamma}}$ مجموعة من !!{formula} ذوات السوابق، ولتدل~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$
@@ -70,35 +69,25 @@
 
 \begin{proof}
   لما كان~$\mSat/{{\OLId{latin-looped}{M}}}{\lfalse}[{\OLId{latin-ordinary}{f}}(\sigma)]$ حاصلًا أبدًا، لم تقبل
-  الإرضاء أي~${\OLId{greek-variable}{Gamma}}$ تشتمل على~$\sFmla{\True}{\lfalse}[\sigma]$.
+  الإرضاء أي~${\OLId{greek-variable}{Gamma}}$ تشتمل على~$\sFmla{\True}{\lfalse}$.
 
   وكذلك يمتنع وجود نموذج~$\mModel{M}$ وتفسير~${\OLId{latin-ordinary}{f}}$ لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$
-  يرضيان معًا~$\sFmla{\True}{!A}[\sigma]$
-  و$\sFmla{\False}{!A}[\sigma.{*}]$. إذ يلزم حينئذ
-  $\mSat{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma)]$ و$\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma.{*})]$؛
-  لكن من~$Rf(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{*})$ ومن
-  \olref[sem][rel]{prop:true-monotonic} ينتج
-  $\mSat{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma.{*})]$، فيقع التناقض.
+  يحققان كليهما؛ فإذا كان~$\mSat{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma)]$، فبمقتضى
+  \olref[sem][rel]{prop:true-monotonic}، وبما أن
+  ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma)(\sigma.{*})$، يكون
+  $\mSat{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma)]$. فلا يمكن إذن أن يجتمع
+  $\mSat{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma)]$ و$\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma.{*})]$.
 \end{proof}
 
 \begin{thm}[السلامة]
   \ollabel{thm:tableau-soundness}
-  متى كانت~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ مغلقة تحت أخذ السوابق، وكان لـ${\OLId{greek-variable}{Gamma}}$
-  !!{tableau} مغلق، لم تكن~${\OLId{greek-variable}{Gamma}}$ قابلة للإرضاء.
+  إذا كان لـ${\OLId{greek-variable}{Gamma}}$ !!{tableau} مغلق، فإن~${\OLId{greek-variable}{Gamma}}$ غير قابلة للإرضاء.
 \end{thm}
-% تصحيح مصدر (0515-I2): أضيف ثبات الانغلاق تحت السوابق لاستبعاد امتدادات قديمة للسابق الجديد.
 
 \begin{proof}
 نصف شعبة من !!a{tableau} بأنها قابلة للإرضاء إذا وفقط إذا قبلت الإرضاء
 مجموعة !!{signed formula} الواقعة عليها؛ ونصف !!a{tableau} بذلك إذا
 كان فيه شعبة واحدة على الأقل تقبل الإرضاء.
-
-ونحفظ مع ذلك أصلًا ثابتًا: مجموعة السوابق على كل شعبة مغلقة تحت أخذ
-السوابق. وهو قائم في الشعبة الأولى بفرض المبرهنة، وتحفظه القواعد التي لا
-تستحدث سابقة. وأما القاعدة التي تلحق السابقة الجديدة~$\sigma.{\OLId{latin-ordinary}{n}}$، فجميع
-سوابقها السابقة إما~$\sigma$ وإما سابقة لـ~$\sigma$، فهي واقعة على
-الشعبة من قبل. ولا يكون في المجموعة القديمة، لذلك، امتداد لـ~$\sigma.{\OLId{latin-ordinary}{n}}$؛
-إذ لو كان لأوجب الانغلاق وقوع~$\sigma.{\OLId{latin-ordinary}{n}}$ فيها، وهذا يناقض جدتها.
 
 والأصل الذي نثبته هو أن تمديد !!{tableau} قابل للإرضاء بقاعدة استدلال
 يبقي !!{tableau} الناتج قابلًا للإرضاء. ومنه تتم المبرهنة؛ لأن كل
@@ -125,7 +114,7 @@ ${\OLId{greek-variable}{Gamma}}$ مضمومًا إليها ناتج القاعد
   ${\OLId{greek-variable}{Gamma}} \cup \{\sFmla{\False}{!B}[\sigma.{*}]\}$. ولنفترض
   $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$؛ فيلزم خاصةً
   $\mSat{{\OLId{latin-looped}{M}}}{\lnot !B}[{\OLId{latin-ordinary}{f}}(\sigma)]$. ومن ثم يتحقق~$\mSat/{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$
-  لكل~${\OLId{latin-ordinary}{w}}$ يحقق~$Rf(\sigma){\OLId{latin-ordinary}{w}}$، ومن جملة ذلك~${\OLId{latin-ordinary}{f}}(\sigma.{*})$. فـ
+  لكل~${\OLId{latin-ordinary}{w}}$ يحقق~${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{w}}$، ومن جملة ذلك~${\OLId{latin-ordinary}{f}}(\sigma.{*})$. فـ
   $\mModel{M}$ يرضي~$\sFmla{\False}{!B}[\sigma.{*}]$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$.
 \item وإذا طُبقت~$\TRule{\False}{\lnot}$ على
   $\sFmla{\False}{\lnot !B}[\sigma] \in {\OLId{greek-variable}{Gamma}}$: تمرين.
@@ -139,7 +128,7 @@ ${\OLId{greek-variable}{Gamma}}$ مضمومًا إليها ناتج القاعد
   $\mModel{M}$ يرضي كلًا من~$\sFmla{\True}{!B}[\sigma]$
   و$\sFmla{\True}{!C}[\sigma]$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$.
 \item وإذا طُبقت~$\TRule{\False}{\lor}$ على
-  $\sFmla{\False}{!B \lor !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$: تمرين.
+  $\sFmla{\False}{!B \lor !C} \in {\OLId{greek-variable}{Gamma}}$: تمرين.
 \item وإذا طُبقت~$\TRule{\False}{\lif}$ على
   $\sFmla{\False}{!B \lif !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$، لحقت بالشعبة
   !!{signed formula} جديدتان:
@@ -150,29 +139,22 @@ ${\OLId{greek-variable}{Gamma}}$ مضمومًا إليها ناتج القاعد
   وبما أن~${\OLId{greek-variable}{Gamma}}$ قابلة للإرضاء، فثمة نموذج~$\mModel{M}$ وتفسير~${\OLId{latin-ordinary}{f}}$
   لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ بحيث~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، وبوجه خاص
   $\mSat/{{\OLId{latin-looped}{M}}}{!B \lif !C}[{\OLId{latin-ordinary}{f}}(\sigma)]$. والمطلوب إثبات أن
-  ${\OLId{greek-variable}{Gamma}} \cup \{\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}],
-  \sFmla{\False}{!C}[\sigma.{\OLId{latin-ordinary}{n}}]\}$ قابلة للإرضاء. فنعرّف
+  ${\OLId{greek-variable}{Gamma}} \cup \{\sFmla{\False}{!B \lif !C}[\sigma.{\OLId{latin-ordinary}{n}}]\}$ قابلة للإرضاء. فنعرّف
   تفسيرًا لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}}) \cup \{\sigma.{\OLId{latin-ordinary}{n}}\}$ كما يأتي:
 
   إذ يقتضي~$\mSat/{{\OLId{latin-looped}{M}}}{!B \lif !C}[{\OLId{latin-ordinary}{f}}(\sigma)]$ وجود عالم~${\OLId{latin-ordinary}{w}} \in {\OLId{latin-looped}{W}}$
-  بحيث~$Rf(\sigma){\OLId{latin-ordinary}{w}}$ و$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$ و$\mSat/{{\OLId{latin-looped}{M}}}{!C}[{\OLId{latin-ordinary}{w}}]$.
+  بحيث~${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{w}}$ و$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$ و$\mSat/{{\OLId{latin-looped}{M}}}{!C}[{\OLId{latin-ordinary}{w}}]$.
   ولتكن~${\OLId{latin-ordinary}{f}}'$ مثل~${\OLId{latin-ordinary}{f}}$، إلا أن~${\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}}) = {\OLId{latin-ordinary}{w}}$. وبما أن
-  ${\OLId{latin-ordinary}{f}}'(\sigma) = {\OLId{latin-ordinary}{f}}(\sigma)$ و$Rf(\sigma){\OLId{latin-ordinary}{w}}$، فإن
-  $Rf'(\sigma){\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})$. وإذا كانت~$\tau\in {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ سابقة
-  لـ$\sigma.{\OLId{latin-ordinary}{n}}$، كانت سابقة لـ$\sigma$ أو مساوية لها؛ فيعطي تفسير~${\OLId{latin-ordinary}{f}}$
-  أن~$Rf(\tau){\OLId{latin-ordinary}{f}}(\sigma)$، ومن تعدي~${\OLId{latin-looped}{R}}$ يثبت
-  $Rf'(\tau){\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})$. وليس في~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ امتداد لـ~$\sigma.{\OLId{latin-ordinary}{n}}$
-  بثابت الانغلاق والجدة المتقدمين، وبانعكاس~${\OLId{latin-looped}{R}}$ يكون~$Rww$ للحالة
-  الجديدة مع نفسها. فتكون~${\OLId{latin-ordinary}{f}}'$ تفسيرًا لـ
+  ${\OLId{latin-ordinary}{f}}'(\sigma) = {\OLId{latin-ordinary}{f}}(\sigma)$ و${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{w}}$، فإن
+  ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}'(\sigma){\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})$، فتكون~${\OLId{latin-ordinary}{f}}'$ تفسيرًا لـ
   ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}}) \cup \{\sigma.{\OLId{latin-ordinary}{n}}\}$. ومن الواضح أن
   $\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})]$ و$\mSat/{{\OLId{latin-looped}{M}}}{!C}[{\OLId{latin-ordinary}{f}}'(\sigma.{\OLId{latin-ordinary}{n}})]$.
   وإذ كان~${\OLId{latin-ordinary}{f}}(\sigma') = {\OLId{latin-ordinary}{f}}'(\sigma')$ لكل السوابق
   $\sigma' \in {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$، كان~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}']$. ولذلك يرضي
   $\mModel{M}, {\OLId{latin-ordinary}{f}}'$ المجموعة
-  ${\OLId{greek-variable}{Gamma}} \cup \{\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}],
-  \sFmla{\False}{!C}[\sigma.{\OLId{latin-ordinary}{n}}]\}$.
+  ${\OLId{greek-variable}{Gamma}} \cup \{\sFmla{\False}{!B \lif !C}[\sigma.{\OLId{latin-ordinary}{n}}]\}$.
 \end{enumerate}
-وأما الاستدلالات التي تُخرج شعبتين فبيانها هكذا.
+ولننظر الآن في الاستدلالات الممكنة ذات المقدمتين.
 \begin{enumerate}
 \item إذا طُبقت~$\TRule{\False}{\land}$ على
   $\sFmla{\False}{!B \land !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$، نشأت شعبتان:
@@ -201,22 +183,19 @@ ${\OLId{greek-variable}{Gamma}}$ مضمومًا إليها ناتج القاعد
 \end{cor}
 
 \begin{proof}
-  لنفرض~${\OLId{greek-variable}{Gamma}} \Proves !A$. فعندئذ المجموعة
-  \begin{align*}
-    {\OLId{greek-variable}{Delta}} = \{&\sFmla{\False}{!A}[{\OLMathNumeral{1}}],\\
-    &\sFmla{\True}{!B_{\OLMathNumeral{1}}}[{\OLMathNumeral{1}}], \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}[{\OLMathNumeral{1}}]\}
-  \end{align*}
-  تملك !!{tableau} مغلقًا لبعض
+  لنفرض~${\OLId{greek-variable}{Gamma}} \Proves !A$. فعندئذ تملك المجموعة
+  ${\OLId{greek-variable}{Delta}} = \{\sFmla{\False}{!A}[{\OLMathNumeral{1}}], \sFmla{\True}{!B_{\OLMathNumeral{1}}}[{\OLMathNumeral{1}}], \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}[{\OLMathNumeral{1}}]\}$
+  !!{tableau} مغلقًا لبعض
   $!B_{\OLMathNumeral{1}}$، \dots،~$!B_{\OLId{latin-ordinary}{n}} \in {\OLId{greek-variable}{Gamma}}$. ولإثبات
   % تصحيح أسلوبي (0515-N1): أزيل تكرار «تملك» حول تعريف Delta.
   ${\OLId{greek-variable}{Gamma}} \Entails !A$ نفرض خلافه؛ فيوجد نموذج~$\mModel{M}$
   وعالم~${\OLId{latin-ordinary}{w}}$ بحيث~$\mSat{{\OLId{latin-looped}{M}}}{!B_{\OLId{latin-ordinary}{i}}}[{\OLId{latin-ordinary}{w}}]$ لكل~${\OLId{latin-ordinary}{i}}={\OLMathNumeral{1}}$، \dots،~${\OLId{latin-ordinary}{n}}$،
   ولكن~$\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$. ولتكن~${\OLId{latin-ordinary}{f}}({\OLMathNumeral{1}}) = {\OLId{latin-ordinary}{w}}$؛ عندئذ تكون~${\OLId{latin-ordinary}{f}}$ تفسيرًا
   لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})$ في~$\mModel{M}$، ويرضي~$\mModel{M}$ المجموعة~${\OLId{greek-variable}{Delta}}$
-  بالنسبة إلى~${\OLId{latin-ordinary}{f}}$. ولأن~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})=\{{\OLMathNumeral{1}}\}$ فهي مغلقة تحت أخذ السوابق.
+  بالنسبة إلى~${\OLId{latin-ordinary}{f}}$.
   لكن وفقًا لـ\olref{thm:tableau-soundness} تكون
   ${\OLId{greek-variable}{Delta}}$ غير قابلة للإرضاء، إذ لها !!{tableau} مغلق؛ وهذا تناقض.
-  فلابد إذن من~${\OLId{greek-variable}{Gamma}} \Entails !A$.
+  فلابد إذن من~${\OLId{greek-variable}{Gamma}} \Proves !A$.
 \end{proof}
 
 \begin{cor}

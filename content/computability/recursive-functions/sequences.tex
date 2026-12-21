@@ -110,13 +110,6 @@ $\tuple{{\OLId{latin-ordinary}{s}}_{\OLMathNumeral{0}},\dots,{\OLId{latin-ordina
 فإذا كان طول ${\OLId{latin-ordinary}{s}}$ مساويًا لـ~${\OLId{latin-ordinary}{k}}$، فعناصر ${\OLId{latin-ordinary}{s}}$ هي
 $({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{0}}$، …،~$({\OLId{latin-ordinary}{s}})_{{\OLId{latin-ordinary}{k}}-{\OLMathNumeral{1}}}$.
 
-ليس كل عدد طبيعي رمزًا لمتتالية. ويختبر ذلك المحمول العودي البدائي~$\fn{Seq}({\OLId{latin-ordinary}{s}})$:
-\[
-\fn{Seq}({\OLId{latin-ordinary}{s}}) \defiff {\OLId{latin-ordinary}{s}}={\OLMathNumeral{0}} \lor
-  {\OLId{latin-ordinary}{s}}=\prod_{{\OLId{latin-ordinary}{i}}<\len{{\OLId{latin-ordinary}{s}}}} {\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{i}}^{({\OLId{latin-ordinary}{s}})_{\OLId{latin-ordinary}{i}}+{\OLMathNumeral{1}}}.
-\]
-الجداء الخالي هو~${\OLMathNumeral{1}}$، فيشمل التعريف رمزي المتتالية الخالية كليهما.
-وتستبعد المساواة العوامل الأولية الزائدة والفجوات في المتتالية الابتدائية للأعداد الأولية.
 
 \begin{prop}
 الدالة $\fn{concat}({\OLId{latin-ordinary}{s}},{\OLId{latin-ordinary}{t}})$، التي تصل متتاليتين، عودية بدائية.
@@ -144,8 +137,7 @@ $({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{0}}$، …،~$({\OLId{latin-ordina
 عناصرها. فلتكن ${\OLId{latin-ordinary}{s}}$ متتالية ذات طول~${\OLId{latin-ordinary}{k}}$، ولتكن عناصرها جميعًا دون
 عدد~${\OLId{latin-ordinary}{x}}$ أو مساوية له. فعدد عوامل ${\OLId{latin-ordinary}{s}}$ الأولية لا يزيد على ${\OLId{latin-ordinary}{k}}$، وأكبر
 هذه العوامل لا يجاوز~${\OLId{latin-ordinary}{p}}_{{\OLId{latin-ordinary}{k}}-{\OLMathNumeral{1}}}$، وأقصى أس لكل عامل هو ${\OLId{latin-ordinary}{x}}+{\OLMathNumeral{1}}$ في التحليل
-الأولي لـ~${\OLId{latin-ordinary}{s}}$. لذلك نضع $\fn{sequenceBound}({\OLId{latin-ordinary}{x}},{\OLMathNumeral{0}})={\OLMathNumeral{1}}$، وإذا
-كان ${\OLId{latin-ordinary}{k}}>{\OLMathNumeral{0}}$ عرفنا
+الأولي لـ~${\OLId{latin-ordinary}{s}}$. وبعبارة أخرى، إذا عرّفنا
 \[
 \fn{sequenceBound}({\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{k}}) = {\OLId{latin-ordinary}{p}}_{{\OLId{latin-ordinary}{k}}-{\OLMathNumeral{1}}}^{{\OLId{latin-ordinary}{k}} \cdot ({\OLId{latin-ordinary}{x}}+{\OLMathNumeral{1}})},
 \]
@@ -155,18 +147,14 @@ $({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{0}}$، …،~$({\OLId{latin-ordina
 ومتى حصل حد كهذا للمتتاليات، أمكن تعريف دوال جديدة
 بالبحث المحدود. فالدالة $\fn{concat}$، مثلًا، يمكن طلبها بهذا البحث؛
 وإنما يلزمنا أن نضع \emph{مواصفة} عودية بدائية لما نطلبه،
-وهو عدد ترميز المتتالية الموصولة، وأن نحد مقدار البحث. فإن كان~$\len{{\OLId{latin-ordinary}{t}}}={\OLMathNumeral{0}}$،
-وضعنا~$\fn{concat}({\OLId{latin-ordinary}{s}},{\OLId{latin-ordinary}{t}})={\OLId{latin-ordinary}{s}}$؛ وإن كان~$\len{{\OLId{latin-ordinary}{t}}}>{\OLMathNumeral{0}}$، فالصيغة المقترحة هي:
+وهو عدد ترميز المتتالية الموصولة، وأن نحد مقدار البحث. وتفي الصيغة الآتية بذلك:
 \begin{align*}
   \fn{concat}({\OLId{latin-ordinary}{s}},{\OLId{latin-ordinary}{t}}) = {} & \bmin{{\OLId{latin-ordinary}{v}} < \fn{sequenceBound}({\OLId{latin-ordinary}{s}}+{\OLId{latin-ordinary}{t}},\len{{\OLId{latin-ordinary}{s}}} +
     \len{{\OLId{latin-ordinary}{t}}})}{} \\
   & \quad(\len{{\OLId{latin-ordinary}{v}}} = \len{{\OLId{latin-ordinary}{s}}} + \len{{\OLId{latin-ordinary}{t}}} \land {}\\
-    & \qquad \bforall{{\OLId{latin-ordinary}{i}} < \len{{\OLId{latin-ordinary}{v}}}}{({\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{i}} \mid {\OLId{latin-ordinary}{v}})} \land {} \\
-    & \qquad \bforall{{\OLId{latin-ordinary}{i}} < \len{{\OLId{latin-ordinary}{s}}}}{({\OLId{latin-ordinary}{v}})_{\OLId{latin-ordinary}{i}} = ({\OLId{latin-ordinary}{s}})_{\OLId{latin-ordinary}{i}}} \land {} \\
-    & \qquad \bforall{{\OLId{latin-ordinary}{j}} < \len{{\OLId{latin-ordinary}{t}}}}{({\OLId{latin-ordinary}{v}})_{\len{{\OLId{latin-ordinary}{s}}}+{\OLId{latin-ordinary}{j}}} = ({\OLId{latin-ordinary}{t}})_{\OLId{latin-ordinary}{j}}})
+    & \qquad \bforall{{\OLId{latin-ordinary}{i}} < \len{{\OLId{latin-ordinary}{s}}}}{( ({\OLId{latin-ordinary}{v}})_{\OLId{latin-ordinary}{i}} = ({\OLId{latin-ordinary}{s}})_{\OLId{latin-ordinary}{i}}) \land {} \\
+      & \qquad \bforall{{\OLId{latin-ordinary}{j}} < \len{{\OLId{latin-ordinary}{t}}}}{( ({\OLId{latin-ordinary}{v}})_{\len{{\OLId{latin-ordinary}{s}}}+{\OLId{latin-ordinary}{j}}} = ({\OLId{latin-ordinary}{t}})_{\OLId{latin-ordinary}{j}})})}
 \end{align*}
-
-% تصحيح مصدر (C220-01): فُصل الشرطان الكليان لئلا يصير شرط t خاليًا عند خلو s.
 
 \begin{prob}
 أثبت وجود دالة عودية بدائية~$\fn{sconcat}({\OLId{latin-ordinary}{s}})$ تحقق
@@ -186,8 +174,7 @@ $({\OLId{latin-ordinary}{s}})_{\OLMathNumeral{0}}$، …،~$({\OLId{latin-ordina
 \begin{prop}
   \ollabel{prop:subseq}
   الدالة $\fn{subseq}({\OLId{latin-ordinary}{s}},{\OLId{latin-ordinary}{i}},{\OLId{latin-ordinary}{n}})$ التي تعيد المتتالية الجزئية من ${\OLId{latin-ordinary}{s}}$ ذات
-  الطول~${\OLId{latin-ordinary}{n}}$، ابتداء من العنصر ذي الرتبة ${\OLId{latin-ordinary}{i}}$ عندما يكون~${\OLId{latin-ordinary}{i}}+{\OLId{latin-ordinary}{n}}\leq\len{{\OLId{latin-ordinary}{s}}}$،
-  وتعيد~${\OLMathNumeral{0}}$ فيما عدا ذلك، عودية بدائية.
+  الطول~${\OLId{latin-ordinary}{n}}$، ابتداء من العنصر ذي الرتبة ${\OLId{latin-ordinary}{i}}$، عودية بدائية.
 \end{prop}
 
 \begin{proof}

@@ -24,11 +24,11 @@
 \end{defn}
 
 \begin{explain}
-قد بينا أن كل آلة يمكن تعديلها مع حفظ سلوكها ليكون لها توقف في حالة مخصوصة. فنزيد حالة جديدة~${\OLId{latin-ordinary}{h}}$، ونجعل $\delta({\OLId{latin-ordinary}{q}},\sigma)=\tuple{{\OLId{latin-ordinary}{h}},\sigma,\TMstay}$ لكل زوج $\tuple{{\OLId{latin-ordinary}{q}},\sigma}$ لا تعرف عنده الدالة الأصلية~$\delta$. وكذلك يمكن، وإن طال برهانه، تحويل كل آلة تورنغ~${\OLId{latin-looped}{M}}$ إلى آلة منضبطة~${\OLId{latin-looped}{M}}'$، تنتج الخرج نفسه متى كان لـ~${\OLId{latin-looped}{M}}$ خرج، ولا تقف إذا لم تقف~${\OLId{latin-looped}{M}}$. فإذا كانت الآلة تقف خارج الخانة~${\OLMathNumeral{1}}$ مثلًا، ألحقنا بها تعليمات ترد الرأس يسارًا حتى علامة الطرف، ثم يمينًا خانة واحدة، ثم توقفه. وأما الوفاء بالشروط الأخرى فنترك طريقه للنظر.
+قد بينا أن كل آلة يمكن تعديلها مع حفظ سلوكها ليكون لها توقف في حالة مخصوصة. فنزيد حالة جديدة~${\OLId{latin-ordinary}{h}}$، ونجعل $\delta({\OLId{latin-ordinary}{q}},\sigma)=\tuple{{\OLId{latin-ordinary}{h}},\sigma,{\OLId{latin-looped}{N}}}$ لكل زوج $\tuple{{\OLId{latin-ordinary}{q}},\sigma}$ لا تعرف عنده الدالة الأصلية~$\delta$. وكذلك يمكن، وإن طال برهانه، تحويل كل آلة تورنغ~${\OLId{latin-looped}{M}}$ إلى آلة منضبطة~${\OLId{latin-looped}{M}}'$، تقف على المدخلات نفسها وتنتج الخرج نفسه. فإذا كانت الآلة تقف خارج الخانة~${\OLMathNumeral{1}}$ مثلًا، ألحقنا بها تعليمات ترد الرأس يسارًا حتى علامة الطرف، ثم يمينًا خانة واحدة، ثم توقفه. وأما الوفاء بالشروط الأخرى فنترك طريقه للنظر.
 \end{explain}
 
 \begin{ex}
-    يبين \olref{fig:adder-disc} تعديل آلة الجمع في \olref[una]{ex:adder} حتى تصير منضبطة عند المدخلات العددية المحددة.
+    يبين \olref{fig:adder-disc} تعديل آلة الجمع في \olref[una]{ex:adder} حتى تصير منضبطة.
     \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -41,14 +41,14 @@
   \node[state]         (H) [left of=D] {${\OLId{latin-ordinary}{h}}$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
         (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
         edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
 \end{tikzpicture}
-\]\caption{الجمع بآلة منضبطة عند المدخلات العددية}
+\]\caption{الجمع بآلة منضبطة}
 \ollabel{fig:adder-disc}
 \end{figure}
 \end{ex}
@@ -62,8 +62,7 @@
 \end{prob}
 
 \begin{prob}\label{tur:mac:dis:prob:copier}
-أنشئ آلة منضبطة تحول الدخل $\TMstroke^{\OLId{latin-ordinary}{n}}$ إلى الخرج $\TMstroke^{\OLId{latin-ordinary}{n}}\concat\TMblank\concat\TMstroke^{\OLId{latin-ordinary}{n}}$ عندما يكون~${\OLId{latin-ordinary}{n}}>{\OLMathNumeral{0}}$،
-وإلى خرج خالٍ عندما يكون~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{0}}$.
+أنشئ آلة منضبطة تحول الدخل $\TMstroke^{\OLId{latin-ordinary}{n}}$ إلى الخرج $\TMstroke^{\OLId{latin-ordinary}{n}}\concat\TMblank\concat\TMstroke^{\OLId{latin-ordinary}{n}}$.
 \end{prob}
 
 \end{document}

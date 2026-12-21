@@ -17,7 +17,7 @@
 \emph{تهيئة} آلة تورنغ ${\OLId{latin-looped}{M}}=\tuple{{\OLId{latin-looped}{Q}},\Sigma,{\OLId{latin-ordinary}{q}}_{\OLMathNumeral{0}},\delta}$ ثلاثية $\tuple{{\OLId{latin-looped}{C}},{\OLId{latin-ordinary}{m}},{\OLId{latin-ordinary}{q}}}$ تستوفي:
 \begin{enumerate}
 \item ${\OLId{latin-looped}{C}} \in \Sigma^*$ سلسلة منتهية من رموز $\Sigma$؛
-\item ${\OLId{latin-ordinary}{m}} \in \Nat$ وأصغر من $\len{{\OLId{latin-looped}{C}}}$؛
+\item ${\OLId{latin-ordinary}{m}} \in \Nat$ وهو عدد $< \len{{\OLId{latin-looped}{C}}}$؛
 \item ${\OLId{latin-ordinary}{q}} \in {\OLId{latin-looped}{Q}}$.
 \end{enumerate}
 ومعنى~${\OLId{latin-looped}{C}}$ في التصوير محتوى الشريط، من أقصى خانة يسارًا إلى آخر خانة غير خالية أو بلغها الرأس من قبل. وأما ${\OLId{latin-ordinary}{m}}$ فرقم الخانة الممسوحة، إذ يبدأ الترقيم بـ${\OLMathNumeral{0}}$ لأقصى اليسار؛ وأما ${\OLId{latin-ordinary}{q}}$ فالحالة الراهنة.
@@ -30,12 +30,12 @@
 \begin{defn}[التهيئة الابتدائية]
 إذا شغلت ${\OLId{latin-looped}{M}}$ على الدخل ${\OLId{latin-looped}{I}} \in \Sigma^*$، فـ\emph{تهيئتها الابتدائية}
 \[
-\tuple{\TMendtape \frown {\OLId{latin-looped}{I}} \frown \TMblank, {\OLMathNumeral{1}}, {\OLId{latin-ordinary}{q}}_{\OLMathNumeral{0}}}.
+\tuple{\TMendtape \frown {\OLId{latin-looped}{I}}, {\OLMathNumeral{1}}, {\OLId{latin-ordinary}{q}}_{\OLMathNumeral{0}}}.
 \]
 \end{defn}
 
 \begin{explain}
-نستعمل~$\frown$ رمزًا لـ\emph{الوصل}. فسلسلة الدخل تتلو علامة الطرف من جهة اليمين بلا خانة فاصلة. ويضمن~$\TMblank$ الأخير وجود الخانة~${\OLMathNumeral{1}}$ ولو خلا الدخل.
+نستعمل~$\frown$ رمزًا لـ\emph{الوصل}. فسلسلة الدخل تتلو علامة الطرف من جهة اليمين بلا خانة فاصلة.
 \end{explain}
 
 \begin{defn}
@@ -57,7 +57,7 @@
 \end{defn}
 
 \begin{defn}\ollabel{defn:run-output}
-\emph{تشغيل ${\OLId{latin-looped}{M}}$ على الدخل~${\OLId{latin-looped}{I}}$} متتالية منتهية أو لا نهائية ${\OLId{latin-looped}{C}}_{\OLId{latin-ordinary}{i}}$ من تهيئات ${\OLId{latin-looped}{M}}$؛ أولها ${\OLId{latin-looped}{C}}_{\OLMathNumeral{0}}$ التهيئة الابتدائية لـ${\OLId{latin-looped}{M}}$ على~${\OLId{latin-looped}{I}}$، وكل ${\OLId{latin-looped}{C}}_{\OLId{latin-ordinary}{i}}$ تنتج ${\OLId{latin-looped}{C}}_{{\OLId{latin-ordinary}{i}}+{\OLMathNumeral{1}}}$ في خطوة واحدة متى وجدت ${\OLId{latin-looped}{C}}_{{\OLId{latin-ordinary}{i}}+{\OLMathNumeral{1}}}$. وإذا انتهت المتتالية، لم تنتج تهيئتها الأخيرة تهيئة أخرى في خطوة واحدة.
+\emph{تشغيل ${\OLId{latin-looped}{M}}$ على الدخل~${\OLId{latin-looped}{I}}$} متتالية ${\OLId{latin-looped}{C}}_{\OLId{latin-ordinary}{i}}$ من تهيئات ${\OLId{latin-looped}{M}}$؛ أولها ${\OLId{latin-looped}{C}}_{\OLMathNumeral{0}}$ التهيئة الابتدائية لـ${\OLId{latin-looped}{M}}$ على~${\OLId{latin-looped}{I}}$، وكل ${\OLId{latin-looped}{C}}_{\OLId{latin-ordinary}{i}}$ تنتج ${\OLId{latin-looped}{C}}_{{\OLId{latin-ordinary}{i}}+{\OLMathNumeral{1}}}$ في خطوة واحدة.
 
 وتكون ${\OLId{latin-looped}{M}}$ \emph{متوقفة على الدخل ${\OLId{latin-looped}{I}}$ بعد ${\OLId{latin-ordinary}{k}}$ خطوات} إذا انتهى تشغيلها إلى ${\OLId{latin-looped}{C}}_{\OLId{latin-ordinary}{k}}=\tuple{{\OLId{latin-looped}{C}},{\OLId{latin-ordinary}{m}},{\OLId{latin-ordinary}{q}}}$، وكان رمز الموضع ${\OLId{latin-ordinary}{m}}$ من~${\OLId{latin-looped}{C}}$ هو $\sigma$، ولم تكن $\delta({\OLId{latin-ordinary}{q}},\sigma)$ معرفة. وحينئذ \emph{خرج}~${\OLId{latin-looped}{M}}$ على~${\OLId{latin-looped}{I}}$ هو~${\OLId{latin-looped}{O}}$، حيث ${\OLId{latin-looped}{O}}$ سلسلة لا تنتهي بـ~$\TMblank$ وتحقق ${\OLId{latin-looped}{C}}=\TMendtape\concat {\OLId{latin-looped}{O}}\concat\TMblank^{\OLId{latin-ordinary}{j}}$ لبعض ${\OLId{latin-ordinary}{j}} \in \Nat$. ومعنى $\TMblank^{\OLId{latin-ordinary}{j}}$ سلسلة من ${\OLId{latin-ordinary}{j}}$ رموز كلها $\TMblank$.
 \end{defn}

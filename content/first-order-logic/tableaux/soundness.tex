@@ -30,8 +30,8 @@
 وجميع هذه الخصائص البرهانية مردّها إلى !!{tableau}s مغلقة
 تختلف صورها. فإثبات~(\OLClassicalDigits{1})--(\OLClassicalDigits{3}) يقتضي بيان خاصية دلالية مشتركة
 لل!!{tableau}s المغلقة. نعرّف أولًا إرضاء
-!!a{signed formula} في \iftag{FOL}{بنية}{تقييم}، ثم نثبت أن
-ال!!{tableau} متى أغلق امتنع أن ترضي \iftag{FOL}{بنية}{تقييم}
+!!a{signed formula} في بنية، ثم نثبت أن
+ال!!{tableau} متى أغلق امتنع أن ترضي بنية
 جميع افتراضاته. وعندئذ تتبع~(\OLClassicalDigits{1})--(\OLClassicalDigits{3}) هذه النتيجة.
 \end{explain}
 
@@ -65,11 +65,9 @@ ${\OLId{greek-variable}{Gamma}}$~\emph{قابلة للإرضاء} إذا وُج�
 فإن كل !!{tableau} مغلق يُبنى بإجراء القواعد على ال!!{tableau}
 المؤلّف من افتراضات في~${\OLId{greek-variable}{Gamma}}$ وحدها. فلو كانت~${\OLId{greek-variable}{Gamma}}$ قابلة
 للإرضاء، لكان كل !!{tableau} مبني لها قابلًا للإرضاء.
-لكن ال!!{tableau} المغلق لا يقبل الإرضاء؛ فلا
-\iftag{FOL}{بنية}{تقييم} ترضي~$\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$ معًا.
-\iftag{prvTrue}{ولا ترضي~$\sFmla{\False}{\ltrue}$.}{}
-\iftag{prvFalse}{ولا ترضي~$\sFmla{\True}{\lfalse}$.}{}
-فكل فرع مغلق غير قابل للإرضاء.
+لكن ال!!{tableau} المغلق واضح أنه لا يقبل الإرضاء؛ فكل فرع يحتوي على
+$\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$ معًا، ولا يمكن لبنية
+أن ترضي~$!A$ ولا ترضيها معًا.
 
 نفرض !!{tableau} قابلًا للإرضاء، أي !!a{tableau} له فرع قابل
 للإرضاء على الأقل. وإجراء القاعدة إما إلحاق !!{signed formula}s
@@ -79,7 +77,7 @@ ${\OLId{greek-variable}{Gamma}}$~\emph{قابلة للإرضاء} إذا وُج�
 للإرضاء.
 
 نسمّي~${\OLId{greek-variable}{Gamma}}$ مجموعة ال!!{signed formula}s على هذا الفرع،
-وفيما عدا~\Cut{}، نفرض أن~$\sFmla{{\OLId{latin-looped}{S}}}{!A} \in {\OLId{greek-variable}{Gamma}}$ هي ال!!{signed formula}
+ونفرض أن~$\sFmla{{\OLId{latin-looped}{S}}}{!A} \in {\OLId{greek-variable}{Gamma}}$ هي ال!!{signed formula}
 التي تناولتها القاعدة. إن لم تشعّب القاعدة الفرع، وجب إثبات
 قابلية إرضاء~${\OLId{greek-variable}{Gamma}}$ مع النتائج المضافة. وإن شعّبته،
 كفى أن يقبل الإرضاء أحد الفرعين الناشئين على الأقل.
@@ -123,7 +121,7 @@ ${\OLId{greek-variable}{Gamma}}$~\emph{قابلة للإرضاء} إذا وُج�
 
 \iftag{FOL}{%
 \item وإذا أجرينا~$\TRule{\True}{\lforall}$ على
-  $\sFmla{\True}{\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]} \in {\OLId{greek-variable}{Gamma}}$،
+  $\sFmla{\True}{\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]} \in {\OLId{greek-variable}{Gamma}}$،
   ألحقنا بالفرع !!{signed formula} هي~$\sFmla{\True}{!A({\OLId{latin-ordinary}{t}})}$.
   نفرض~$\Sat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}$؛ فمنه
   $\Sat{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]}$. وبمقتضى
@@ -132,17 +130,17 @@ ${\OLId{greek-variable}{Gamma}}$~\emph{قابلة للإرضاء} إذا وُج�
 
 
 \item وإذا أجرينا~$\TRule{\False}{\lforall}$ على
-  $\sFmla{\False}{\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]} \in {\OLId{greek-variable}{Gamma}}$،
+  $\sFmla{\False}{\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]} \in {\OLId{greek-variable}{Gamma}}$،
   ألحقنا !!{signed formula} هي~$\sFmla{\False}{!A({\OLId{latin-ordinary}{a}})}$، حيث~${\OLId{latin-ordinary}{a}}$
   !!a{constant} لم يرد في~${\OLId{greek-variable}{Gamma}}$. والمجموعة~${\OLId{greek-variable}{Gamma}}$ قابلة
   للإرضاء، فنأخذ~$\Struct{M}$ تحقق~$\Sat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}$، ومنه
-  $\Sat/{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]}$. ولإثبات قابلية إرضاء
+  $\Sat/{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]}$. ولإثبات قابلية إرضاء
   ${\OLId{greek-variable}{Gamma}} \cup \{\sFmla{\False}{!A({\OLId{latin-ordinary}{a}})}\}$ نبني بنية
   $\Struct{M'}$ على الوجه الآتي.
 
   تقضي \olref[syn][ass]{prop:sat-quant} بأن
-  $\Sat/{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]}$ يكافئ وجود~${\OLId{latin-ordinary}{s}}$ له
-  $\Sat/{{\OLId{latin-looped}{M}}}{!A({\OLId{latin-ordinary}{x}})}[{\OLId{latin-ordinary}{s}}]$. نأخذ~$\Struct{M'}$ موافقةً
+  $\Sat/{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]}$ يكافئ وجود~${\OLId{latin-ordinary}{s}}$ له
+  $\Sat/{{\OLId{latin-looped}{M}}}{!B({\OLId{latin-ordinary}{x}})}[{\OLId{latin-ordinary}{s}}]$. نأخذ~$\Struct{M'}$ موافقةً
   لـ~$\Struct{M}$ في كل شيء سوى~$\Assign{{\OLId{latin-ordinary}{a}}}{{\OLId{latin-looped}{M}}'} = {\OLId{latin-ordinary}{s}}({\OLId{latin-ordinary}{x}})$.
   وبمقتضى \olref[syn][ext]{cor:extensionality-sent}،
   لكل~$\sFmla{\True}{!C} \in {\OLId{greek-variable}{Gamma}}$ يكون~$\Sat{{\OLId{latin-looped}{M}}'}{!C}$،

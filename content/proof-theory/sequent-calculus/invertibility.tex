@@ -21,10 +21,9 @@
 \DisplayProof
 \]
 \emph{قابلة للعكس} في نظام ما متى كان ثبوت~$\Proves {\OLId{latin-looped}{S}}$ يستلزم
-$\Proves {\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ لكل~${\OLId{latin-ordinary}{i}}={\OLMathNumeral{1}}$، \dots،~${\OLId{latin-ordinary}{n}}$. فإن بقي الارتفاع محفوظًا،
-أي كان، لكل~${\OLId{latin-ordinary}{h}}$، ثبوت~$\Proves[{\OLId{latin-ordinary}{h}}] {\OLId{latin-looped}{S}}$ مستلزمًا لـ$\Proves[{\OLId{latin-ordinary}{h}}] {\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ لكل~${\OLId{latin-ordinary}{i}}={\OLMathNumeral{1}}$، \dots،~${\OLId{latin-ordinary}{n}}$،
-سميناها~\emph{قابلة للعكس مع حفظ~!!{height}}
-(أو~\emph{قابلة للعكس مع حفظ~!!{hp}}).
+$\Proves[{\OLId{latin-ordinary}{h}}_{\OLId{latin-ordinary}{i}}] {\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ لكل~${\OLId{latin-ordinary}{i}}={\OLMathNumeral{1}}$، \dots،~${\OLId{latin-ordinary}{n}}$. وتسمى
+\emph{قابلة للعكس مع حفظ~!!{height}} (أو~\emph{قابلة للعكس مع~!!{hp}}) في نظام
+إذا كان، كلما ثبت~$\Proves_{\OLId{latin-ordinary}{n}} {\OLId{latin-looped}{S}}$، ثبت~$\Proves[{\OLId{latin-ordinary}{n}}] {\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ لكل~${\OLId{latin-ordinary}{i}}={\OLMathNumeral{1}}$، \dots،~${\OLId{latin-ordinary}{n}}$.
 \end{defn}
 
 \begin{lem}\ollabel{lem:G3c-invert}
@@ -36,7 +35,7 @@ $\Proves {\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ لكل~${\OLId{lat
   {\OLId{greek-variable}{Delta}}$.
   \item \LeftR{\lnot}: إذا كان~$\Log{G3c} \Proves[{\OLId{latin-ordinary}{n}}] {\OLId{greek-variable}{Gamma}}, \lnot !A
   \Sequent {\OLId{greek-variable}{Delta}}$، فإن~$\Log{G3c} \Proves[{\OLId{latin-ordinary}{n}}] {\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},
-  !A$.
+  \formula{A}$.
   \item \RightR{\land}: إذا كان~$\Log{G3c} \Proves[{\OLId{latin-ordinary}{n}}] {\OLId{greek-variable}{Gamma}} \Sequent
   {\OLId{greek-variable}{Delta}}, !A \land !B$، فإن~$\Log{G3c} \Proves[{\OLId{latin-ordinary}{n}}] {\OLId{greek-variable}{Gamma}} \Sequent
   {\OLId{greek-variable}{Delta}}, !A$ و$\Log{G3c} \Proves[{\OLId{latin-ordinary}{n}}] {\OLId{greek-variable}{Gamma}} \Sequent
@@ -56,34 +55,32 @@ $\Proves {\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ لكل~${\OLId{lat
   {\OLId{greek-variable}{Delta}}, !B$.
   \item \LeftR{\lif}: إذا كان~$\Log{G3c} \Proves[{\OLId{latin-ordinary}{n}}] !A \lif !B, {\OLId{greek-variable}{Gamma}}
   \Sequent {\OLId{greek-variable}{Delta}}$، فإن~$\Log{G3c} \Proves[{\OLId{latin-ordinary}{n}}] {\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},
-  !A$ و$\Log{G3c} \Proves[{\OLId{latin-ordinary}{n}}] !B, {\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}$.
+  \formula{A}$ و$\Log{G3c} \Proves[{\OLId{latin-ordinary}{n}}] !B, {\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}$.
 \end{enumerate}
 \end{lem}
 
 \begin{proof}
 المطلوب في كل قاعدة~${\OLId{latin-looped}{R}}$ من~\Log{G3c} أن نستخرج، من كل~!!a{proof}~$\pi$
-لنتيجتها~${\OLId{latin-looped}{S}}$ بحسب القاعدة~${\OLId{latin-looped}{R}}$، !!{proof}s~$\pi_{\OLId{latin-ordinary}{i}}$ لمقدماتها~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$، مع
-$\pheight{\pi_{\OLId{latin-ordinary}{i}}}\leq\pheight{\pi}$. ونفصّل الحجة في القاعدة
+لنتيجتها~${\OLId{latin-looped}{S}}$ بحسب القاعدة~${\OLId{latin-looped}{R}}$، !!{proof}s~$\pi_{\OLId{latin-ordinary}{i}}$ لمقدمات~${\OLId{latin-looped}{R}}$ أي~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$، مع
+$\pheight{\pi_{\OLId{latin-ordinary}{i}}}\le\pheight{\pi}$. ونفصّل الحجة في القاعدة
 \LeftR{\land}. فليكن~$\pi$~!!a{proof} متتاليته النهائية
 $!A\land !B,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$؛ ونريد إنشاء~!!a{proof}~$\pi'$
-لـ$!A,!B,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ يحقق~$\pheight{\pi'}\leq
+لـ$!A,!B,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ يحقق~$\pheight{\pi'}\le
 \pheight{\pi}$. والسبيل إلى ذلك الاستقراء على~${\OLId{latin-ordinary}{n}}=\pheight{\pi}$.
 
-أما إذا كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{0}}$، فلا يعدو~$\pi$ بديهية واحدة أو تطبيقًا خالي المقدمات
-للقاعدة~$\LeftR{\lfalse}$. وبديهيات~\Log{G3c} على الصورة~$!C,{\OLId{greek-variable}{Gamma}}
+أما إذا كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{0}}$، فلا يعدو~$\pi$ بديهية واحدة: $!A\land !B,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$.
+وبديهيات~\Log{G3c} على الصورة~$!C,{\OLId{greek-variable}{Gamma}}
 \Sequent{\OLId{greek-variable}{Delta}},!C$، وشرطها أن تكون~$!C$ ذرية؛ فلا تكون إذن~$!C$ هي
 $!A\land !B$. فإن كانت~$!A\land !B,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ بديهية، كان
 بعض~$!C$ الذرية بوصفها~!!a{element} في كل من~${\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Delta}}$؛ ولذلك
 تكون~$!A,!B,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ بديهية كذلك، وهي~!!{proof}~$\pi'$
-ذو~!!{height}~${\OLMathNumeral{0}}$. وإن كان~$\pi$ تطبيقًا لـ$\LeftR{\lfalse}$، بقيت
-$\lfalse$ في السياق الأيسر بعد الإحلال المذكور، فكانت
-المتتالية المطلوبة نتيجة للقاعدة نفسها.
+ذو~!!{height}~${\OLMathNumeral{0}}$.
 
 وأما إذا كان~${\OLId{latin-ordinary}{n}}>{\OLMathNumeral{0}}$، فإن آخر البرهان استدلال. ونثبت الدعوى عند~${\OLId{latin-ordinary}{n}}$ بعد أن
-نفترضها لكل~!!{proof} ارتفاعه دون~${\OLId{latin-ordinary}{n}}$، مهما اختلف سياقه. ومعنى الفرض
+نفترضها لكل~!!{proof} ارتفاعه~$<{\OLId{latin-ordinary}{n}}$، مهما اختلف سياقه. ومعنى الفرض
 دقيقًا أنه لكل~${\OLId{latin-ordinary}{k}}<{\OLId{latin-ordinary}{n}}$ ولكل~$\Pi$ و$\Lambda$، متى وُجد لـ$!A\land
-!B,\Pi\Sequent\Lambda$~!!a{proof} ذو~!!{height}~${\OLId{latin-ordinary}{k}}$، وُجد~!!a{proof}
-ذو~!!{height} لا يتجاوز~${\OLId{latin-ordinary}{k}}$ لـ$!A,!B,\Pi\Sequent\Lambda$.
+\formula{B},\Pi\Sequent\Lambda$~!!a{proof} ذو~!!{height}~${\OLId{latin-ordinary}{k}}$، وُجد~!!a{proof}
+ذو~!!{height}~$\le {\OLId{latin-ordinary}{k}}$ لـ$!A,!B,\Pi\Sequent\Lambda$.
 
 والأمر على قسمين: إما أن تكون~$!A\land !B$ رئيسة في اليسار، وإما أن
 تكون من السياق. فإن كانت رئيسة، كان الاستدلال الأخير~\LeftR{\land}،
@@ -111,9 +108,9 @@ $!A\land !B$ من سياق الاستدلال الأخير. فنطبق فرض ا
 \DisplayProof
 \]
 فالرئيسة في اليسار هنا~$!C\lif !D$، وسياقه الأيسر~$!A\land
-!B,{\OLId{greek-variable}{Gamma}}'$؛ أي إن~${\OLId{greek-variable}{Gamma}}={\OLId{greek-variable}{Gamma}}',!C\lif !D$. ويفيد فرض الاستقراء
-!!{proof}s~$\pi_{\OLMathNumeral{1}}'$ و$\pi_{\OLMathNumeral{2}}'$ لـ$!A,!B,{\OLId{greek-variable}{Gamma}}'\Sequent{\OLId{greek-variable}{Delta}},!C$
-و$!A,!B,{\OLId{greek-variable}{Gamma}}',!D\Sequent{\OLId{greek-variable}{Delta}}$ على الترتيب. ونجعل خاتمتيهما مقدمتين
+\formula{B},{\OLId{greek-variable}{Gamma}}'$؛ أي إن~${\OLId{greek-variable}{Gamma}}={\OLId{greek-variable}{Gamma}}',!C\lif !D$. ويفيد فرض الاستقراء
+!!{proof}s~$\pi_{\OLMathNumeral{1}}'$ و$\pi_{\OLMathNumeral{2}}'$ لـ$!A\land !B,{\OLId{greek-variable}{Gamma}}'\Sequent{\OLId{greek-variable}{Delta}},!C$
+و$!A\land !B,{\OLId{greek-variable}{Gamma}}',!D\Sequent{\OLId{greek-variable}{Delta}}$ على الترتيب. ونجعل خاتمتيهما مقدمتين
 جديدتين للقاعدة~\LeftR{\lif}، فيتم لنا~$\pi'$:
 \[
 \AxiomC{}
@@ -164,7 +161,7 @@ $\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]$ رئيس�
 الـ!!{proof} الجزئي المباشر~$\pi_{\OLMathNumeral{1}}$، مع
 $\pheight{\pi_{\OLMathNumeral{1}}}<\pheight{\pi}$. ثم إن شرط المتغير المميز يضمن ألا يظهر
 ${\OLId{latin-ordinary}{a}}$ في~${\OLId{greek-variable}{Gamma}}$ أو~${\OLId{greek-variable}{Delta}}$ أو~$\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]$. ولنا أن نأخذ
-$\pi_{\OLMathNumeral{1}}$ منتظمًا ومتغيراته المميزة مغايرة لـ~${\OLId{latin-ordinary}{a}}$ و${\OLId{latin-ordinary}{c}}$؛ فيكون~$\Subst{\pi_{\OLMathNumeral{1}}}{{\OLId{latin-ordinary}{c}}}{{\OLId{latin-ordinary}{a}}}$، بموجب
+$\pi_{\OLMathNumeral{1}}$ منتظمًا؛ فيكون~$\Subst{\pi_{\OLMathNumeral{1}}}{{\OLId{latin-ordinary}{c}}}{{\OLId{latin-ordinary}{a}}}$، بموجب
 \olref[qua]{lem:subst-regular}، !!a{proof} من !!{height} نفسه
 لـ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A({\OLId{latin-ordinary}{c}})$.
 
@@ -187,7 +184,7 @@ $!B\land !C$ هي الرئيسة، وتكون خاتمة~!!{proof}~$\pi$ هكذ�
 ${\OLId{greek-variable}{Delta}}$؛ فلا تظهر، من باب أولى،
 في~${\OLId{greek-variable}{Delta}}',!B$ ولا في~${\OLId{greek-variable}{Delta}}',!C$. فيجري فرض الاستقراء على~$\pi_{\OLMathNumeral{1}}$
 و$\pi_{\OLMathNumeral{2}}$، ونحصل على~!!{proof}s~$\pi_{\OLMathNumeral{1}}'$ و$\pi_{\OLMathNumeral{2}}'$ مع
-$\pheight{\pi_{\OLMathNumeral{1}}'}\leq\pheight{\pi_{\OLMathNumeral{1}}}$ و$\pheight{\pi_{\OLMathNumeral{2}}'}\leq
+$\pheight{\pi_{\OLMathNumeral{1}}'}\le\pheight{\pi_{\OLMathNumeral{1}}}$ و$\pheight{\pi_{\OLMathNumeral{2}}'}\le
 \pheight{\pi_{\OLMathNumeral{2}}}$. وأما الـ!!{proof} المطلوب~$\pi'$ لـ${\OLId{greek-variable}{Gamma}}\Sequent
 {\OLId{greek-variable}{Delta}},!A({\OLId{latin-ordinary}{c}})$ فهو:
 \[
@@ -202,7 +199,7 @@ $\pheight{\pi_{\OLMathNumeral{1}}'}\leq\pheight{\pi_{\OLMathNumeral{1}}}$ و$\ph
 \DisplayProof
 \]
 ومعه~$\pheight{\pi'}=\max(\pheight{\pi_{\OLMathNumeral{1}}'},\pheight{\pi_{\OLMathNumeral{2}}'})+{\OLMathNumeral{1}}
-\leq\pheight{\pi}$.
+\le\pheight{\pi}$.
 \end{proof}
 
 لمّا كانت~\Olref{lem:G3c-invert} عمدةً في برهان مبرهنة حذف القطع، كان لها
@@ -218,16 +215,15 @@ $\pheight{\pi_{\OLMathNumeral{1}}'}\leq\pheight{\pi_{\OLMathNumeral{1}}}$ و$\ph
 $\pi$~!!a{proof} في~\Log{G3c} لإحدى المتتاليتين
 ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A,!A$ أو~$!A,!A,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$. والمطلوب
 \Log{G3c}-!!{proof}~$\pi'$، على الترتيب، لـ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A$
-أو~$!A,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$، بحيث~$\pheight{\pi'}\leq
+أو~$!A,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$، بحيث~$\pheight{\pi'}\le
 \pheight{\pi}$. ونستقرئ على~${\OLId{latin-ordinary}{n}}=\pheight{\pi}$.
 
-فإن كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{0}}$، كان~$\pi$ بديهية أو تطبيقًا بلا مقدمات لـ$\LeftR{\lfalse}$.
+فإن كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{0}}$، كان~$\pi$ بديهية.
 فإذا كانت~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A,!A$ بديهية لـ\Log{G3c}، كانت
 ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A$ بديهية أيضًا؛ إذ إما أن يوجد~$!C$ ذري
 بوصفه~!!a{element} في كل من~${\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Delta}}$، وإما أن تكون~$!A$ ذرية
 و!!a{element} في~${\OLId{greek-variable}{Gamma}}$. وكذلك الحكم إذا كانت خاتمة البرهان
-$!A,!A,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$. وإن كان~$\pi$ تطبيقًا لـ$\LeftR{\lfalse}$،
-ظلت~$\lfalse$ في الطرف الأيسر بعد التقلص، فنتج المطلوب بالقاعدة نفسها.
+$!A,!A,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$.
 
 وإن كان~${\OLId{latin-ordinary}{n}}>{\OLMathNumeral{0}}$، انتهى~$\pi$ بقاعدة~${\OLId{latin-looped}{R}}$. فإذا لم تكن~$!A$ رئيسة في هذا
 الاستدلال، أنشأنا~!!a{proof}~$\pi'$ كما صنعنا في برهان
@@ -235,7 +231,7 @@ $!A,!A,{\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$. و
 المباشرة لـ$\pi$، ثم نعيد القاعدة~${\OLId{latin-looped}{R}}$ على الـ!!{proof}s الناتجة. والفرض هنا عام؛
 فمتى وُجد~!!a{proof} من~!!{height}~${\OLId{latin-ordinary}{k}}<{\OLId{latin-ordinary}{n}}$ لإحدى المتتاليتين
 $\Pi\Sequent\Lambda,!D,!D$ أو~$!D,!D,\Pi\Sequent\Lambda$، وُجد
-!!a{proof} من~!!{height} لا يتجاوز~${\OLId{latin-ordinary}{k}}$ لـ$\Pi\Sequent\Lambda,!D$
+!!a{proof} من~!!{height}~$\le {\OLId{latin-ordinary}{k}}$ لـ$\Pi\Sequent\Lambda,!D$
 أو~$!D,\Pi\Sequent\Lambda$ على الترتيب. فهو جار وإن خالفت السياقات أو
 !!{formula} المتقلصة~${\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Delta}}$ و$!A$.
 
@@ -253,8 +249,8 @@ $\Pi\Sequent\Lambda,!D,!D$ أو~$!D,!D,\Pi\Sequent\Lambda$، وُجد
 \]
 حيث~${\OLId{greek-variable}{Delta}}={\OLId{greek-variable}{Delta}}',!B\land !C$. وعندئذ يفيد فرض الاستقراء~!!{proof}s
 $\pi_{\OLMathNumeral{1}}'$ و$\pi_{\OLMathNumeral{2}}'$ لـ${\OLId{greek-variable}{Gamma}}\fCenter{\OLId{greek-variable}{Delta}}',!B,!A$ و${\OLId{greek-variable}{Gamma}}\fCenter
-{\OLId{greek-variable}{Delta}}',!C,!A$ على الترتيب، مع~$\pheight{\pi_{\OLMathNumeral{1}}'}\leq
-\pheight{\pi_{\OLMathNumeral{1}}}$ و$\pheight{\pi_{\OLMathNumeral{2}}'}\leq\pheight{\pi_{\OLMathNumeral{2}}}$. فيكون
+{\OLId{greek-variable}{Delta}}',!C,!A$ على الترتيب، مع~$\pheight{\pi_{\OLMathNumeral{1}}'}\le
+\pheight{\pi_{\OLMathNumeral{1}}}$ و$\pheight{\pi_{\OLMathNumeral{2}}'}\le\pheight{\pi_{\OLMathNumeral{2}}}$. فيكون
 الـ!!{proof}~$\pi'$:
 \[
 \AxiomC{}
@@ -288,13 +284,13 @@ $\pi_{\OLMathNumeral{1}}'$ و$\pi_{\OLMathNumeral{2}}'$ لـ${\OLId{greek-variab
 لـ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!B,!B$؛ وهي تعطينا أيضًا~!!a{proof} لـ${\OLId{greek-variable}{Gamma}}
 \Sequent{\OLId{greek-variable}{Delta}},!C,!B$ لا حاجة لنا به. وبالمثل، يخرج من تطبيق
 \olref{lem:G3c-invert} على~$\pi_{\OLMathNumeral{2}}$~!!a{proof}~$\pi_{\OLMathNumeral{2}}'$ لـ${\OLId{greek-variable}{Gamma}}
-\Sequent{\OLId{greek-variable}{Delta}},!C,!C$. وإذ كان عكس~$\RightR{\land}$ حافظًا لـ!!{height}، فإن
-$\pheight{\pi_{\OLMathNumeral{1}}'}\leq\pheight{\pi_{\OLMathNumeral{1}}}<\pheight{\pi}$ و
-$\pheight{\pi_{\OLMathNumeral{2}}'}\leq\pheight{\pi_{\OLMathNumeral{2}}}<\pheight{\pi}$. ومن ثم يجري فرض
+\Sequent{\OLId{greek-variable}{Delta}},!C,!C$. وإذ كان عكس~\RightR{\land} حافظًا لـ!!{height}، فإن
+$\pheight{\pi_{\OLMathNumeral{1}}'}\le\pheight{\pi_{\OLMathNumeral{1}}}<\pheight{\pi}$ و
+$\pheight{\pi_{\OLMathNumeral{2}}'}\le\pheight{\pi_{\OLMathNumeral{2}}}<\pheight{\pi}$. ومن ثم يجري فرض
 الاستقراء على~$\pi_{\OLMathNumeral{1}}'$ و$\pi_{\OLMathNumeral{2}}'$، فتوجد~!!{proof}s~$\pi_{\OLMathNumeral{1}}''$ و$\pi_{\OLMathNumeral{2}}''$
 لـ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!B$ و${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!C$، على الترتيب،
-مع~$\pheight{\pi_{\OLMathNumeral{1}}''}\leq\pheight{\pi_{\OLMathNumeral{1}}'}\leq\pheight{\pi_{\OLMathNumeral{1}}}$ و
-$\pheight{\pi_{\OLMathNumeral{2}}''}\leq\pheight{\pi_{\OLMathNumeral{2}}'}\leq\pheight{\pi_{\OLMathNumeral{2}}}$. وعند ذلك
+مع~$\pheight{\pi_{\OLMathNumeral{1}}''}\le\pheight{\pi_{\OLMathNumeral{1}}'}\le\pheight{\pi_{\OLMathNumeral{1}}}$ و
+$\pheight{\pi_{\OLMathNumeral{2}}''}\le\pheight{\pi_{\OLMathNumeral{2}}'}\le\pheight{\pi_{\OLMathNumeral{2}}}$. وعند ذلك
 يكون~!!{proof}~$\pi'$:
 \[
 \AxiomC{}
@@ -307,7 +303,7 @@ $\pheight{\pi_{\OLMathNumeral{2}}''}\leq\pheight{\pi_{\OLMathNumeral{2}}'}\leq\p
 \BinaryInf${\OLId{greek-variable}{Gamma}} \fCenter {\OLId{greek-variable}{Delta}}, !B \land !C$
 \DisplayProof
 \]
-مع~$\pheight{\pi'}\leq\pheight{\pi}$.
+مع~$\pheight{\pi'}\le\pheight{\pi}$.
 
 وتحتاج قواعد الكم، حين تكون~!!{formula} رئيسة، إلى تفصيل خاص.
 
@@ -322,13 +318,13 @@ $\pheight{\pi_{\OLMathNumeral{2}}''}\leq\pheight{\pi_{\OLMathNumeral{2}}'}\leq\p
 \DisplayProof
 \]
 وبحسب~\olref{lem:invert-quant} يوجد~!!a{proof}~$\pi_{\OLMathNumeral{1}}'$ من~!!{height}
-لا يتجاوز~$\pheight{\pi_{\OLMathNumeral{1}}}$ لـ${\OLId{greek-variable}{Gamma}}\fCenter{\OLId{greek-variable}{Delta}},!B({\OLId{latin-ordinary}{c}}),!B({\OLId{latin-ordinary}{a}})$ لكل~${\OLId{latin-ordinary}{c}}$
+$\le \pheight{\pi_{\OLMathNumeral{1}}}$ لـ${\OLId{greek-variable}{Gamma}}\fCenter{\OLId{greek-variable}{Delta}},!B({\OLId{latin-ordinary}{c}}),!B({\OLId{latin-ordinary}{a}})$ لكل~${\OLId{latin-ordinary}{c}}$
 لا تظهر في~${\OLId{greek-variable}{Gamma}}\fCenter{\OLId{greek-variable}{Delta}},\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})],!B({\OLId{latin-ordinary}{a}})$. ونأخذ
-$\pi_{\OLMathNumeral{1}}'$ منتظمًا وليس له متغير مميز يساوي~${\OLId{latin-ordinary}{a}}$ أو~${\OLId{latin-ordinary}{c}}$؛ فيكون الـ!!{proof}~$\Subst{\pi_{\OLMathNumeral{1}}'}{{\OLId{latin-ordinary}{a}}}{{\OLId{latin-ordinary}{c}}}$، بموجب
+$\pi_{\OLMathNumeral{1}}'$ منتظمًا؛ فيكون الـ!!{proof}~$\Subst{\pi_{\OLMathNumeral{1}}'}{{\OLId{latin-ordinary}{a}}}{{\OLId{latin-ordinary}{c}}}$، بموجب
 \olref[qua]{lem:subst-regular}، !!a{proof} لـ${\OLId{greek-variable}{Gamma}}\fCenter{\OLId{greek-variable}{Delta}},!B({\OLId{latin-ordinary}{a}}),
-!B({\OLId{latin-ordinary}{a}})$، ومن~!!{height} لا يتجاوز~$\pheight{\pi_{\OLMathNumeral{1}}}$ كذلك. ثم يمدنا فرض
+\formula{B}({\OLId{latin-ordinary}{a}})$، ومن~!!{height}~$\le \pheight{\pi_{\OLMathNumeral{1}}}$ كذلك. ثم يمدنا فرض
 الاستقراء بـ!!a{proof}~$\pi_{\OLMathNumeral{1}}''$ لـ${\OLId{greek-variable}{Gamma}}\fCenter{\OLId{greek-variable}{Delta}},!B({\OLId{latin-ordinary}{a}})$؛ فإذا
-طبقنا~$\RightR{\lforall}$ تم لنا~$\pi'$:
+طبقنا~\RightR{\lforall} تم لنا~$\pi'$:
 \[
 \AxiomC{}
 \RightLabel{$\pi_{\OLMathNumeral{1}}''$}
@@ -337,7 +333,7 @@ $\pi_{\OLMathNumeral{1}}'$ منتظمًا وليس له متغير مميز يس
 \UnaryInf${\OLId{greek-variable}{Gamma}} \fCenter {\OLId{greek-variable}{Delta}}, \lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$
 \DisplayProof
 \]
-مع~$\pheight{\pi'}\leq\pheight{\pi}$.
+مع~$\pheight{\pi'}\le\pheight{\pi}$.
 
 وأما إن كانت~$!A\ident\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$ هي الرئيسة في اليمين، كانت
 صورة~$\pi$:
@@ -360,7 +356,7 @@ $\pi_{\OLMathNumeral{1}}'$ منتظمًا وليس له متغير مميز يس
 \UnaryInf${\OLId{greek-variable}{Gamma}} \fCenter {\OLId{greek-variable}{Delta}}, \lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$
 \DisplayProof
 \]
-مع~$\pheight{\pi'}\leq\pheight{\pi}$.
+مع~$\pheight{\pi'}\le\pheight{\pi}$.
 \end{proof}
 
 \begin{prob}

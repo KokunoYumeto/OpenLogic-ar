@@ -18,10 +18,6 @@
 !!a{proof} لمتتالية معلومة، أو لـ~!!{formula} من فروض معلومة، فمسألة
 أخرى، وهي في الغالب أشق. وتسمى مسألة \emph{البحث عن البرهان}.
 
-للبحث عن البرهان، وسّع~$\ltrue$ إلى~$\lnot\lfalse$، و$!A\liff!B$
-إلى~$(!A\lif!B)\land(!B\lif!A)$، عوديًا قبل تطبيق الخوارزمية أو مقاييس
-تعقيدها. وتحفظ هذه التوسعات الصدق، فتُكذّب النماذج المضادة المدخل الأصلي أيضًا.
-
 وللبحث سبيل بالغ السذاجة. فـ!!{formula}s متتاليات رموز من أبجدية منتهية،
 ومن ثم تقبل العد؛ وكذلك المتتاليات وأشجار المتتاليات أو~!!{formula}s،
 إذ تمثل هي أيضًا بمتتاليات من~!!{formula}s، وربما زيدت أقواس تدل على
@@ -53,13 +49,13 @@ ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},!A$ و
 ${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},!B$. أما إذا كان نظامك~\Log{G1c}، فإن وجود
 الانقباض يعقّد الأمر لأنه يمنحك خيارات أكثر: يمكنك كذلك تطبيق
 \RightR{\Contraction} إلى الخلف وتوليد المقدمة
-${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},!A\land !B,!A\land !B$، ثم المقدمة ذات النسخ
-الثلاث، وعلى هذا. ويزداد الأمر سوءًا في~\Log{G2c}. فتطبيق~\RightR{\land} إلى
-الخلف يقتضي كذلك تخمين~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}},{\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$ بحيث
-${\OLId{greek-variable}{Gamma}}={\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}\cup{\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$، وتخمين~${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{1}},{\OLId{greek-variable}{Delta}}_{\OLMathNumeral{2}}$ بحيث
+${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}},!A\land !B,!A\land !B$، ثم المقدمة
+${\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}, !A \land !B, !A \land !B, !A \land !B$، وعلى هذا. ويزداد الأمر سوءًا في~\Log{G2c}. فتطبيق~\RightR{\land} إلى
+الخلف يقتضي كذلك تخمين~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$ بحيث
+${\OLId{greek-variable}{Gamma}}={\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}\cup{\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$، وتخمين~${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{1}}$ و${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{2}}$ بحيث
 ${\OLId{greek-variable}{Delta}}={\OLId{greek-variable}{Delta}}_{\OLMathNumeral{1}}\cup{\OLId{greek-variable}{Delta}}_{\OLMathNumeral{2}}$، ثم تجربة المقدمتين
 ${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}\Sequent{\OLId{greek-variable}{Delta}}_{\OLMathNumeral{1}},!A$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}\Sequent{\OLId{greek-variable}{Delta}}_{\OLMathNumeral{2}},!B$. وقد يقودك
-تخمين خاطئ إلى طريق مسدود لاحقًا، فتضطر إلى الرجوع للبداية واختيار سياقات
+تخمين خاطئ إلى طريق مسدود لاحقًا، فتضطر إلى الرجوع للبداية واختيار~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$ و${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{1}}$ و${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{2}}$
 مختلفة. وإذا كانت~!!{formula} هي~$!A\lor !B$، فعليك اختيار إحدى صورتي
 \RightR{\lor}، فتنتج إحدى المقدمتين
 ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A$ أو~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!B$. ويضطرك الاختيار
@@ -79,8 +75,7 @@ ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A$ أو~$
 من خوارزمية البحث أن تكون فعالة مقتصدة في الجهد.
 
 وعمدة إثبات الضمان أن نستخرج من كيفية الإخفاق دليلًا على امتناع
-!!a{proof} للمتتالية، وذلك بإثبات عدم صلاحها. ونقتصر في هذا الفصل على
-متتاليات منتهية من جمل منطق الرتبة الأولى الخالية من الهوية. وتكون المتتالية~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ صالحة إذا جعل كل
+!!a{proof} للمتتالية، وذلك بإثبات عدم صلاحها. وفي منطق الرتبة الأولى الكلاسيكي، تكون المتتالية~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ صالحة إذا جعل كل
 !!{structure}~!!{formula} واحدة على الأقل من~${\OLId{greek-variable}{Gamma}}$ كاذبة، أو جعل
 !!{formula} واحدة على الأقل من~${\OLId{greek-variable}{Delta}}$ صادقة. والنسق~\Log{G3c}
 \emph{سليم}، أي لا~!!{prove}s إلا متتاليات صالحة. وهذا يبرهن بالاستقراء
@@ -90,6 +85,6 @@ ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}},!A$ أو~$
 !!{formula}s~${\OLId{greek-variable}{Gamma}}$ فيه صادقة وجميع~!!{formula}s~${\OLId{greek-variable}{Delta}}$ كاذبة.
 وبذلك يثبت أيضًا أن~\Log{G3c} \emph{كامل}: فإذا كانت
 ${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ صالحة، وجد لها~!!{proof} في~\Log{G3c}. ولما كان
-كل بحث فاشل شاهدًا على عدم الصلاح، وجب أن ينجح البحث عن كل متتالية صالحة.
+كل بحث فاشل شاهدًا على أن~${\OLId{greek-variable}{Gamma}}\Sequent{\OLId{greek-variable}{Delta}}$ غير صالحة، وجب أن ينجح البحث عن كل متتالية صالحة.
 
 \end{document}

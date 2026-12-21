@@ -12,13 +12,13 @@
 
 القطع في~\Log{N1i} هو المقطع الذي ينتهي بالمقدمة الكبرى لقاعدة
 !!a{elimination}. ومن عمل برهان التطبيع تقصير القطوع القصوى، لينقص بذلك
-طول القطع في~!!{proof}. وإذا زاد طول القطع على~${\OLMathNumeral{1}}$ تعددت صور نهايته؛
+طول القطع في~!!{proof}. وإذا كان طول القطع~$>{\OLMathNumeral{1}}$ تعددت صور نهايته؛
 وذلك بحسب كون آخر ظهور لـ~!!{formula}~$!A$ فيه نتيجة لـ
 (\Elim{\lor} أو~\Elim{\lexists})، وبحسب استدلال~!!{elimination} الذي
 تكون تلك الصيغة مقدمته الكبرى.
 
 فإذا كان الاستدلالان، مثلًا،~\Elim{\lor} و\Elim{\land}، وكانت
-$!A \ident !B \land !C$، وكان~!!{proof} الجزئي~$\delta_{\OLMathNumeral{1}}$ منتهيًا هكذا:
+$!A \ident !B \lor !C$، وكان~!!{proof} الجزئي~$\delta_{\OLMathNumeral{1}}$ منتهيًا هكذا:
 \[
 \AxiomC{}
 \RightLabel{$\delta_{\OLMathNumeral{2}}$}
@@ -61,21 +61,20 @@ $!A_{{\OLId{latin-ordinary}{n}}-{\OLMathNumeral{1}}}$ فهو إحدى المقد
 \]
 فالقطوع التي كانت نهايتها مقدمة~\Elim{\land} تحت~\Elim{\lor} صارت
 نهايتها مقدمة أحد استدلالي~\Elim{\land} الواقعين فوق المقدمتين الصغريين
-لـ~\Elim{\lor}؛ أي إن كل مقطع مقابل قد قصر بمقدار~${\OLMathNumeral{1}}$. وقد يكف المقطع عن أن يكون
-قطعًا إذا صار فرضًا منفردًا.
+لـ~\Elim{\lor}؛ أي إن طول كل منها قد نقص بمقدار~${\OLMathNumeral{1}}$.
 
 ثم إن كل قطع واقع كله في~$\delta_{\OLMathNumeral{2}}$ أو~$\delta_{\OLMathNumeral{3}}$ أو~$\delta_{\OLMathNumeral{4}}$، أو
 واقع كله خارج~$\delta_{\OLMathNumeral{1}}$ وداخل~$\delta$، باق على حاله: يشتمل على
 !!{formula}s نفسها ويمر بالاستدلالات نفسها؛ فرتبته وطوله هما رتبة القطع
-المقابل في~$\delta$ وطوله. فلا تزيد رتبة القطع. وإذا كان القطع المحوّل أقصى، فإما أن تنقص رتبة
-القطع، وإما أن تبقى كما هي وينقص طول القطع.
+المقابل في~$\delta$ وطوله. فلا تزيد رتبة القطع في~!!{proof} الجديد، ويكون
+طول القطع في~!!{proof} الجديد أقل منه في~!!{proof} القديم.
 
 \begin{prob}
-بعد تحويل تبديل يقصر مقطع واحد على الأقل بمقدار~${\OLMathNumeral{1}}$، وقد يكف عن أن يكون
-قطعًا. لنفرض أننا نبدل~\Elim{\land} عبر~\Elim{\lor} على قطع أقصى، وأن
-رتبة القطع تبقى كما هي. عندئذ يقصر مقطعان أقصيان على الأقل أو يزولان،
-فينقص طول القطع بمقدار~${\OLMathNumeral{2}}$ على الأقل. فهل ينقص بأكثر من~${\OLMathNumeral{2}}$ في هذه
-الحالة؟ وهل يمكن بدلًا من ذلك أن تنقص \emph{رتبة} القطع بهذا التبديل؟
+بعد تحويل تبديل ينقص طول قطع واحد على الأقل بمقدار~${\OLMathNumeral{1}}$. وإذا بدلنا
+\Elim{\land} عبر~\Elim{\lor}، كان ثمة في الحقيقة مقطعا قطع ينقص
+طولاهما، فينقص طول القطع في~!!{proof} في هذه الحالة بمقدار~${\OLMathNumeral{2}}$ على
+الأقل. فهل يمكن أن ينقص طول القطع في~!!a{proof} بأكثر من~${\OLMathNumeral{2}}$ بتبديل
+واحد من هذا القبيل؟ وهل يمكن أن تنقص \emph{رتبة} القطع؟
 \end{prob}
 
 ونسمي نقل~!!a{elimination} إلى ما فوق قاعدة~\Elim{\lor} أو
@@ -215,9 +214,9 @@ $!A_{{\OLId{latin-ordinary}{n}}-{\OLMathNumeral{1}}}$ فهو إحدى المقد
 \AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
 \shortDeduce
 \DeduceC{$!B \land !C$}
-\DischargeRule{\Elim{\lor}}{x\,y}
+\DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}}
 \TrinaryInfC{$!B \land !C$}
-\RightLabel{\Elim{\land}[1]}
+\RightLabel{\Elim{\land}[{\OLMathNumeral{1}}]}
 \UnaryInfC{$!B$}
 \DisplayProof
 $\longrightarrow$\\[6ex]
@@ -225,14 +224,14 @@ $\longrightarrow$\\[6ex]
 \AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
 \shortDeduce
 \DeduceC{$!B \land !C$}
-\RightLabel{\Elim{\land}[1]}
+\RightLabel{\Elim{\land}[{\OLMathNumeral{1}}]}
 \UnaryInfC{$!B$}
 \AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
 \shortDeduce
 \DeduceC{$!B \land !C$}
-\RightLabel{\Elim{\land}[1]}
+\RightLabel{\Elim{\land}[{\OLMathNumeral{1}}]}
 \UnaryInfC{$!B$}
-\DischargeRule{\Elim{\lor}}{x\,y}
+\DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}}
 \TrinaryInfC{$!B$}
 \DisplayProof
 \\[10ex]
@@ -243,7 +242,7 @@ $\longrightarrow$\\[6ex]
 \AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
 \shortDeduce
 \DeduceC{$!B \lif !C$}
-\DischargeRule{\Elim{\lor}}{x\,y}
+\DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}}
 \TrinaryInfC{$!B \lif !C$}
 \AxiomC{$!B$}
 \RightLabel{\Elim{\lif}}
@@ -291,7 +290,7 @@ $\longrightarrow$\\[6ex]
 \DeduceC{$\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
 \RightLabel{\Elim{\lforall}}
 \UnaryInfC{$!B({\OLId{latin-ordinary}{t}})$}
-\DischargeRule{\Elim{\lor}}{x\,y}
+\DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}}
 \TrinaryInfC{$!B({\OLId{latin-ordinary}{t}})$}
 \DisplayProof
 \\
@@ -306,8 +305,8 @@ $\longrightarrow$\\[6ex]
 \end{prob}
 
 \begin{prob}
-اكتب تحويلات التبديل لـ~\Elim{\lexists} متبوعةً بـ~\Elim{\lexists}.
-واشرح لماذا لا يُنتهك شرط المتغير الذاتي في هذه الحالة.
+اكتب تحويلات التبديل لـ~\Elim{\lexists} متبوعةً بـ~\Elim{\exists}.
+واشرح لماذا لا يُنتهك شرط المتغير الذاتي في الأخيرة.
 \end{prob}
 
 ويبقى أن نتحقق من بقاء شرط المتغير الذاتي بعد تحويل التبديل. فلننظر في:
@@ -330,10 +329,7 @@ $\longrightarrow$\\[6ex]
 \BinaryInfC{$!C$}
 \DisplayProof
 \]
-وقبل هذا النقل نعيد تسمية علامات الفروض المبرأة بحيث تختلف عن جميع
-العلامات المفتوحة التي ستنقل إلى نطاقها. وقبل أن نستبدل بهذا البرهان نأخذ من~$\delta_{\OLMathNumeral{5}}$ نسختين، ونعيد تسمية
-المتغيرات الذاتية ووسوم التفريغ فيهما اتقاء الأسر، حتى يكون الزوجان
-$({\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{D}},{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{D}})$ و$({\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{E}},{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{E}})$ حديثين ومتميزين زوجيًا. ثم نقيم مكانه ما يأتي:
+فإذا استبدلنا به ما يأتي:
 \[
 \AxiomC{}
 \RightLabel{$\delta_{\OLMathNumeral{2}}$}
@@ -341,54 +337,39 @@ $({\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{D}},{\OLId{latin-ordinary}{z}}
 \AxiomC{$\Discharge{!D}{{\OLId{latin-ordinary}{x}}}$}
 \RightLabel{$\delta_{\OLMathNumeral{3}}$}
 \DeduceC{$\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
-\AxiomC{$\Discharge{!B({\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{D}})}{{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{D}}}$}
-\RightLabel{$\delta_{\OLMathNumeral{5}}^{({\OLId{latin-looped}{D}})}$}
+\AxiomC{$\Discharge{!B({\OLId{latin-ordinary}{c}})}{{\OLId{latin-ordinary}{z}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{5}}$}
 \DeduceC{$!C$}
-\DischargeRule{\Elim{\lexists}}{{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{D}}}
+\DischargeRule{\Elim{\lexists}}{{\OLId{latin-ordinary}{z}}}
 \BinaryInfC{$!C$}
 \AxiomC{$\Discharge{!E}{{\OLId{latin-ordinary}{y}}}$}
 \RightLabel{$\delta_{\OLMathNumeral{4}}$}
 \DeduceC{$\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]$}
-\AxiomC{$\Discharge{!B({\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{E}})}{{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{E}}}$}
-\RightLabel{$\delta_{\OLMathNumeral{5}}^{({\OLId{latin-looped}{E}})}$}
+\AxiomC{$\Discharge{!B({\OLId{latin-ordinary}{c}})}{{\OLId{latin-ordinary}{z}}}$}
+\RightLabel{$\delta_{\OLMathNumeral{5}}$}
 \DeduceC{$!C$}
-\DischargeRule{\Elim{\lexists}}{{\OLId{latin-ordinary}{z}}_{\OLId{latin-looped}{E}}}
+\DischargeRule{\Elim{\lexists}}{{\OLId{latin-ordinary}{z}}}
 \BinaryInfC{$!C$}
 \DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}}
 \TrinaryInfC{$!C$}
 \DisplayProof
 \]
-هنا~$\delta_{\OLMathNumeral{5}}^{({\OLId{latin-looped}{D}})}$ و$\delta_{\OLMathNumeral{5}}^{({\OLId{latin-looped}{E}})}$ نسختان جُددتا على نحو مستقل؛
-استبدل~${\OLId{latin-ordinary}{c}}$ بالثابتين الجديدين المتمايزين~${\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{D}},{\OLId{latin-ordinary}{c}}_{\OLId{latin-looped}{E}}$، وأعد تسمية جميع
-علامات الفروض المبرأة الداخلية والمتغيرات الذاتية على نحو متسق، مع
-حفظ علامات الفروض المفتوحة.
-وقد يخشى أن يظهر المتغير الذاتي~${\OLId{latin-ordinary}{c}}$، مثلًا، في~$!D$. والفرض~$!D$ مفرغ
-فوق~\Elim{\lexists} الأصلي، فلا يقع في~!!{proof} الأصلي فرضًا مفتوحًا
-فوق المقدمة الكبرى لاستدلال~\Elim{\lexists}، ومن ثم يصح شرط المتغير
+فقد يخشى أن يظهر المتغير الذاتي~${\OLId{latin-ordinary}{c}}$، مثلًا، في~$!D$. والفرض~$!D$ مفرغ
+فوق~$\Elim{\lexists}$ الأصلي، فلا يقع في~!!{proof} الأصلي فرضًا مفتوحًا
+فوق المقدمة الكبرى لاستدلال~\Elim{\exists}، ومن ثم يصح شرط المتغير
 الذاتي هناك. وأما في~!!{proof} الجديد فلا يفرغ~$!D$ إلا بعد استدلالي
 \Elim{\lexists}، فيلوح أن الشرط قد اختل. غير أنا نفرض انتظام~!!{proof}s:
 فكل متغير ذاتي مختص باستدلال واحد، ولا يظهر في~!!{proof} إلا فوق المقدمة
 الصغرى لـ~\Elim{\lexists}. وعلى الخصوص لا يظهر~${\OLId{latin-ordinary}{c}}$ في~$\delta_{\OLMathNumeral{3}}$ ولا
-$\delta_{\OLMathNumeral{4}}$؛ ثم إن إعادة التسمية بالمتغيرات الحديثة تمنع الأسر بين
-النسختين.
+$\delta_{\OLMathNumeral{4}}$.
 
-في~!!{proof} الجديد نسختان من~$\delta_{\OLMathNumeral{5}}$. فإذا بدأ قطع أقصى في ذلك
-البرهان الجزئي، وإن انتهى تحته، فقد يمنع النسخ نقصان طول القطع. ولذلك
-نختار القطوع بحسب وروداتها الأولى، لا بحسب نهاياتها وحدها.
-
-نرتب ورودات الصيغ بترتيب المرور اللاحق الآتي لشجرة البرهان: نزور كل
-!!{proof} جزئي مباشر قبل نتيجته؛ وعند استدلال~!!{elimination} نزور
-براهين المقدمات الصغرى كلها قبل برهان المقدمة الكبرى؛ ونتبع ترتيبًا
-ثابتًا لسائر المقدمات. ونختار من القطوع القصوى ما يكون وروده الأول
-أسبق الورودات في هذا الترتيب.
-
-كل برهان جزئي جانبي يُنسخ في التبديل يُزار قبل الورود الأول
-المختار. فلا يحتوي ورودًا أول لقطع أقصى، حتى إن امتد ذلك القطع إلى خارج
-البرهان الجزئي. وتقصر المقاطع المختارة أو تزول. وأي مقطع جديد يمر بنتيجة
-الحذف المنقول إما أن تكون رتبته أدنى (لأنه مكوّن للصيغة المحذوفة أو مثال
-تعويض في متنها المكمم)، وإما أن يبدأ، في حالتي~\Elim{\lor} و\Elim{\lexists}،
-في برهان جزئي منسوخ لمقدمة صغرى، فلا تكون رتبته قصوى. فتنقص رتبة القطع،
-أو تبقى كما هي وينقص طول القطع. وسنستعمل ترتيب الاختيار نفسه لتحويلات
-الاختزال.
+ويبين هذا المثال شيئًا آخر: لاحظ أن في~!!{proof} الجديد نسختين
+من~$\delta_{\OLMathNumeral{5}}$. ومعنى ذلك أنه إذا احتوى~$\delta_{\OLMathNumeral{5}}$ على قطع أقصى،
+فإننا \emph{لم} ننقِص طول القطع! ولذلك لا بد أن نحرص على ألا نُعمل
+تحويل تبديل إلا متى علمنا ألا قطع أقصى في~$\delta_{\OLMathNumeral{5}}$. ونضمن ذلك
+بأن نختار دائمًا قطعًا أقصى \emph{علويًا}، أي قطعًا أقصى بحيث لا
+يحتوي~!!{proof} الجزئي (في هذه الحالة~$\delta_{\OLMathNumeral{1}}$) على قطع أقصى ينتهي فوق
+آخر استدلال في~!!{proof} الجزئي. وهذا يستبعد إمكان وجود قطوع قصوى أخرى
+في~$\delta_{\OLMathNumeral{5}}$ (أو في~$\delta_{\OLMathNumeral{2}}$ أو~$\delta_{\OLMathNumeral{3}}$ أو~$\delta_{\OLMathNumeral{4}}$).
 
 \end{document}

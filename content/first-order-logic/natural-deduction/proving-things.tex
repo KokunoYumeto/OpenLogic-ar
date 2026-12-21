@@ -27,7 +27,7 @@
 \begin{prooftree}
 \AxiomC{$\Discharge{!A \land !B}{{\OLMathNumeral{1}}}$}
 \DeduceC{$!A$}
-\DischargeRule{\Intro{\lif}}{1} 
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{1}}} 
 \UnaryInfC{$(!A\land !B) \lif !A$}
 \end{prooftree}
 
@@ -38,7 +38,7 @@ $\land$ المطلوب، على هذا الوجه:
 \AxiomC{$\Discharge{!A \land !B}{{\OLMathNumeral{1}}}$}
 \RightLabel{\Elim{\land}}
 \UnaryInfC{$!A$}
-\DischargeRule{\Intro{\lif}}{1} 
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{1}}} 
 \UnaryInfC{$(!A\land !B) \lif !A$}
 \end{prooftree}
 لدينا الآن !!{derivation} صحيح لـ~$(!A \land !B) \lif !A$.
@@ -55,13 +55,13 @@ $\land$ المطلوب، على هذا الوجه:
 \end{prooftree}
 في النتيجة الروابط $\lnot$ و$\lor$ و$\lif$.
 والنظر أولًا في الورود الأول لـ~$\lif$، فهو ال!!{main operator}
-لل!!{sentence} النهائية؛ وأما~$\lnot$
+لل!!{sentence} في التتابعية النهائية؛ وأما~$\lnot$
 و$\lor$ والورود الثاني لـ~$\lif$ ففي نطاق رابط آخر، ويتأخر النظر فيها.
 فنأخذ~\Intro{\lif}، والتطبيق الموافق للقاعدة هكذا:
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A \lor !B}{{\OLMathNumeral{1}}}$}
 \DeduceC{$!A \lif !B$}
-\DischargeRule{\Intro{\lif}}{1}
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{1}}}
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
 ومن هنا لنا مسلكان: نتابع الصعود من أسفل فنطلب تطبيقًا آخر لـ~\Intro{\lif}، أو نهبط من أعلى فنستعمل~\Elim{\lor}.
@@ -74,9 +74,9 @@ $\land$ المطلوب، على هذا الوجه:
 \DeduceC{$!A \lif !B$}
 \AxiomC{$\Discharge{!B}{{\OLMathNumeral{2}}}$}
 \DeduceC{$!A \lif !B$}
-\DischargeRule{\Elim{\lor}}{2}
+\DischargeRule{\Elim{\lor}}{{\OLMathNumeral{2}}}
 \TrinaryInfC{$!A \lif !B$}
-\DischargeRule{\Intro{\lif}}{1} 
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{1}}} 
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
 
@@ -86,20 +86,20 @@ $\land$ المطلوب، على هذا الوجه:
 \AxiomC{$\Discharge{\lnot !A \lor !B}{{\OLMathNumeral{1}}}$}
 \AxiomC{$\Discharge{\lnot !A}{{\OLMathNumeral{2}}}, \Discharge{!A}{{\OLMathNumeral{3}}}$}
 \DeduceC{$!B$}
-\DischargeRule{\Intro{\lif}}{3}
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{3}}}
 \UnaryInfC{$!A \lif !B$}
 \AxiomC{$\Discharge{!B}{{\OLMathNumeral{2}}}, \Discharge{!A}{{\OLMathNumeral{4}}}$}
 \DeduceC{$!B$}
-\DischargeRule{\Intro{\lif}}{4}
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{4}}}
 \UnaryInfC{$!A \lif !B$}
-\DischargeRule{\Elim{\lor}}{2}
+\DischargeRule{\Elim{\lor}}{{\OLMathNumeral{2}}}
 \TrinaryInfC{$!A \lif !B$}
-\DischargeRule{\Intro{\lif}}{1} 
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{1}}} 
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
 
 أما الموضعان الناقصان في ال!!{derivation} فيحتاجان إلى
-!!{derivation}s لـ~$!B$: من~$\lnot !A$ و$!A$ في الوسط، ومن~$!A$ و$!B$ في الفرع الآخر.
+!!{derivation}s لـ~$!B$: من~$\lnot !A$ و$!A$ في الوسط، ومن~$!A$ و$!B$ على اليسار.
 نبدأ بالأول؛ فـ~$\lnot !A$ و$!A$ تصلحان مقدمتي~\Elim{\lnot}:
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A}{{\OLMathNumeral{2}}}$}
@@ -117,15 +117,15 @@ $\land$ المطلوب، على هذا الوجه:
 \BinaryInfC{$\lfalse$}
 \RightLabel{\FalseInt}
 \UnaryInfC{$!B$}
-\DischargeRule{\Intro{\lif}}{3}
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{3}}}
 \UnaryInfC{$!A \lif !B$}
 \AxiomC{$\Discharge{!B}{{\OLMathNumeral{2}}}, \Discharge{!A}{{\OLMathNumeral{4}}}$}
 \DeduceC{$!B$}
-\DischargeRule{\Intro{\lif}}{4}
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{4}}}
 \UnaryInfC{$!A \lif !B$}
-\DischargeRule{\Elim{\lor}}{2}
+\DischargeRule{\Elim{\lor}}{{\OLMathNumeral{2}}}
 \TrinaryInfC{$!A \lif !B$}
-\DischargeRule{\Intro{\lif}}{1} 
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{1}}} 
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
 
@@ -142,14 +142,14 @@ $\land$ المطلوب، على هذا الوجه:
 \BinaryInfC{$\lfalse$}
 \RightLabel{\FalseInt}
 \UnaryInfC{$!B$}
-\DischargeRule{\Intro{\lif}}{3}
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{3}}}
 \UnaryInfC{$!A \lif !B$}
 \AxiomC{$\Discharge{!B}{{\OLMathNumeral{2}}}$}
 \RightLabel{\Intro{\lif}}
 \UnaryInfC{$!A \lif !B$}
-\DischargeRule{\Elim{\lor}}{2}
+\DischargeRule{\Elim{\lor}}{{\OLMathNumeral{2}}}
 \TrinaryInfC{$!A \lif !B$}
-\DischargeRule{\Intro{\lif}}{1} 
+\DischargeRule{\Intro{\lif}}{{\OLMathNumeral{1}}} 
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
 لاحظ أنه في ال!!{derivation} المكتمل لا يسقط استدلال~\Intro{\lif}
@@ -170,7 +170,7 @@ $\land$ المطلوب، على هذا الوجه:
 \begin{prooftree}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{{\OLMathNumeral{1}}}$}
   \DeduceC{$\lfalse$}
-  \DischargeRule{\FalseCl}{1}
+  \DischargeRule{\FalseCl}{{\OLMathNumeral{1}}}
   \UnaryInfC{$!A \lor \lnot !A$}
 \end{prooftree}
 صار المطلوب !!a{derivation} لـ~$\lfalse$ من~$\lnot(!A \lor
@@ -182,7 +182,7 @@ $\land$ المطلوب، على هذا الوجه:
   \DeduceC{$!A$}
   \RightLabel{\Elim{\lnot}}
   \BinaryInfC{$\lfalse$}
-  \DischargeRule{\FalseCl}{1}
+  \DischargeRule{\FalseCl}{{\OLMathNumeral{1}}}
   \UnaryInfC{$!A \lor \lnot !A$}
 \end{prooftree}
 ولطلب !!a{derivation} لـ~$\lnot !A$ نسلك الطريق المعتاد، وهو
@@ -190,13 +190,13 @@ $\Intro{\lnot}$:
 \begin{prooftree}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{{\OLMathNumeral{1}}}, \Discharge{!A}{{\OLMathNumeral{2}}}$}
   \DeduceC{$\lfalse$}
-  \DischargeRule{\Intro{\lnot}}{2}
+  \DischargeRule{\Intro{\lnot}}{{\OLMathNumeral{2}}}
   \UnaryInfC{$\lnot !A$}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{{\OLMathNumeral{1}}}$}
   \DeduceC{$!A$}
   \RightLabel{\Elim{\lnot}}
   \BinaryInfC{$\lfalse$}
-  \DischargeRule{\FalseCl}{1}
+  \DischargeRule{\FalseCl}{{\OLMathNumeral{1}}}
   \UnaryInfC{$!A \lor \lnot !A$}
 \end{prooftree}
 وهنا ييسر تحصيل~$\lfalse$ بـ~$\Elim{\lnot}$ من الفرض~$\lnot(!A \lor \lnot !A)$ ومن~$!A \lor \lnot !A$؛
@@ -208,13 +208,13 @@ $\Intro{\lnot}$:
   \UnaryInfC{$!A \lor \lnot !A$}
   \RightLabel{\Elim{\lnot}}
   \BinaryInfC{$\lfalse$}
-  \DischargeRule{\Intro{\lnot}}{2}
+  \DischargeRule{\Intro{\lnot}}{{\OLMathNumeral{2}}}
   \UnaryInfC{$\lnot !A$}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{{\OLMathNumeral{1}}}$}
   \DeduceC{$!A$}
   \RightLabel{\Elim{\lnot}}
   \BinaryInfC{$\lfalse$}
-  \DischargeRule{\FalseCl}{1}
+  \DischargeRule{\FalseCl}{{\OLMathNumeral{1}}}
   \UnaryInfC{$!A \lor \lnot !A$}
 \end{prooftree}
 ونستعمل الاستراتيجية نفسها في الجانب الأيمن، إلا أننا نحصل على~$!A$
@@ -226,25 +226,19 @@ $\Intro{\lnot}$:
   \UnaryInfC{$!A \lor \lnot !A$}
   \RightLabel{\Elim{\lnot}}
   \BinaryInfC{$\lfalse$}
-  \DischargeRule{\Intro{\lnot}}{2}
+  \DischargeRule{\Intro{\lnot}}{{\OLMathNumeral{2}}}
   \UnaryInfC{$\lnot !A$}
-\end{prooftree}
-\begin{prooftree}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{{\OLMathNumeral{1}}}$}
   \AxiomC{$\Discharge{\lnot !A}{{\OLMathNumeral{3}}}$}
   \RightLabel{\Intro{\lor}}
   \UnaryInfC{$!A \lor \lnot !A$}
   \RightLabel{\Elim{\lnot}}
   \BinaryInfC{$\lfalse$}
-  \DischargeRule{\FalseCl}{3}
+  \DischargeRule{\FalseCl}{{\OLMathNumeral{3}}}
   \UnaryInfC{$!A$}
-\end{prooftree}
-\begin{prooftree}
-  \AxiomC{$\lnot !A$}
-  \AxiomC{$!A$}
   \RightLabel{\Elim{\lnot}}
   \BinaryInfC{$\lfalse$}
-  \DischargeRule{\FalseCl}{1}
+  \DischargeRule{\FalseCl}{{\OLMathNumeral{1}}}
   \UnaryInfC{$!A \lor \lnot !A$}
 \end{prooftree}
 \end{ex}

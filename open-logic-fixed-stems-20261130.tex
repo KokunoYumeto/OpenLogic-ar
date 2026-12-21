@@ -62,7 +62,7 @@
 % A scoped visual weight for the edition's existing pinned XITS numeral face.
 % Synthetic bold is needed because the supplied font tree has no bold face.
 \newfontface\OLBuildBoldNumeralFont[
- Path=\olpath/locale/\ollangid/fonts/vendor/xits-1.302/,FakeBold=1.5]{XITSMath-Regular.otf}
+ Path=\olfontpath vendor/xits-1.302/,FakeBold=1.5]{XITSMath-Regular.otf}
 \cs_new_protected:Npn\ol_build_bold_digit_box:nn#1#2{
  \hbox{\textdir TLT\OLBuildBoldNumeralFont\fontsize{#1}{#1}\selectfont
  \OLClassicalDigits{#2}}}
@@ -131,6 +131,7 @@
 \typeout{OL-BUILD-FIXED-STEMS=finite-roman-sans;literal-fn-theory-logic-names;scoped-ltr}
 \typeout{OL-BUILD-BOLD-NUMERALS=pinned-XITS-U0660-U0669;FakeBold-1.5}
 % Generated reference glue is locale text, not translated source prose.
+\ifdefined\zcsetup\else
 \newcommand*{\OLBuildArabicReferenceGlue}{%
  \def\crefpairconjunction{\nobreakspace و\nobreakspace}%
  \def\crefmiddleconjunction{،\space}%
@@ -146,32 +147,25 @@
 }
 \addto\extrasarabic{\OLBuildArabicReferenceGlue}
 \AddToHook{begindocument/end}[ol-build-arabic-reference-glue]{\OLBuildArabicReferenceGlue}
+\fi
 % Deferred exercises restore the original olfileid when replayed. Record that
 % owner and the actual existing hyperref destination without adding ink.
 \makeatletter
+\ifdefined\zcsetup\else
 \NewCommandCopy\OLBuildOriginalProbd\probd
 \RenewDocumentCommand\probd{o}{%
  \IfNoValueTF{#1}{\OLBuildOriginalProbd}{\OLBuildOriginalProbd[#1]}%
  \typeout{OL-DEFERRED-OWNER=\theolpart:\theolchapter:\theolsection;anchor=\@currentHref;number=\theprobd}%
 }
+\fi
 \makeatother
-% The supplied tree contains no photo assets; do not print an empty generated
-% credits page. If photo assets are later supplied, retain the original photo
-% and credit-list mechanisms and print the list whenever a photo is included.
-\newcounter{OLBuildPhotoCount}
-\NewCommandCopy\OLBuildOriginalPhoto\olphoto
-\RenewDocumentCommand\olphoto{O{\olphotowidth}mm}{%
- \iftag{olphotos}{\IfFileExists{\olpath/assets/photos/#2/#2-large.png}{\stepcounter{OLBuildPhotoCount}}{}}{}%
- \OLBuildOriginalPhoto[#1]{#2}{#3}}
-\newcommand*{\OLBuildPhotoCreditsIfAny}{%
- \ifnum\value{OLBuildPhotoCount}>0\photocredits\else
- \typeout{OL-PHOTO-CREDITS=no-included-photos;empty-generated-list-omitted}\fi}
 % ntheorem @xnthm builds chapter counters as chapter.{arabic(counter)}.
 % thmtools is its declaration wrapper; exact producer attribution is recorded.
 % The grouping braces are implementation syntax, not printed punctuation.
 % The pinned original string mapper exposes them; adapt only these exact
 % saved formatter bodies, keeping counter values, hierarchy and anchors.
 \ExplSyntaxOn
+\ifdefined\zcsetup\else
 \cs_new_nopar:Npn\ol_build_expected_grouped_theorem_counter:
  {\thechapter.{\csname arabic\endcsname{thm}}}
 \cs_new_nopar:Npn\ol_build_expected_grouped_problem_counter:
@@ -186,6 +180,7 @@
   {\PackageError{openlogic-current-build}{Unexpected~problem~counter~producer}{Reinspect~the~exact~counter~definition.}}
  \typeout{OL-COUNTER-GROUPING-ADAPTER=PASS;thm,ex,lem,prop,cor,defn,prob;hierarchy-and-values-unchanged}
 }
+\fi
 \ExplSyntaxOff
 % AI-produced: GPT-6 Astra (ChatGPT Pro mode).
 % One fixed italic name from source/open-logic-config.sty:721. Its original
@@ -197,6 +192,7 @@
 % Carry the same companion value to the same outer display scope. No source
 % tag, counter, label key, destination, or visible tag box is changed.
 \makeatletter
+\ifdefined\zcsetup\else
 \def\OLBuildExpectedBabelLeqnoFlip#1{%
   \ifdim\predisplaysize=-\maxdimen
     \leqno
@@ -218,5 +214,6 @@
     \let\cref@currentlabel\OLBuildTagCrefValue}%
   \typeout{OL-SYMBOLIC-TAG-CREF-ADAPTER=PASS;companion-label-export-only}%
 }
+\fi
 \makeatother
 \endinput

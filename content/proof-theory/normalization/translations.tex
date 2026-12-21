@@ -12,7 +12,7 @@
 
 للـ!!^{proof}s في~\Log{N2i} نقل إلى~!!{proof}s في~\Log{G2i}، وللثانية
 نقل إلى الأولى. وأول ما يظهر أن نقل~!!{proof}s الخالية من القطع في
-\Log{G2i} لا ينتج إلا~!!{proof}s سوية في~\Log{N2i}.
+\Log{2i} لا ينتج إلا~!!{proof}s سوية في~\Log{N2i}.
 
 وقبل صياغة النتيجة نثبت اصطلاحًا يصل مقدمات المتتاليات في~\Log{N2i}
 بمقدماتها في~\Log{G2i}. فنقول إن مجموعة~${\OLId{greek-variable}{Gamma}}'$ من~!!{formula}s
@@ -22,9 +22,7 @@
 
 \begin{cor}
 إذا كان $\Log{G2i} \Proves {\OLId{greek-variable}{Gamma}} \Sequent {\OLId{greek-variable}{Delta}}$، فثمة
-!!{proof} سوي~$\delta$ في~\Log{N2i} للمتتالية~${\OLId{greek-variable}{Gamma}}' \Sequent !C$، حيث
-$!C\ident\lfalse$ إذا كانت~${\OLId{greek-variable}{Delta}}$ خالية، و$!C\ident !A$ إذا كانت
-${\OLId{greek-variable}{Delta}}=\{!A\}$، وحيث تقابل مجموعة~${\OLId{greek-variable}{Gamma}}'$ من~!!{formula}s الموسومة
+!!{proof} سوي~$\delta$ في~\Log{N2c} للمتتالية~${\OLId{greek-variable}{Gamma}}' \Sequent !C$، حيث تقابل مجموعة~${\OLId{greek-variable}{Gamma}}'$ من~!!{formula}s الموسومة
 المجموعة المتعددة~${\OLId{greek-variable}{Gamma}}$؛ أي إنه، لكل~!!{formula}~$!A$، يكون عدد
 !!{element}s المجموعة~${\OLId{greek-variable}{Gamma}}'$ التي صورتها~${\OLId{latin-ordinary}{x}}:!A$ أصغر من أو يساوي
 تعددية~$!A$ (أي عدد نسخ~$!A$) في~${\OLId{greek-variable}{Gamma}}$.
@@ -32,16 +30,14 @@ ${\OLId{greek-variable}{Delta}}=\{!A\}$، وحيث تقابل مجموعة~${\OL
 
 \begin{proof}
 يتضح ذلك بفحص برهان~\olref[nat][tgi]{prop:G2i-to-N2i}: نضيف قواعد
-!!{introduction} إلى نهايات البراهين المترجمة. وقواعد~!!{elimination}
-الناشئة من ترجمة القواعد اليسرى لها فرض جديد مقدمةً كبرى، وكل برهان
-مترجم يضم إليها يقع في موضع مقدمة صغرى. فلا توضع نتيجة مقدمة أو
-\FalseInt{} على سلسلة المقدمات الكبرى للحذف، ولا يصير مقطع حذف بالحالات
-قطعًا. فالبرهان الناتج سوي.
+!!{introduction} إلى نهايات البراهين، ولا نضيف قواعد~!!{elimination} إلا
+في أعلى البراهين؛ فلا ندخل أبدًا قاعدة~!!{introduction} فوق قاعدة
+!!a{elimination}.
 \end{proof}
 
 إلا أن نقل قاعدة~\Cut{} المبين في~\olref[nat][tgi]{prop:G2i-to-N2i}
 قد يحدث قطوعًا في~!!{proof}~$\delta$ من~\Log{N2i}. فإذا كان آخر~!!{proof}
-في~$\Log{G2i}+\Cut$ بـ~\Cut{} وكان~!!{proof}sه الجزئيان المباشران~$\pi_{\OLMathNumeral{1}}$ و$\pi_{\OLMathNumeral{2}}$
+في~\Log{G2i} بـ~\Cut{} وكان~!!{proof}sه الجزئيان المباشران~$\pi_{\OLMathNumeral{1}}$ و$\pi_{\OLMathNumeral{2}}$
 للمتتاليتين~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \Sequent !A$ و
 $!A,{\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}} \Sequent {\OLId{greek-variable}{Delta}}_{\OLMathNumeral{2}}$ على الترتيب، فإننا نوصل ترجمة~$\pi_{\OLMathNumeral{1}}$،
 وهي~$\delta_{\OLMathNumeral{1}}$، بمسلّمات~${\OLId{latin-ordinary}{x}}:!A \Sequent !A$ الواقعة في ترجمة~$\pi_{\OLMathNumeral{2}}$،
@@ -52,28 +48,21 @@ $!A,{\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}} \Sequent {\OLId{greek-var
 وفي الجهة الأخرى تنقل~!!{proof}s في~\Log{N2i} إلى~!!{proof}s في
 \Log{G2i}. ففي برهان~\olref[nat][tni]{prop:N2-to-G2} ينشأ عن نقل~\Elim{\land} و
 \Elim{\lif} و\Elim{\lnot} و\Elim{\lforall} استدلالات~\Cut{} في
-!!{proof}~$\Log{G2i}+\Cut$ الناتج. لكن ذلك يجتنب متى كان~!!{proof}~\Log{N2i}
-الذي نبدأ به سويًا.
+!!{proof}~\Log{G2i} الناتج. غير أن ذلك يجتنب، مع هذا، متى كان~!!{proof}~\Log{N2i}
+الذي نبدأ به كذلك.
 
-ونسمي قائمة قصوى~${\OLId{latin-looped}{S}}_{\OLMathNumeral{1}}$، \dots، ${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{n}}$ من وقائع المتتاليات في
+ونسمي قائمة~${\OLId{latin-looped}{S}}_{\OLMathNumeral{1}}$، \dots، ${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{n}}$ من وقائع المتتاليات في
 !!{proof} $\delta$ من~\Log{N2i} \emph{فرعًا} إذا كانت~${\OLId{latin-looped}{S}}_{\OLMathNumeral{1}}$ مسلّمة،
-ولكل~${\OLId{latin-ordinary}{i}}<{\OLId{latin-ordinary}{n}}$ كانت~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ مقدمة كبرى لاستدلال نتيجته~${\OLId{latin-looped}{S}}_{{\OLId{latin-ordinary}{i}}+{\OLMathNumeral{1}}}$. فتكون
-${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{n}}$ المتتالية النهائية أو مقدمة صغرى لاستدلال~!!{elimination}. فالفرع يتعقب المتتاليات هبوطًا في~$\delta$
+وكلما كانت~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ مقدمة كبرى لاستدلال كانت~${\OLId{latin-looped}{S}}_{{\OLId{latin-ordinary}{i}}+{\OLMathNumeral{1}}}$ نتيجته. وبعبارة أخرى، يتعقب الفرع المتتاليات هبوطًا في~$\delta$
 ابتداء من المسلّمات، ويقف عند المقدمات الصغرى لقواعد~!!{elimination}.
 ونسمي \emph{الفرع الرئيس} لـ~$\delta$ كل فرع تكون~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{n}}$ فيه المتتالية
 النهائية. ولا يخلو~!!{proof}~$\delta$ من فرع رئيس واحد على الأقل؛ لأن
 لكل قاعدة مقدمة كبرى، ولا تكون لها مقدمتان كبريان إلا~\Intro{\land}.
 
-في~\Log{N2c} الكلاسيكي يوجد برهان خال من القطع في~\Log{G2c} حتى
-دون فرض السوية: نستعمل~\olref[nat][tni]{prop:N2-to-G2} وحذف القطع
-الكلاسيكي. وتجيز المحاكاة البنيوية بين~\Log{G2c} و\Log{G3c} استعمال
-المبرهنة الأخيرة هنا؛ إذ لا تدخل هذه المحاكاة إلا إضعافًا وانكماشًا، ولا
-تدخل قطعًا. ونعطي الآن البناء المباشر للبراهين الحدسية السوية.
-
 \begin{prop}\ollabel{prop:normal-N2i-to-G2i}
-إذا كان~$\delta$ !!{proof} سويًا في~$\Log{N2i}$ للمتتالية
-${\OLId{greek-variable}{Gamma}} \Sequent !A$، فثمة~!!{proof}~$\pi$ خالٍ من القطع، وهو
-!!{proof} في~$\Log{G2i}$
+إذا كان~$\delta$ !!{proof} سويًا في~$\Log{N2c}$ أو~$\Log{N2i}$ للمتتالية
+${\OLId{greek-variable}{Gamma}} \Sequent !A$، فثمة~!!{proof}~$\pi$ خالٍ من القطع في~$\Log{G2c}$
+(أو~!!{proof} في~$\Log{G2i}$)
 للمتتالية~${\OLId{greek-variable}{Gamma}}' \Sequent {\OLId{greek-variable}{Delta}}$، حيث~${\OLId{greek-variable}{Gamma}}'$ هي المجموعة المتعددة
 من~!!{formula}s الناتجة من~${\OLId{greek-variable}{Gamma}}$ بحذف الوسوم، و
 ${\OLId{greek-variable}{Delta}}=\{!A\}$ إذا لم تكن~$!A$ هي~$\lfalse$، و
@@ -82,12 +71,7 @@ ${\OLId{greek-variable}{Delta}}=\emptyset$ إذا كانت إياها.
 
 \begin{proof}
 ونسلك هذه المرة الاستقراء على عدد الاستدلالات في~!!{proof}~$\delta$
-للمتتالية~${\OLId{greek-variable}{Gamma}} \Sequent !A$. وقبل استبدال على الفرع الرئيس، نعطي
-وقائع الفروض المفتوحة في~$\delta$ كله علامات جديدة متمايزة، ونعيد حساب
-السياقات من مقدمات القواعد. ونبقي الوقائع المبرأة وروابطها كما هي. فلا
-تتغير الصيغ ولا أعداد الاستدلالات، وتبقى السوية محفوظة. وفي النهاية
-نكمش النسخ غير الموسومة الزائدة الناشئة من وقائع كانت تشترك في علامة،
-فنستعيد~${\OLId{greek-variable}{Gamma}}'$ بالضبط. فإن خلا~$\delta$ من الاستدلال كان
+للمتتالية~${\OLId{greek-variable}{Gamma}} \Sequent !A$. فإن خلا~$\delta$ من الاستدلال كان
 المسلّمة~${\OLId{latin-ordinary}{x}}:!A \Sequent !A$، وأخذنا~$\pi$ المسلّمة المقابلة
 $!A \Sequent !A$، أو~$\lfalse \Sequent \ $ إذا كان
 $!A\ident\lfalse$.
@@ -113,8 +97,7 @@ $!A\ident\lfalse$.
     \Elim{\lexists} تكون نتيجتها مقدمةً كبرى لقاعدة~!!a{elimination}، ولما
     كان البرهان سويًا، إذ يمكن عندئذ تطبيق تحويل تبديل.)
     \item لا تفرّغ أي~!!{elimination} غير~\Elim{\lor} و\Elim{\lexists}
-    فروضًا، أي لا تحذف صيغًا من السياق الأيسر. وقد تضيف قواعد الحذف الأخرى
-    الفروض المفتوحة لمقدماتها الصغرى. ولا تفرّغ هاتان القاعدتان
+    فروضًا، أي لا تغيّر السياق الأيسر للمتتاليات. ولا تفرّغ~\Elim{\lor} و\Elim{\lexists}
     إلا فروضًا فوق مقدمة صغرى، أي لا تغيّران السياق الأيسر إلا لمقدمتيهما
     الصغريين. وبعبارة أخرى، إذا كان سياق متتالية~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ على الفرع الرئيس
     لـ~$\delta$ هو~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}$، فإن سياق النتيجة~${\OLId{latin-looped}{S}}_{{\OLId{latin-ordinary}{i}}+{\OLMathNumeral{1}}}$ للاستدلال الذي
@@ -122,9 +105,8 @@ $!A\ident\lfalse$.
     \item ونتيجةً لذلك، إذا كانت~${\OLId{latin-ordinary}{x}}:!C \Sequent !C$ المتتالية العليا
     ${\OLId{latin-looped}{S}}_{\OLMathNumeral{1}}$ في الفرع الرئيس، فإن~${\OLId{latin-ordinary}{x}}:!C \in {\OLId{greek-variable}{Gamma}}$.
   \end{enumerate}
-  والآن نميّز الحالات بحسب صورة~$!C$. وبما أن كل~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ في الفرع الرئيس،
-  سوى متتاليته الأخيرة، مقدمة كبرى لقاعدة~!!a{elimination}، ينطبق ذلك على
-  الأخص على متتاليته الأولى~${\OLId{latin-ordinary}{x}}:!C \Sequent !C$.
+  والآن نميّز الحالات بحسب صورة~$!C$. وبما أن كل~${\OLId{latin-looped}{S}}_{\OLId{latin-ordinary}{i}}$ في الفرع الرئيس
+  مقدمة كبرى لقاعدة~!!a{elimination}، ينطبق ذلك أيضًا على~${\OLId{latin-ordinary}{x}}:!C \Sequent !C$.
 
   \item إذا كان $!C \ident !D \land !E$، كان~$\delta$ بالصورة:
   \[
@@ -134,9 +116,9 @@ $!A\ident\lfalse$.
   \Deduce${\OLId{latin-ordinary}{x}}:!D \land !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \fCenter !A$
   \DisplayProof
   \]
-  لا يمر الفرع الرئيس، الذي يشتمل على~${\OLId{latin-ordinary}{x}}:!D \land !E \Sequent !D$، بنتيجة
-  قاعدة~\Intro{\lif} أو~\Intro{\lnot}، ولا بمقدمة صغرى لـ~\Elim{\lor} أو
-  \Elim{\lexists}؛ ومن ثم تبقى~!!{formula} السياق
+  لا يمر الفرع الرئيس، الذي يشتمل على~${\OLId{latin-ordinary}{x}}:!D \land !E \Sequent !D$، بمقدمة كبرى
+  لقاعدة~\Intro{\lif} أو~\Intro{\lnot}، ولا بمقدمة صغرى لـ~\Elim{\lor} أو
+  \Elim{\lexists}؛ ومن ثم تبقى~!!{formula}s السياق في
   ${\OLId{latin-ordinary}{x}}:!D \land !E$ بلا تغيير على طول الفرع الرئيس. وهذا يفسر وجوب احتواء
   سياق المتتالية النهائية على~${\OLId{latin-ordinary}{x}}:!D \land !E$. وفوق ذلك يمكننا تحويل
   !!{proof}~$\delta$ إلى~!!{proof}~$\delta_{\OLMathNumeral{1}}$ باستبدال الـ~!!{proof}
@@ -156,20 +138,30 @@ $!A\ident\lfalse$.
   \DisplayProof
   \]
   ينطبق فرض الاستقراء على~$\delta_{\OLMathNumeral{1}}$، لأن عدد الاستدلالات في~$\delta$
-  يساوي عدد الاستدلالات في~$\delta_{\OLMathNumeral{1}}$ زائد~${\OLMathNumeral{1}}$.
+  يساوي عدد الاستدلالات في~$\delta'$ زائد~${\OLMathNumeral{1}}$.
 
   وبفرض الاستقراء يوجد~!!{proof}~$\pi_{\OLMathNumeral{1}}$ في~\Log{G2i} للمتتالية
-  $!D,{\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \Sequent {\OLId{greek-variable}{Delta}}$. ونحصل على~!!{proof}~$\pi$ بتطبيق
-  \LeftR{\land}، مع إبقاء الطرف الأيمن~${\OLId{greek-variable}{Delta}}$ نفسه:
+  ${\OLId{latin-ordinary}{x}}:!D, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \Sequent !A$. ونحصل على~!!{proof}~$\pi$ بتطبيق
+  \LeftR{\land}:
   \[
   \AxiomC{}
   \RightLabel{$\pi_{\OLMathNumeral{1}}$}
-  \Deduce$!D, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \Deduce$!D, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter !A$
   \RightLabel{\LeftR{\land}}
-  \UnaryInf$!D \land !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \UnaryInf$!D \land !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter !A$
   \DisplayProof
   \]
-  وإذا كانت~${\OLId{greek-variable}{Delta}}$ خالية فلا نطبّق إضعافًا يمينيًا؛ إذ يجب أن تبقى خالية.
+  وإذا كان~$!A \ident \lfalse$ أدرجنا~\RightR{\Weakening}، مثلًا:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_{\OLMathNumeral{1}}$}
+  \Deduce$!D, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter $
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \land !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter !A$
+  \DisplayProof
+  \]
 
   \item إذا كان $!C \ident !D \lor !E$، فلا بد أن يكون المقدمة الكبرى لـ
   \Elim{\lor}، ولا بد أن يكون هذا الاستدلال آخر استدلال~${\OLId{latin-looped}{R}}$ على الفرع
@@ -188,49 +180,39 @@ $!A\ident\lfalse$.
   \]
   ينطبق فرض الاستقراء على~!!{proof}s~$\delta_{\OLMathNumeral{1}}$ و$\delta_{\OLMathNumeral{2}}$؛ فنحصل على
   !!{proof}s~$\pi_{\OLMathNumeral{1}}$ و$\pi_{\OLMathNumeral{2}}$ في~\Log{G2i} للمتتاليتين
-  $!D,{\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \Sequent {\OLId{greek-variable}{Delta}}$ و$!E,{\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \Sequent {\OLId{greek-variable}{Delta}}$.
+  $!D, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \Sequent !A$ و$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \Sequent !A$.
   ونطبّق~$\LeftR{\lor}$ للحصول على~$\pi$:
   \[
   \AxiomC{}
   \RightLabel{$\pi_{\OLMathNumeral{1}}$}
-  \Deduce$!D, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \Deduce$!D, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter !A$
   \AxiomC{}
   \RightLabel{$\pi_{\OLMathNumeral{2}}$}
-  \Deduce$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \Deduce$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter !A$
   \RightLabel{\LeftR{\lor}}
-  \BinaryInf$!D \lor !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}', {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \BinaryInf$!D \lor !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}', {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter !A$
   \DisplayProof
   \]
   وإذا لم تفرّغ~$\Elim{\lor}$ الفرض~${\OLId{latin-ordinary}{y}}:!D$ أو~${\OLId{latin-ordinary}{z}}:!E$ (أي إذا لم يكن
-  موجودًا في سياق المقدمة الصغرى)، أضفنا ما يلزم فقط من تطبيقات
-  \LeftR{\Weakening}. ولا نضيف إضعافًا يمينيًا عندما تكون~${\OLId{greek-variable}{Delta}}$ خالية؛
-  فمثلًا، إذا غاب الفرضان:
+  موجودًا في سياق المقدمة الصغرى)، أو إذا كانت~$!A$ هي~$\lfalse$، وجب أن نضيف بعض تطبيقات
+  \LeftR{\Weakening} و\RightR{\Weakening}. فمثلًا:
   \[
   \AxiomC{}
   \RightLabel{$\pi_{\OLMathNumeral{1}}$}
-  \Deduce${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \Deduce${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter $
   \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!D, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \UnaryInf$!D, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter $
   \AxiomC{}
   \RightLabel{$\pi_{\OLMathNumeral{2}}$}
-  \Deduce${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \Deduce${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter $
   \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \UnaryInf$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter $
   \RightLabel{\LeftR{\lor}}
-  \BinaryInf$!D \lor !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}', {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \BinaryInf$!D \lor !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}', {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \lor !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}', {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter !A$
   \DisplayProof
   \]
-
-  وفي كلتا الصورتين قد يحتوي المقدم المعروض نسخًا زائدة إذا وقع الفرض
-  الموسوم نفسه في أكثر من واحد من السياقات
-  $\{{\OLId{latin-ordinary}{x}}:!D \lor !E\}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$. فنلحق ما يلزم من
-  تطبيقات~\LeftR{\Contraction}، ولا نحذف نسخة ناشئة من فرض موسوم آخر وإن
-  اتفقت الصيغتان، حتى تصير المتتالية النهائية بالضبط
-  \[
-  {\OLId{greek-variable}{Gamma}}' \Sequent {\OLId{greek-variable}{Delta}},
-  \]
-  حيث~${\OLId{greek-variable}{Gamma}}'$ هي المجموعة المتعددة الناتجة من سياق نتيجة~\Elim{\lor}
-  بحذف الوسوم.
 
   \item إذا كان $!C \ident !D \lif !E$، كان~$\delta$ بالصورة:
   \[
@@ -269,13 +251,12 @@ $!A\ident\lfalse$.
   \]
   ينطبق فرض الاستقراء على~$\delta_{\OLMathNumeral{1}}$ و$\delta_{\OLMathNumeral{2}}'$، لأن عدد الاستدلالات في
   $\delta$ هو مجموع عددي الاستدلالات في~$\delta_{\OLMathNumeral{1}}$ و$\delta_{\OLMathNumeral{2}}$ زائد~${\OLMathNumeral{1}}$
-  لاستدلال~\Elim{\lif} في بداية الفرع الرئيس. وإذا كان هذا الاستدلال نفسه
-  آخر استدلال~${\OLId{latin-looped}{R}}$ في~$\delta$، احتوى~$\delta_{\OLMathNumeral{2}}$ صفرًا من الاستدلالات.
+  لاستدلال~\Elim{\lif} في بداية الفرع الرئيس. (وإذا كان هذا الاستدلال نفسه
+  آخر استدلال~${\OLId{latin-looped}{R}}$ في~$\delta$، احتوى~$\delta_{\OLMathNumeral{1}}$ العدد~${\OLMathNumeral{0}}$ من الاستدلالات.)
 
   وبفرض الاستقراء توجد~!!{proof}s~$\pi_{\OLMathNumeral{1}}$ و$\pi_{\OLMathNumeral{2}}$ في~\Log{G2i}، الأولى
-  للمتتالية~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \Sequent !D$ إذا كان~$!D\not\ident\lfalse$، أو
-  للطرف الأيمن الخالي إذا كان~$!D\ident\lfalse$، والثانية للمتتالية
-  $!E,{\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \Sequent {\OLId{greek-variable}{Delta}}$. ونحصل على~!!{proof}~$\pi$ بتطبيق
+  للمتتالية~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \Sequent !D$، والثانية للمتتالية
+  $!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \Sequent !A$. ونحصل على~!!{proof}~$\pi$ بتطبيق
   \LeftR{\lif}:
   \[
   \AxiomC{}
@@ -283,14 +264,13 @@ $!A\ident\lfalse$.
   \Deduce${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter !D$
   \AxiomC{}
   \RightLabel{$\pi_{\OLMathNumeral{2}}$}
-  \Deduce$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \Deduce$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter !A$
   \RightLabel{\LeftR{\lif}}
-  \BinaryInf$!D \lif !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}', {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \BinaryInf$!D \lif !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}', {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter !A$
   \DisplayProof
   \]
-  وإذا كان~$!D\ident\lfalse$، نطبّق~\RightR{\Weakening} على~$\pi_{\OLMathNumeral{1}}$
-  لتوفير المقدمة الأولى لـ~\LeftR{\lif}. ولا نطبّق إضعافًا يمينيًا على
-  $\pi_{\OLMathNumeral{2}}$ أو على النتيجة إذا كانت~$!A\ident\lfalse$؛ فتبقى~${\OLId{greek-variable}{Delta}}$ خالية:
+  وإذا كان~$!D$ و/أو~$!A \ident \lfalse$، أدرجنا تطبيقًا واحدًا أو تطبيقين من
+  \RightR{\Weakening}، مثلًا:
   \[
   \AxiomC{}
   \RightLabel{$\pi_{\OLMathNumeral{1}}$}
@@ -299,43 +279,29 @@ $!A\ident\lfalse$.
   \UnaryInf${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}' \fCenter !D$
   \AxiomC{}
   \RightLabel{$\pi_{\OLMathNumeral{2}}$}
-  \Deduce$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \Deduce$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter !A$
   \RightLabel{\LeftR{\lif}}
-  \BinaryInf$!D \lif !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}', {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter {\OLId{greek-variable}{Delta}}$
+  \BinaryInf$!D \lif !E, {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}', {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}' \fCenter !A$
   \DisplayProof
   \]
 
-  وهنا أيضًا قد يحتوي المقدم المعروض نسخًا زائدة إذا وقع الفرض الموسوم
-  نفسه في أكثر من واحد من السياقات
-  $\{{\OLId{latin-ordinary}{x}}:!D \lif !E\}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{2}}$. فنلحق ما يلزم من
-  تطبيقات~\LeftR{\Contraction}، مع إبقاء النسخ الناشئة من فروض مختلفة
-  الوسوم وإن اتفقت صيغها، حتى تصير المتتالية النهائية بالضبط
-  \[
-  {\OLId{greek-variable}{Gamma}}' \Sequent {\OLId{greek-variable}{Delta}}.
-  \]
-
 \end{enumerate}
-وعلى هذا القياس تعالج الحالات الباقية، وقد تركت تمارين. ولا تتناول الحجة
-الحالة الكلاسيكية~\FalseCl؛ فمن ثم تختص المبرهنة بـ\Log{N2i} و\Log{G2i}.
+وعلى هذا القياس تعالج الحالات الباقية، وقد تركت تمارين.
 \end{proof}
 
 \begin{cor}
-كل~!!{formula} تقع في~!!{proof} سوي من~\Log{N1i} هي صيغة فرعية
-للصيغة النهائية أو لفرض مفتوح، مع السماح بأمثلة تعويض في متون الصيغ
-الفرعية المكممة تبقى فيها المعلمات الحرة الموجودة على حالها، ومع السماح
-بالثابت المنطقي~$\lfalse$. وفي~!!{proof} سوي من~\Log{N2i} تشمل
-المتتالية النهائية الفروض المفتوحة أصلًا، وتسري القيود نفسها.
+كل~!!{formula} تقع في~!!{proof} سوي من~\Log{N1i} أو~\Log{N2i} هي~!!{formula}
+فرعية من~!!{formula} النهاية أو من المتتالية النهائية.
 \end{cor}
 
 \begin{proof}
 بموجب~\olref{prop:normal-N2i-to-G2i} يمكن ترجمة كل~!!{proof} سوي في
-\Log{N2i} إلى~!!{proof} خال من القطع في~\Log{G2i}. ويبين فحص البرهان
-أن كل صيغة غير~$\lfalse$ تقع في برهان~\Log{N2i} تقع أيضًا في برهان
-\Log{G2i}؛ وقد تمثل نتيجة الكذب فيه بطرف أيمن خال. ولـ~\Log{G2i}
-الخالي من القطع خاصية~!!{formula} الفرعية مع أمثلة التعويض المعتادة في
-المتون المكممة. وهذا يثبت الحد المقيد المذكور. وأما ترجمة~\Log{N1i}
-إلى~\Log{N2i} فتحفظ السوية وتسجل الفروض المفتوحة في مقدم المتتالية
-النهائية، فتنتج الحالة المقابلة.
+\Log{N2i} إلى~!!{proof} في~\Log{G2i}. ويبين فحص البرهان
+أن كل~!!{formula} تقع في~!!{proof}~\Log{N2i} تقع أيضًا في~!!{proof}
+\Log{G2i}. ولما كان~\Log{G2i} خاليًا من قاعدة~\Cut{}، كانت له خاصية~!!{formula}
+الفرعية.
 \end{proof}
 
 \end{document}

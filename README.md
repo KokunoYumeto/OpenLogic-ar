@@ -1,74 +1,40 @@
-# Open Logic — العربية التراثية
+# نص المنطق المفتوح بالعربية التراثية
 
-يضمّ الفرع `ar-classical` الطبعة العربية التراثية. والطبعة العربية بالفصحى المعاصرة على الفرع `main` من المستودع نفسه.
-The `ar-classical` branch holds the Classical Arabic edition. The Modern Standard Arabic edition is on `main` in the same repository.
+هذا الفرع (`ar-classical`) هو الطبعة العربية التراثية لـ[Open Logic Text](https://openlogicproject.org/)، بالترميز الرياضي العربي الشرقي من اليمين إلى اليسار (الأرقام العربية الشرقية، الحروف الرياضية العربية في خط XITS Math، والصيغ المكتوبة من اليمين إلى اليسار). والطبعة العربية بالفصحى المعاصرة على الفرع [`main`](https://github.com/KokunoYumeto/OpenLogic-ar/tree/main).
 
-<!-- olp-release:begin -->
-## الإصدار الحالي / Current release · [`ar-classical-olp-0722-a699128f-20261213`](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-classical-olp-0722-a699128f-20261213)
+**[تنزيل النص الكامل (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/open-logic-complete-ar-classical.pdf)**
 
-- `00-open-logic-ar-classical-a699128f.pdf` — القارئ الكامل بالصياغة العربية التراثية والترميز الشرقي / complete Classical Arabic reader, Eastern Arabic RTL notation (`latexmk open-logic-complete` → `open-logic-complete-ar-classical.pdf`)
-- `01-open-logic-ar-classical-source-a699128f.zip` — حزمة المصادر الكاملة لهذا الإصدار (`OpenLogic/locale/ar-classical` على الفرع `ar-classical`) / this release's complete editable source repository (`OpenLogic/locale/ar-classical` layout on branch `ar-classical`)
-- `SHA256SUMS.txt` — قيم SHA-256 / SHA-256 checksums
+## البناء
 
-تبقى ملفات الإصدار السابق [`ar-openlogic-epubs-classical-20261201`](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201)، بما فيها كتاب EPUB التراثي (722 وحدة على نص 1 ديسمبر / `2e19d095`)، متاحةً في ذلك الإصدار. The files of the earlier release [`ar-openlogic-epubs-classical-20261201`](https://github.com/KokunoYumeto/OpenLogic-ar/releases/tag/ar-openlogic-epubs-classical-20261201), including the Classical Arabic EPUB (722 units, 1 Dec 2026 / `2e19d095` text), remain available in that release.
-<!-- olp-release:end -->
-
-
-## الإعداد والبناء والتصحيح
-
-تضمّ الطبعة وحدات الكتاب الـ٧٢٢ وفق المراجعة `a699128f`. تحمل هذه الطبعة ١٣٩١ تصحيحًا مقترحًا للنص الإنجليزي لا يزال القائمون على الأصل يراجعونها، وقد أُدرجت في `PROPOSED_CORRECTIONS_CARRIED.tsv`.
-
-استنسخ الفرع `ar-classical` من هذا المستودع في `locale/ar-classical` داخل `OpenLogic`. تُنشئ الأوامر الآتية النص التام ونسخة التنقيح وفصلًا مفردًا. ولتصحيح ملفات `content/` أرسل طلب دمج. وراجع `TERMS.tsv` في المصطلحات، أو افتح مسألة بعنوان «ينبغي أن يُترجم المصطلح X بلفظ Y».
+يتبع هذا المستودع بنية ترجمات OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)): انسخ الفرع `ar-classical` باسم `locale/ar-classical` داخل مستودع OpenLogic. يلزم توزيع حديث من TeX فيه LuaLaTeX وlatexmk. يختار ملف `latexmkrc` محرّك LuaLaTeX ويضيف `-ar-classical` إلى أسماء ملفات PDF. الخطوط في `fonts/` (خط Scheherazade للنص العربي وخط XITS Math للرموز والأرقام الرياضية العربية الشرقية)، وإعدادات الاتجاه والترميز العربي الشرقي في `open-logic-rtl.tex` و`open-logic-classical-runtime.tex` ووحدات الترميز التراثي المرفقة.
 
 ```sh
+git clone https://github.com/OpenLogicProject/OpenLogic
+cd OpenLogic/assets
+git clone https://github.com/OpenLogicProject/photos
+git clone https://github.com/OpenLogicProject/portraits
+cd ../locale
+git clone -b ar-classical https://github.com/KokunoYumeto/OpenLogic-ar ar-classical
+cd ar-classical
 latexmk open-logic-complete
-latexmk open-logic-debug
-cd content/sets-functions-relations/sets
-latexmk -lualatex sets
-latexmk -lualatex basics
+cd content/first-order-logic/completeness
+latexmk -r ../../../latexmkrc completeness
 ```
 
+يبني السطران الأخيران فصلًا واحدًا. ويمكن بناء أي قسم أو جزء بالطريقة نفسها.
 
-# Open Logic — Classical Arabic
+*In English:* this branch (`ar-classical`) provides the Classical Arabic edition of the Open Logic Text with right-to-left Eastern Arabic mathematical notation, in the plain OpenLogic localization layout. Clone this branch as `locale/ar-classical` of an OpenLogic checkout and run `latexmk` (LuaLaTeX) as above, on the complete text or on any section, chapter, or part. It compiles with both the `cleveref` and `zref-clever` versions of OpenLogic. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue. Terms are listed in [TERMS.tsv](TERMS.tsv) (with its `decision` provenance column), and the recorded motivations for translation choices are preserved on `archive/edition-2026-12` in [EXPERT_REVIEW_INDEX.md](https://github.com/KokunoYumeto/OpenLogic-ar/blob/archive/edition-2026-12/expert-review/2026-09-20-translation-motivations/EXPERT_REVIEW_INDEX.md).
 
-Clone upstream OpenLogic at `a699128f`, then clone the `ar-classical` branch of this repository as `OpenLogic/locale/ar-classical`. Start the following commands in `locale/ar-classical`. The root `latexmkrc` selects `lualatex`; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in `BUILD.md`.
+## التصحيحات
 
-```sh
-latexmk open-logic-complete
-latexmk open-logic-debug
-cd content/sets-functions-relations/sets
-latexmk -lualatex sets
-latexmk -lualatex basics
-```
+أرسل تصحيحات النص طلبات دمج (*pull request*) لملفات `content/`. وإن رأيت أن مصطلحًا ينبغي أن يُترجم على نحو آخر فافتح مسألة (*issue*): «ينبغي أن يُترجم X بـY». المصطلحات في [TERMS.tsv](TERMS.tsv) (مع عمود `decision` المبيّن لمصدر القرار)، وسجلّ تعليلات اختيارات الترجمة محفوظ على الفرع `archive/edition-2026-12` في [EXPERT_REVIEW_INDEX.md](https://github.com/KokunoYumeto/OpenLogic-ar/blob/archive/edition-2026-12/expert-review/2026-09-20-translation-motivations/EXPERT_REVIEW_INDEX.md).
 
-Use the corresponding filename for any part, chapter, or standalone section. The files in `include/` are templates loaded by content files.
+## الشكر والترخيص
 
-Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. This release is synchronized to the accepted upstream English baseline `a699128f` (`722/722` units). This edition carries 1391 proposed corrections to the English text that are still under upstream review and are listed in `PROPOSED_CORRECTIONS_CARRIED.tsv`.
+النص الأصلي من تأليف [Open Logic Project](https://openlogicproject.org/) والمساهمين فيه. ويُذكر مصدر كل قسم في ملفات `content/`.
 
-ألّف المساهمون في مشروع المنطق المفتوح النص الإنجليزي، وترجمه إلى العربية التراثية ونقّح صياغته GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra. وتولّى GPT-6 Sol in OpenAI Codex at reasoning effort ultra تنضيد الطبعة التراثية وجمعها وشارك في تحويل الكتاب إلى EPUB. وصحّح GPT-6 Astra in OpenAI Codex at reasoning effort ultra اتجاه أسماء الدوال اللاتينية وخرائط يونيكود في ملف PDF. وصحّح GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra قواعد المكمّمات. ونقل GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر والتصحيحات المقترحة، وأعاد بناء الطبعة التراثية وأعدّ الانتقال إلى بنية الملفات الجديدة ووثّقها. ودمج Claude Opus 5.5 (Anthropic) at effort max عمل نوفمبر وفحصه، وعالج ثلاثة أخطاء أقدم في النص الإنجليزي، وفحص كتاب EPUB التراثي ونسّق التحديث اللاحق. وأعدّ Gemini 4 Neon (Google) at extra high effort التحديث إلى a699128f وإصلاحات التنضيد من اليمين إلى اليسار وأدوات إعداد الحزمة. وفحص GPT-6 Astra (ChatGPT Pro mode) المصادر الحالية واستدرك مواضع السقط وأعدّ هذا الإصدار. هذه ترجمة مستقلة بالذكاء الاصطناعي، ولا ندّعي مراجعة بشرية أو مراجعة من ناطق بالعربية لغةً أمًّا أو اعتمادًا من مشروع المنطق المفتوح.
+الترجمة والمراجعة والتنضيد من عمل الذكاء الاصطناعي (مجموعة KokunoYumeto)، ولم يراجعها أي إنسان. ترجم النصَّ إلى العربية التراثية ونقّح صياغته GPT-5.6 Sol في OpenAI Codex (reasoning effort ultra). وتولّى GPT-6 Sol في OpenAI Codex (reasoning effort ultra) تنضيد الطبعة التراثية وجمعها. وصحّح GPT-6 Astra في OpenAI Codex (reasoning effort ultra) اتجاه أسماء الدوال اللاتينية وخرائط يونيكود. وصحّح GPT-6.1 Sol في OpenAI Codex (reasoning effort ultra) قواعد المكمّمات. ونقل GPT-6 Astra (ChatGPT Pro mode) تغييرات النص الإنجليزي في نوفمبر 2026 وأعاد بناء الطبعة التراثية. ودمج Claude Opus 5.5 (Anthropic, effort max) عمل نوفمبر وتحقّق منه. وأعدّ Gemini 4 Neon (Google, effort extra high) التحديث إلى `a699128f` ثم النقل إلى بنية الترجمة البسيطة المتوافقة مع `zref-clever` و`cleveref`.
 
-The Open Logic Project contributors wrote the English text. GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra translated it into Classical Arabic and revised the wording. GPT-6 Sol in OpenAI Codex at reasoning effort ultra typeset and assembled the classical edition and worked on the EPUB conversion. GPT-6 Astra in OpenAI Codex at reasoning effort ultra corrected the direction of Latin function names and Unicode mappings in the PDF. GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra corrected the quantifier rules. GPT-6 Astra (ChatGPT Pro mode) translated the November English changes and proposed corrections, rebuilt the classical edition and prepared the layout migration and documentation. Claude Opus 5.5 (Anthropic) at effort max integrated and checked the November work, addressed three earlier English errors, checked the classical EPUB and coordinated the later update. Gemini 4 Neon (Google) at extra high effort prepared the update to a699128f, right-to-left typesetting fixes and packaging tools. GPT-6 Astra (ChatGPT Pro mode) checked the current sources, repaired omissions and prepared this release. This independent AI translation has no claim of human or native-speaker review or endorsement by the Open Logic Project.
+يُنشر هذا النص بموجب [رخصة المشاع الإبداعي: نَسْبُ المُصنَّف 4.0 الدولية](https://creativecommons.org/licenses/by/4.0/deed.ar). و[للصور](https://github.com/OpenLogicProject/photos) شروطها الخاصة، وهي مذكورة في قسم مصادر الصور في آخر الكتاب. وخطّا Scheherazade وXITS Math منشوران بموجب SIL Open Font License (`fonts/scheherazade-2.100/OFL.txt` و`fonts/vendor/xits-1.302/OFL.txt`).
 
-## Provenance and earlier instructions
-
-The supplied release instructions and credits are preserved byte for byte:
-
-- [README_BUILD_AR.md](edition/README.original.md)
-
-The commands above use the current common layout. Historical release and packaging commands remain in those linked originals.
-
-[Contribution guide](CONTRIBUTING.md) · [Terminology](TERMS.tsv) · [Source status](STATUS.tsv) · [Carried proposed corrections](PROPOSED_CORRECTIONS_CARRIED.tsv) · [Exact migration record](README_MIGRATION.json)
-
-[LICENSE.md](LICENSE.md)
-
-[Earlier migrated README, preserved exactly](edition/README.before-instruction-migration.md)
-
-New documentation: CC BY 4.0.
-
-
-## ملفات الناتج / Output filenames (26.12)
-
-- `open-logic-complete-ar-classical.pdf`
-- `open-logic-debug-ar-classical.pdf`
-
-The source filenames stay unchanged. `latexmk` writes `<source>-ar-classical.pdf`, including commands run in `content/`. The matching auxiliary files use the same suffix. Each driver supplies its original basename as `\oljobname`, so the complete-text tags are loaded.
+[ترجمات أخرى](https://kokunoyumeto.github.io/OpenLogic-translations/)

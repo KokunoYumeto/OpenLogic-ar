@@ -21,7 +21,7 @@
 في الطرف الأيمن، والتعريف بالإحالة إلى الذات ليس من قواعد حساب لامبدا.
 أما إذا كتبنا، مثلًا،
 \[
-\fn{Mult} \ident \lambd[ab][{\OLId{latin-ordinary}{a}} (\fn{Add}\, {\OLId{latin-ordinary}{b}}) \num {\OLMathNumeral{0}}]
+\fn{Mult} \ident \lambd[{\OLId{latin-ordinary}{a}}{\OLId{latin-ordinary}{b}}][{\OLId{latin-ordinary}{a}} (\fn{Add}\, {\OLId{latin-ordinary}{b}}) {\OLMathNumeral{0}}]
 \]
 فليس في الطرف الأيمن إلا حدود سبقت معرفتها، ومنها~$\fn{Add}$؛ فيمكن
 أن نحل تعريف~$\fn{Add}$ محله، فنحصل على حد لامبدا خالص لـ~$\fn{Mult}$.
@@ -35,7 +35,7 @@ $\fn{Add}'$، كررنا الإحلال حتى لا يبقى إلا تركيب �
   \fn{Fac} & \ident
   \lambd[{\OLId{latin-ordinary}{n}}][\fn{IsZero}\, {\OLId{latin-ordinary}{n}}\, \num{{\OLMathNumeral{1}}}] \\
     & \qquad (\fn{Mult}\, {\OLId{latin-ordinary}{n}}
-      ((\lambd[{\OLId{latin-ordinary}{n}}][\fn{IsZero}\, {\OLId{latin-ordinary}{n}}\, \num{{\OLMathNumeral{1}}}\,
+      ((\lambd[{\OLId{latin-ordinary}{n}}][\fn{IsZero}\, {\OLId{latin-ordinary}{n}}\, \num {\OLMathNumeral{1}}\,
         (\fn{Mult}\, {\OLId{latin-ordinary}{n}}\, (\fn{Fac}(\fn{Pred}\, {\OLId{latin-ordinary}{n}})))])
       (\fn{Pred}\, {\OLId{latin-ordinary}{n}})))
 \end{align*}
@@ -49,12 +49,11 @@ $\fn{Add}'$، كررنا الإحلال حتى لا يبقى إلا تركيب �
 \fn{Fac}' \ident \lambd[{\OLId{latin-ordinary}{g}}][\lambd[{\OLId{latin-ordinary}{n}}][\fn{IsZero} \, {\OLId{latin-ordinary}{n}} \, \num {\OLMathNumeral{1}}\, (\fn{Mult} \, {\OLId{latin-ordinary}{n}}\, ({\OLId{latin-ordinary}{g}} (\fn{Pred} {\OLId{latin-ordinary}{n}})))]]
 \]
 وهذا الحد، عند تطبيقه في~${\OLId{latin-ordinary}{f}}$، أي~$\fn{Fac}'\,{\OLId{latin-ordinary}{f}}$، يمثل دالة المضروب
-أيضًا. وإذا أخذنا~$\fn{Fac}'$ عملية تقبل ممثلًا لدالة عددية وتردّ
-ممثلًا آخر، وافق~$\fn{Fac'}\,{\OLId{latin-ordinary}{f}}$ الحد~${\OLId{latin-ordinary}{f}}$ عند مدخلات أعداد تشيرش،
-متى كان~${\OLId{latin-ordinary}{f}}$ ممثلًا للمضروب. غير أن هذا الاتفاق العددي لا يقتضي وحده
-التكافؤ بحسب~$\beta$ بين الحدين. فالحد~${\OLId{latin-ordinary}{f}}$ الذي يستوفي المعادلة الأقوى
-$\fn{Fac}'\,{\OLId{latin-ordinary}{f}}\equal[\beta]{\OLId{latin-ordinary}{f}}$ هو الذي يسمى \emph{نقطة ثابتة} لـ~$\fn{Fac}'$.
-والإنشاء الآتي يعطينا نقطة ثابتة كهذه ويثبت تمثيلها دالة المضروب.
+أيضًا. أي إننا إذا عددنا~$\fn{Fac}'$ دالة تقبل دالة وتردّ
+دالة، فإن قيمة~$\fn{Fac'}\,{\OLId{latin-ordinary}{f}}$ ليست إلا~${\OLId{latin-ordinary}{f}}$،
+متى كانت~${\OLId{latin-ordinary}{f}}$ دالة المضروب. والدالة~${\OLId{latin-ordinary}{f}}$ التي لها الخاصية
+$\fn{Fac}' \, {\OLId{latin-ordinary}{f}} \equal[\beta] {\OLId{latin-ordinary}{f}}$ تسمى \emph{نقطة ثابتة} لـ~$\fn{Fac}'$.
+فالمضروب إذن نقطة ثابتة لـ~$\fn{Fac}'$.
 
 وفي حساب لامبدا حدود تستخرج لحد معطى نقطة ثابتة؛ وبها نحول حدًا
 كـ~$\fn{Fac}'$ إلى تعريف فعلي للمضروب.
@@ -63,41 +62,41 @@ $\fn{Fac}'\,{\OLId{latin-ordinary}{f}}\equal[\beta]{\OLId{latin-ordinary}{f}}$ �
   \ollabel{defn:Turing-Y}
   \emph{مركّب~Y} هو الحد:
   \[
-  {\OLId{latin-looped}{Y}} \ident (\lambd[ux][{\OLId{latin-ordinary}{x}}(uux)])(\lambd[ux][{\OLId{latin-ordinary}{x}}(uux)]).
+  {\OLId{latin-looped}{Y}} \ident (\lambd[{\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{x}}({\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{x}})])(\lambd[{\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{x}}({\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{x}})]).
   \]
 \end{defn}
 
 \begin{thm}
-  للحد~${\OLId{latin-looped}{Y}}$ الخاصية~$Yg \red {\OLId{latin-ordinary}{g}}(Yg)$ لأي حد~${\OLId{latin-ordinary}{g}}$؛ ولذلك يكون~$Yg$
+  للحد~${\OLId{latin-looped}{Y}}$ الخاصية~${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}} \red {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}})$ لأي حد~${\OLId{latin-ordinary}{g}}$؛ ولذلك يكون~${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$
   نقطة ثابتة لـ~${\OLId{latin-ordinary}{g}}$.
 \end{thm}
 
 \begin{proof}
-  رمز إلى~$(\lambd[ux][{\OLId{latin-ordinary}{x}}(uux)])$ بـ~${\OLId{latin-looped}{U}}$ اختصارًا، فيكون~${\OLId{latin-looped}{Y}} \ident UU$.
+  رمز إلى~$(\lambd[{\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{x}}({\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{x}})])$ بـ~${\OLId{latin-looped}{U}}$ اختصارًا، فيكون~${\OLId{latin-looped}{Y}} \ident {\OLId{latin-looped}{U}}{\OLId{latin-looped}{U}}$.
   وحينئذ
   \begin{align*}
-    {\OLId{latin-looped}{Y}} {\OLId{latin-ordinary}{g}} &\ident (\lambd[ux][{\OLId{latin-ordinary}{x}}(uux)]){\OLId{latin-looped}{U}}\,{\OLId{latin-ordinary}{g}} \\
-    &\red (\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{x}}(UUx)]){\OLId{latin-ordinary}{g}}\\
-    & \red {\OLId{latin-ordinary}{g}}(UUg) \ident {\OLId{latin-ordinary}{g}}(Yg).
+    {\OLId{latin-looped}{Y}} {\OLId{latin-ordinary}{g}} &\ident (\lambd[{\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{x}}({\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{x}})]){\OLId{latin-looped}{U}}\,{\OLId{latin-ordinary}{g}} \\
+    &\red (\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{x}}({\OLId{latin-looped}{U}}{\OLId{latin-looped}{U}}{\OLId{latin-ordinary}{x}})]){\OLId{latin-ordinary}{g}}\\
+    & \red {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{U}}{\OLId{latin-looped}{U}}{\OLId{latin-ordinary}{g}}) \ident {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}).
   \end{align*}
-  فالحدان~${\OLId{latin-ordinary}{g}}(Yg)$ و$Yg$ يختزلان كلاهما إلى~${\OLId{latin-ordinary}{g}}(Yg)$؛ ومن ثم
-  ${\OLId{latin-ordinary}{g}}(Yg) \equal[\beta] Yg$، وهو عين كون~$Yg$ نقطة ثابتة لـ~${\OLId{latin-ordinary}{g}}$.
+  فالحدان~${\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}})$ و${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$ يختزلان كلاهما إلى~${\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}})$؛ ومن ثم
+  ${\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}) \equal[\beta] {\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$، وهو عين كون~${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$ نقطة ثابتة لـ~${\OLId{latin-ordinary}{g}}$.
 \end{proof}
 
-ولما كان~$Yg$ يحتوي موضع اختزال، جاز أن نسلك به اختزالًا لا ينتهي:
+ولما كان~${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$ موضع اختزال، أمكن للاختزال أن يمضي بلا نهاية:
 \begin{align*}
   {\OLId{latin-looped}{Y}} {\OLId{latin-ordinary}{g}} &\red {\OLId{latin-ordinary}{g}} ({\OLId{latin-looped}{Y}} {\OLId{latin-ordinary}{g}}) \\
     &\red {\OLId{latin-ordinary}{g}} ({\OLId{latin-ordinary}{g}} ({\OLId{latin-looped}{Y}} {\OLId{latin-ordinary}{g}})) \\
     &\red {\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{g}} ({\OLId{latin-ordinary}{g}} ({\OLId{latin-looped}{Y}} {\OLId{latin-ordinary}{g}})))\\
     &\ldots
 \end{align*}
-فيجوز أن نتصور~$Yg$ تداخلًا لتطبيقات~${\OLId{latin-ordinary}{g}}$ يتكرر بلا نهاية. وإذا طبقنا~${\OLId{latin-ordinary}{g}}$ فيه مرة أخرى، لم نزد---بهذا التصور---شيئًا؛
-فتطبيق~${\OLId{latin-ordinary}{g}}$ في~${\OLId{latin-ordinary}{g}}$ المطبقة عددًا لا نهاية له من المرات في~$Yg$
-يظل تطبيقًا لـ~${\OLId{latin-ordinary}{g}}$ في~$Yg$ عددًا لا نهاية له من المرات.
+فيجوز أن نتصور~${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$ كأنه~${\OLId{latin-ordinary}{g}}$ مطبّقًا في نفسه عددًا لا نهاية له من المرات. وإذا طبقنا~${\OLId{latin-ordinary}{g}}$ فيه مرة أخرى، لم نزد---بهذا التصور---شيئًا؛
+فتطبيق~${\OLId{latin-ordinary}{g}}$ في~${\OLId{latin-ordinary}{g}}$ المطبقة عددًا لا نهاية له من المرات في~${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$
+يظل تطبيقًا لـ~${\OLId{latin-ordinary}{g}}$ في~${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$ عددًا لا نهاية له من المرات.
 
 وينبغي التمييز هنا بين مسالك الاختزال. فمتتالية اختزال~$\beta$ السابقة، المبدوءة
-بـ~$Yg$، لا تنتهي. وإذا طبقنا~$Yg$ في حد ما، كان من مسالك اختزال
-$(Yg){\OLId{latin-looped}{N}}$ المرور بالحدود~$({\OLId{latin-ordinary}{g}}(Yg)){\OLId{latin-looped}{N}}$ ثم~$({\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{g}}(Yg))){\OLId{latin-looped}{N}}$، وهكذا بلا نهاية.
+بـ~${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$، لا تنتهي. وإذا طبقنا~${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$ في حد ما، كان من مسالك اختزال
+$({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}){\OLId{latin-looped}{N}}$ المرور بالحدود~$({\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}})){\OLId{latin-looped}{N}}$ ثم~$({\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}))){\OLId{latin-looped}{N}}$، وهكذا بلا نهاية.
 ومع ذلك قد يوجد مسلك \emph{آخر} ينتهي إلى صورة سوية.
 
 ولنر ذلك في المضروب. عرّف~$\fn{Fac}$ بأنه~${\OLId{latin-looped}{Y}}\, \fn{Fac}'$، أي نقطة
@@ -139,7 +138,7 @@ $(Yg){\OLId{latin-looped}{N}}$ المرور بالحدود~$({\OLId{latin-ordina
 بحيث}
 {\OLId{latin-looped}{G}}\,{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}} \dots {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{n}} & \equal[\beta] \Subst{{\OLId{latin-looped}{N}}}{{\OLId{latin-looped}{G}}}{{\OLId{latin-ordinary}{g}}}.
 \intertext{إذ بحسب مبرهنة النقطة الثابتة،}
-{\OLId{latin-looped}{G}} \ident ({\OLId{latin-looped}{Y}} \lambd[{\OLId{latin-ordinary}{g}}][\lambd[{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}\dots {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{n}}][{\OLId{latin-looped}{N}}]]) & \red (\lambd[{\OLId{latin-ordinary}{g}}][\lambd[{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}\dots {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{n}}][{\OLId{latin-looped}{N}}]])({\OLId{latin-looped}{Y}} \lambd[{\OLId{latin-ordinary}{g}}][\lambd[{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}\dots {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{n}}][{\OLId{latin-looped}{N}}]])\\
+{\OLId{latin-looped}{G}} \ident ({\OLId{latin-looped}{Y}} \lambd[{\OLId{latin-ordinary}{g}}][\lambd[{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}\dots {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{n}}][{\OLId{latin-looped}{N}}]]) & \red \lambd[{\OLId{latin-ordinary}{g}}][\lambd[{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}\dots {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{n}}][{\OLId{latin-looped}{N}}]]({\OLId{latin-looped}{Y}} \lambd[{\OLId{latin-ordinary}{g}}][\lambd[{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}\dots {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{n}}][{\OLId{latin-looped}{N}}]])\\
 & \ident (\lambd[{\OLId{latin-ordinary}{g}}][\lambd[{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}\dots {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{n}}][{\OLId{latin-looped}{N}}]])\,{\OLId{latin-looped}{G}}
 \intertext{وبالتالي}
 {\OLId{latin-looped}{G}}\,{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}} \dots {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{n}}
@@ -149,22 +148,22 @@ $(Yg){\OLId{latin-looped}{N}}$ المرور بالحدود~$({\OLId{latin-ordina
 \end{align*}
 وهذا عين السلوك الذي نصت عليه المعادلة العودية.
 
-ومركّب~${\OLId{latin-looped}{Y}}$ في \olref{defn:Turing-Y} من وضع آلان تورنغ. ومركّب كاري
-المفارقي صيغة أخرى نرمز إليها بـ~${\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}$:
+ومركّب~${\OLId{latin-looped}{Y}}$ في \olref{defn:Turing-Y} من وضع آلان تورنغ. وقد اقترح ألونزو تشيرش
+صيغة أخرى نرمز إليها بـ~${\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}$:
 \[
-{\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}} \ident \lambd[{\OLId{latin-ordinary}{g}}][(\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}(xx)])(\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}(xx)])].
+{\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}} \ident \lambd[{\OLId{latin-ordinary}{g}}][(\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{x}})])(\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{x}})])].
 \]
-ومركّب كاري أضعف قليلًا من مركّب تورنغ: فهو يحقق
+ومركّب تشيرش أضعف قليلًا من مركّب تورنغ: فهو يحقق
 ${\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}} \equal[\beta] {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}})$، ولا يحقق~${\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}} \bred {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}})$.
-وليكن~${\OLId{latin-looped}{V}}$ الحد~$\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}(xx)]$، حتى يكون~${\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}} \ident \lambd[{\OLId{latin-ordinary}{g}}][VV]$.
+وليكن~${\OLId{latin-looped}{V}}$ الحد~$\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{x}})]$، حتى يكون~${\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}} \ident \lambd[{\OLId{latin-ordinary}{g}}][{\OLId{latin-looped}{V}}{\OLId{latin-looped}{V}}]$.
 فنجد
 \begin{align*}
-  VV & \ident (\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}(xx)]){\OLId{latin-looped}{V}} \red {\OLId{latin-ordinary}{g}}(VV)
+  {\OLId{latin-looped}{V}}{\OLId{latin-looped}{V}} & \ident (\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{x}})]){\OLId{latin-looped}{V}} \red {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{V}}{\OLId{latin-looped}{V}})
   \text{ ومن ثم}\\
-  {\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}} & \ident (\lambd[{\OLId{latin-ordinary}{g}}][VV]){\OLId{latin-ordinary}{g}} \red VV \red {\OLId{latin-ordinary}{g}}(VV) \text{، وكذلك}\\
-  {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}}) & \ident {\OLId{latin-ordinary}{g}}((\lambd[{\OLId{latin-ordinary}{g}}][VV]){\OLId{latin-ordinary}{g}}) \red {\OLId{latin-ordinary}{g}}(VV).
+  {\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}} & \ident (\lambd[{\OLId{latin-ordinary}{g}}][{\OLId{latin-looped}{V}}{\OLId{latin-looped}{V}}]){\OLId{latin-ordinary}{g}} \red {\OLId{latin-looped}{V}}{\OLId{latin-looped}{V}} \red {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{V}}{\OLId{latin-looped}{V}}) \text{، وكذلك}\\
+  {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}}) & \ident {\OLId{latin-ordinary}{g}}((\lambd[{\OLId{latin-ordinary}{g}}][{\OLId{latin-looped}{V}}{\OLId{latin-looped}{V}}]){\OLId{latin-ordinary}{g}}) \red {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{V}}{\OLId{latin-looped}{V}}).
 \end{align*}
-فالحدان~${\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}}$ و${\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}})$ يردان إلى حد مشترك هو~${\OLId{latin-ordinary}{g}}(VV)$؛ ولذلك
+فالحدان~${\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}}$ و${\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}})$ يردان إلى حد مشترك هو~${\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{V}}{\OLId{latin-looped}{V}})$؛ ولذلك
 ${\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}} \equal[\beta] {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}_{\OLId{latin-looped}{C}}{\OLId{latin-ordinary}{g}})$. وهذه المساواة تكفي لكثير من التطبيقات.
 
 \end{document}

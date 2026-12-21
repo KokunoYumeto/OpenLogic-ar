@@ -42,7 +42,7 @@ $\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]$، ولا 
 \AxiomC{$\lexists[{\OLId{latin-ordinary}{x}}][\Atom{!A}{x}]$}
 \AxiomC{[$\Atom{!A}{a}$]$^{\OLId{latin-ordinary}{n}}$}
 \DeduceC{$!C$}
-\DischargeRule{\Elim{\lexists}}{n}
+\DischargeRule{\Elim{\lexists}}{{\OLId{latin-ordinary}{n}}}
 \BinaryInfC{$!C$}
 \DisplayProof
 \end{defish}
@@ -53,8 +53,7 @@ $\lexists[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]$، وهي 
 ويسمى~${\OLId{latin-ordinary}{a}}$ \emph{المتغير المميَّز} لاستدلال
 \Elim{\lexists}.
 
-وتسمى قيود عدم الورود المتقدمة، كلٌّ بحسب قاعدته من
-\Intro{\lforall} و~\Elim{\lexists}، \emph{شروط المتغير المميَّز}.
+ويسمى الشرط الذي يقضي بألا يقع المتغير المميَّز لا في المقدمات ولا في أي فرض !!{undischarged} في ال!!{derivation}s المؤدية إلى مقدمات استدلال \Intro{\lforall} أو~\Elim{\lexists} \emph{شرط المتغير المميَّز}.
 
 \begin{explain}
 تذكّر الاصطلاح القائل إننا عندما تكون~$!A$ !!a{formula} يكون فيها
@@ -79,7 +78,7 @@ $\Intro\lforall$.
 \end{explain}
 
 \begin{explain}
-أما~\Intro{\lexists} و\Elim{\lforall} فلا يلزمهما شرط المتغير المميَّز؛ ويجوز اختيار الحد المغلق~${\OLId{latin-ordinary}{t}}$ كيف اتفق.
+أما~\Intro{\lexists} و\Elim{\lforall} فلا قيود فيهما، ويمكن أن يكون الحد~${\OLId{latin-ordinary}{t}}$ أي شيء، فلا نحتاج إلى مراعاة أي شروط.
 وأما~\Elim{\lexists} و\Intro{\lforall} فشرطهما ألا يقع ال!!{constant}~${\OLId{latin-ordinary}{a}}$ في النتيجة أو في فرض
 !!{undischarged}. وهذا شرط السلامة: فلا
 !!{derive}s النظام إلا !!{sentence}s تلزم عن فروضه ال!!{undischarged}.
@@ -89,7 +88,7 @@ $\Intro\lforall$.
   \AxiomC{$\Discharge{!A({\OLId{latin-ordinary}{a}})}{{\OLMathNumeral{1}}}$}
   \RightLabel{*\Intro{\lforall}}
   \UnaryInfC{$\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]$}
-  \DischargeRule{\Elim{\lexists}}{1}
+  \RightLabel{\Elim{\lexists}}
   \BinaryInfC{$\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]$}
 \end{prooftree}
 لكن~$\lexists[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})] \Entails/ \lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]$.

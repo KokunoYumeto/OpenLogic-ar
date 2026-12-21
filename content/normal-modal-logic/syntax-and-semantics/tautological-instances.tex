@@ -43,13 +43,12 @@
 
 \begin{proof}
   بالاستقراء على~$!A$.
-  % تصحيح لغوي (0416-N1): أُسند الحكم صراحة إلى كل واحد من الحدين.
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{يصدق كل من
       $\pSat/{{\OLId{latin-ordinary}{v}}}{\lfalse}$ و$\mSat/{{\OLId{latin-looped}{M}}}{\lfalse}[{\OLId{latin-ordinary}{w}}]$}.}{}
   \tagitem{prvTrue}{\indcase{!A}{\ltrue}{يصدق كل من
       $\pSat{{\OLId{latin-ordinary}{v}}}{\ltrue}$ و$\mSat{{\OLId{latin-looped}{M}}}{\ltrue}[{\OLId{latin-ordinary}{w}}]$}.}{}
-  \item \indcase{!A}{p_i}{%
+  \item \indcase{!A}{{\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{i}}}{%
     \begin{align*}
       \pSat{{\OLId{latin-ordinary}{v}}}{{\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{i}}} \Leftrightarrow {} & \pAssign{{\OLId{latin-ordinary}{v}}}({\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{i}}) = \True \\
       & \qquad \text{بتعريف~$\pSat{{\OLId{latin-ordinary}{v}}}{{\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{i}}}$}\\
@@ -70,7 +69,7 @@
         \Leftrightarrow {} &
         \mSat{{\OLId{latin-looped}{M}}}{\SSubst{\lnot !B}{\subst{!D_{\OLMathNumeral{1}}}{{\OLId{latin-ordinary}{p}}_{\OLMathNumeral{1}}}, \dots,
           \subst{!D_{\OLId{latin-ordinary}{n}}}{{\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{n}}}}}[{\OLId{latin-ordinary}{w}}]\\
-        &\qquad \text{بتعريف~$\mSat{{\OLId{latin-looped}{M}}}{}[{\OLId{latin-ordinary}{w}}]$}.
+        &\qquad \text{بتعريف~$\pSat{{\OLId{latin-ordinary}{v}}}{}$}.
       \end{align*}}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
       \begin{align*}
@@ -121,7 +120,7 @@
       \end{align*}}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
       \begin{align*}
-        \pSat{{\OLId{latin-ordinary}{v}}}{!B \liff !C} \Leftrightarrow {} &
+        \pSat{{\OLId{latin-ordinary}{v}}}{!B \lif !C} \Leftrightarrow {} &
         \text{إما } \pSat{{\OLId{latin-ordinary}{v}}}{!B} \text{ و } \pSat{{\OLId{latin-ordinary}{v}}}{!C}\\
         & \text{أو } \pSat/{{\OLId{latin-ordinary}{v}}}{!B} \text{ و } \pSat/{{\OLId{latin-ordinary}{v}}}{!C}\\
         &\qquad \text{بتعريف~$\pSat{{\OLId{latin-ordinary}{v}}}{}$}\\
@@ -148,12 +147,10 @@
 \end{prop}
 
 \begin{proof}
-  نسلك طريق المعاكس النقيض. ولنفترض أنه في نموذج ما~$\mModel{M}$
-  وعالم~${\OLId{latin-ordinary}{w}}$ تتحقق
-  \[
-    \mSat/{{\OLId{latin-looped}{M}}}{\SSubst{!A}{\subst{!D_{\OLMathNumeral{1}}}{{\OLId{latin-ordinary}{p}}_{\OLMathNumeral{1}}}, \dots,
-      \subst{!D_{\OLId{latin-ordinary}{n}}}{{\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{n}}}}}[{\OLId{latin-ordinary}{w}}].
-  \]
+  نسلك طريق المعاكس النقيض. ولنفترض أن~$!A$ بحيث
+  $\mSat/{{\OLId{latin-looped}{M}}}{\SSubst{!A}{\subst{!D_{\OLMathNumeral{1}}}{{\OLId{latin-ordinary}{p}}_{\OLMathNumeral{1}}}, \dots,
+    \subst{!D_{\OLId{latin-ordinary}{n}}}{{\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{n}}}}}[{\OLId{latin-ordinary}{w}}]$،
+  في نموذج ما~$\mModel{M}$ وعالم~${\OLId{latin-ordinary}{w}}$.
   ونختار التعيين~$\pAssign{{\OLId{latin-ordinary}{v}}}$ بإيجاب~$\pAssign{{\OLId{latin-ordinary}{v}}}({\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{i}}) = \True$
   متى وفقط متى كان~$\mSat{{\OLId{latin-looped}{M}}}{!D_{\OLId{latin-ordinary}{i}}}[{\OLId{latin-ordinary}{w}}]$؛ أما~$\pAssign{{\OLId{latin-ordinary}{v}}}$
   فليأخذ قيمًا كيف اتفق عند~${\OLId{latin-ordinary}{q}} \notin \{{\OLId{latin-ordinary}{p}}_{\OLMathNumeral{1}}, \dots, {\OLId{latin-ordinary}{p}}_{\OLId{latin-ordinary}{n}} \}$.

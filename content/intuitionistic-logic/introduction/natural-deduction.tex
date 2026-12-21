@@ -50,7 +50,7 @@
 إذا كان لدينا البناءان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$ لــ$!A_{\OLMathNumeral{1}}$ و$!A_{\OLMathNumeral{2}}$ على الترتيب،
 كان لدينا بناء لــ$!A_{\OLMathNumeral{1}} \land !A_{\OLMathNumeral{2}}$، وهو الزوج~$\tuple{{\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}, {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}}$.
 
-وبناء~$!A_{\OLMathNumeral{1}} \land !A_{\OLMathNumeral{2}}$ في تأويل BHK زوج~$\tuple{{\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}, {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}}$. فإذا
+وبناء~$!A_{\OLMathNumeral{1}} \land !A_{\OLMathNumeral{1}}$ في تأويل BHK زوج~$\tuple{{\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}, {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}}$. فإذا
 أعطي هذا الزوج حصل بناء كل معطوف: فــ${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ بناء لــ$!A_{\OLMathNumeral{1}}$، و${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$ بناء
 لــ$!A_{\OLMathNumeral{2}}$.
 
@@ -59,7 +59,7 @@
 \begin{defish}
   \AxiomC{$\Discharge{!A}{{\OLId{latin-ordinary}{u}}}$}
   \DeduceC{$!B$}
-  \DischargeRule{$\Intro{\lif}$}{u}
+  \DischargeRule{$\Intro{\lif}$}{{\OLId{latin-ordinary}{u}}}
   \UnaryInfC{$!A \lif !B$}
   \DisplayProof
 \hfill
@@ -99,7 +99,7 @@
 \DeduceC{$!C$}
 \AxiomC{$\Discharge{!B}{{\OLId{latin-ordinary}{n}}}$}
 \DeduceC{$!C$}
-\DischargeRule{\Elim{\lor}}{n}
+\DischargeRule{\Elim{\lor}}{{\OLId{latin-ordinary}{n}}}
 \TrinaryInfC{$!C$}
 \DisplayProof
 \end{defish}
@@ -137,7 +137,7 @@ $!B_{\OLMathNumeral{1}}$، \dots، $!B_{\OLId{latin-ordinary}{n}}$. ومن ثم 
 \AxiomC{$\Discharge{!A}{{\OLId{latin-ordinary}{n}}}$}
 \noLine
 \DeduceC{$\lfalse$}
-\DischargeRule{\Intro{\lnot}}{n}
+\DischargeRule{\Intro{\lnot}}{{\OLId{latin-ordinary}{n}}}
 \UnaryInfC{$\lnot !A$}
 \DisplayProof
 \hfill
@@ -159,9 +159,9 @@ $!B_{\OLMathNumeral{1}}$، \dots، $!B_{\OLId{latin-ordinary}{n}}$. ومن ثم 
     \AxiomC{$\Discharge{!A \lif \lfalse}{{\OLMathNumeral{1}}}$}
     \RightLabel{\Elim\lif}
     \BinaryInfC{$\lfalse$}
-    \DischargeRule{\Intro\lif}{1}
+    \DischargeRule{\Intro\lif}{{\OLMathNumeral{1}}}
     \UnaryInfC{$(!A \lif \lfalse)\lif \lfalse$}
-    \DischargeRule{\Intro\lif}{2}
+    \DischargeRule{\Intro\lif}{{\OLMathNumeral{2}}}
     \UnaryInfC{$!A \lif (!A \lif \lfalse) \lif \lfalse$}
   \end{prooftree}
 
@@ -174,11 +174,11 @@ $!B_{\OLMathNumeral{1}}$، \dots، $!B_{\OLId{latin-ordinary}{n}}$. ومن ثم 
     \BinaryInfC{$!A \land !B$}
     \RightLabel{\Elim\lif}
     \BinaryInfC{$!C$}
-    \DischargeRule{\Intro\lif}{1}
+    \DischargeRule{\Intro\lif}{{\OLMathNumeral{1}}}
     \UnaryInfC{$!B \lif !C$}
-    \DischargeRule{\Intro\lif}{2}
+    \DischargeRule{\Intro\lif}{{\OLMathNumeral{2}}}
     \UnaryInfC{$!A \lif (!B \lif !C)$}
-    \DischargeRule{\Intro\lif}{3}
+    \DischargeRule{\Intro\lif}{{\OLMathNumeral{3}}}
     \UnaryInfC{$((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$}
   \end{prooftree}
 
@@ -193,7 +193,7 @@ $!B_{\OLMathNumeral{1}}$، \dots، $!B_{\OLId{latin-ordinary}{n}}$. ومن ثم 
     \UnaryInfC{$!A$}
     \RightLabel{\Elim\lif}
     \BinaryInfC{$\lfalse$}
-    \DischargeRule{\Intro\lif}{1}
+    \DischargeRule{\Intro\lif}{{\OLMathNumeral{1}}}
     \UnaryInfC{$(!A \land (!A \lif \lfalse))\lif \lfalse$}
   \end{prooftree}
 
@@ -207,13 +207,13 @@ $!B_{\OLMathNumeral{1}}$، \dots، $!B_{\OLId{latin-ordinary}{n}}$. ومن ثم 
     \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
     \RightLabel{\Elim\lif}
     \BinaryInfC{$\lfalse$}
-    \DischargeRule{\Intro\lif}{1}
+    \DischargeRule{\Intro\lif}{{\OLMathNumeral{1}}}
     \UnaryInfC{$!A \lif \lfalse$}
     \RightLabel{\Intro\lor}
     \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
     \RightLabel{\Elim\lif}
     \BinaryInfC{$\lfalse$}
-    \DischargeRule{\Intro\lif}{2}
+    \DischargeRule{\Intro\lif}{{\OLMathNumeral{2}}}
     \UnaryInfC{$((!A \lor (!A \lif \lfalse))\lif \lfalse)\lif \lfalse$}
   \end{prooftree}
 \end{enumerate}
