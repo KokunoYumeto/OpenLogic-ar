@@ -1,0 +1,85 @@
+STYLE SHEET: the own texts of six Open Logic textbooks, translated into Arabic (Modern Standard) (ar)
+Fork 1 (session 5c7e951b, Claude Opus 5.5 at effort max), 21 Dec 2026. Read all of it before block 1.
+
+WHAT THIS IS
+The Open Logic Project (Richard Zach and others, CC BY 4.0) has seven textbooks. Each book is built from chapters of the Open Logic
+Text, which we have already translated into Arabic (Modern Standard) (the folder F:/olp_lang_20261220/min/ar/content), and from a few texts of its own: a preface,
+introductions, chapter summaries, some chapters and sections of its own, and the main file that puts the book together. Richard Zach
+asked (1 Dec 2026) for the textbooks in his localization layout, locale/<id>/textbooks. Sets, Logic, Computation is done in Arabic (Modern Standard) already. Your task: translate the own
+texts of the other books, every file listed in mapping.tsv, into Arabic (Modern Standard), then write the README of each book and its strings.
+Authors: Incompleteness and Computability (IC), Boxes and Diamonds (BD), Sequents, Proofs, Types (SPT): Richard Zach. What If? (WI):
+Audrey Yap and Richard Zach. Intermediate Logic (IL): Michael Hallett and Richard Zach. Set Theory (ST): Tim Button.
+
+THE TEXT IS THE ENGLISH AS WRITTEN
+- Translate Richard Zach's English (upstream master 0c87d6b9) as it stands. Add nothing: no notes, no explanations, no translator's
+  remarks, no corrections of the English, no glossary, no "[sic]". Omit nothing: every sentence, footnote, caption, item, heading,
+  table cell and word inside a formula's \text{...} is translated.
+- Where the English looks wrong to you (a mathematical slip, a wrong reference, a typo), translate it as written and record the place
+  in FINDINGS.tsv (columns: file, line, the English, what seems wrong, why). These go to a separate list for Richard; nothing of it
+  goes into the translation.
+- No placeholders: never "=", "unchanged", "[translation]", "...", an English line left in place of its translation, or a paraphrase
+  of several lines put on one line with the others emptied. The helper rejects some of these; the rest is your responsibility.
+
+TERMS AND STYLE: OUR EXISTING TRANSLATION IS THE STANDARD
+- The glossary (support/GLOSSARY.tsv): our term register for Arabic (Modern Standard) (TERMS.tsv) and the token words of the locale
+  (\settexttoken lines of open-logic-config.sty). Use these terms.
+- The translated chapters in F:/olp_lang_20261220/min/ar/content are the standard for every term, name, notation and phrasing. A summary or a preface speaks of
+  chapters, definitions and theorems that are in those chapters: open the translated chapter and use its words, and its chapter and
+  section titles when the text names them. The English originals of the chapters are in F:/olp_lang_20261220/z/OpenLogic/content/
+  with the same paths, for side-by-side reading.
+- Our translation of the own texts of Sets, Logic, Computation into Arabic (Modern Standard) (F:/olp_lang_20261220/tb/ar.py: PREFACE, SUMMARIES, GLOSSARY_TEX, README) is the model for register and style of prefaces and summaries; IL's summaries 1-12 are those same texts, and the build takes them from there.
+- The words used in the books' frames: "Summary" = ملخص, "Appendices" = ملاحق, "Fig." = شكل.
+- Names of people as in the translated chapters (the biographies chapter); titles of cited works stay in their original language;
+  \cite keys, \label and \zcref keys, file names, paths and URLs are never translated.
+- Quotation marks, punctuation and number forms as the translated chapters use them.
+
+LATEX: EXACT
+- Every command, environment, label, reference, \olimport line, \input line, token and formula stays exactly as in the source. The
+  helper reinserts the protected inline formulas (one ¤ per span, in order); where the order of formulas must change in your
+  sentence, write the exact LaTeX of the formula on that line instead of ¤. Never write mathematics as plain text or with Unicode
+  symbols in place of the LaTeX.
+- Tokens: the source uses the Open Logic token syntax (!!{sentence}, !!{structure}s, !!a{...}, !!^{...}, !A, !B, and similar).
+  Write each such construct exactly as the translated chapters of Arabic (Modern Standard) write the same construct: before block 1, look up three
+  or four occurrences of the tokens of your first block in F:/olp_lang_20261220/min/ar/content and their English originals, and follow them.
+- Translate words inside \text{...}, \textit{...}, \emph{...}, \textbf{...}, \mbox{...}, captions, \chapter{...}, \section{...},
+  \olsection{...}, \part{...}, \item[...] labels and figure or diagram labels.
+- In the main files (IC-main, IL-main, ST-main, WI-main, BD-main, SPT-main) leave these lines as COPY: \chapter{Biographies},
+  \def\figurename{Fig.}, and the line with open-logic-about; our build replaces them. Translate the rest of these files (part and
+  chapter titles, the sections and statements of their own).
+- In the metadata files translate only the title and subtitle (\setOLPbooktitle, \setOLPbooksubtitle, with the optional short form
+  in [...] if there is one, keeping its line break \\); the other lines are COPY.
+
+HOW TO WORK (tool calls sparse and big: each call re-reads your whole context, so read several files in one command, write a whole
+draft in one call; no runs of small exploratory calls)
+1. Read this sheet, support/GLOSSARY.tsv, mapping.tsv, and F:/olp_lang_20261220/tb/ar.py (our SLC texts), and a few chapters of F:/olp_lang_20261220/min/ar/content.
+2. Translate block by block with the helper, from the run folder F:/olp_lang_20261220/tb7/ar/run:
+     python -I -B reuse.py T view N      (shows block N)
+     write T/draftN.txt                   (the @@ header of each file, then "<line> <translation>" for every starred line)
+     python -I -B reuse.py T apply N only (assembles T/en/<file>.tex and checks it; repair the draft and apply again until clean)
+   Every block, every file, to the end. Then: python -I -B reuse.py T audit
+3. Second reading: read every assembled file in T/en whole against its English source in source/: omissions, terms, names,
+   negations, quantifiers, numbers, formulas, tokens, references. Repair through the draft and apply again, so that the audit holds.
+   Address every helper warning (English words left, commands or digits changed, line counts); explain in CHECKS.md each warning
+   you leave, file by file.
+4. Write, in F:/olp_lang_20261220/tb7/ar/:
+   - readme/<BOOK>.md for BD, IC, IL, SPT, ST, WI: the README of each book in Arabic (Modern Standard), in the form of our SLC
+     README of Arabic (Modern Standard) (the README variable in F:/olp_lang_20261220/tb/ar.py) with the facts of this book from its English README
+     (F:/olp_lang_20261220/z/OpenLogic/textbooks/<book>/README.md): first line "# <translated title>", then one introductory
+     paragraph (it must not begin with #, -, [ or !), then the rest; the licence paragraph names the book's own authors and says that
+     the translation is under the same licence; at the end the YAML block (---, title, lang: ar, author: the book's authors
+     and Open Logic Project, description, ---), as in the model. Links absolute (https://...).
+   - STRINGS.tsv: columns book, key, value; for each of BD, IC, IL, SPT, ST, WI: KEYWORDS (three to five keywords of
+     the book in Arabic (Modern Standard), separated by "; ") and AICOLOPHON (one or two sentences in Arabic (Modern Standard), in the form of the colophon of our
+     SLC: 'ترجمة عربية بالذكاء الاصطناعي، من غير مراجعة بشرية (مجموعة KokunoYumeto). ترجم تمهيد هذا الكتاب وملخصات فصوله ومسرد مصطلحاته Claude Opus 5.5 (Anthropic, effort max)؛ أما النماذج التي ترجمت الفصول فمذكورة في ملف README للترجمة.' -- saying that the book's own texts were translated by Claude Opus 5.5 (Anthropic) at effort xhigh, and
+     that the models that translated the chapters are named in the README of the translation).
+   - CHECKS.md: what you checked, file by file, with the warnings left and why.
+   - CHECK_EVENTS.tsv: file, date (UTC), who = "Claude Opus 5.5 (Anthropic) at effort xhigh, translation agent for ar",
+     type (one of: translation; second reading against the English), outcome.
+   - FINDINGS.tsv (may have no rows beyond the header if the English gave you no doubt).
+5. Your final answer: the counts (files, blocks, warnings left), the paths you wrote, and anything you could not settle, with the
+   file and line.
+
+THE WHOLE TASK
+Every file of mapping.tsv, the six READMEs and the strings, translated and read a second time. There is no sample, no
+first part, no stopping at a block boundary to ask. If your session itself is ended by the environment, your last message gives the
+state (last block applied, files left) so that the work can be resumed.
