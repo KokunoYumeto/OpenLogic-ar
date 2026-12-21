@@ -10,7 +10,7 @@
 
 - [Open Logic Text، النص الكامل](open-logic-complete-ar.pdf): ملف PDF كبير فيه كل المواد، بلا علامات إضافية.
 - [Open Logic Text، نسخة التنقيح](open-logic-debug-ar.pdf): ملف PDF كبير فيه علامات تبيّن ملفات المصدر وأوامر Open Logic Text الخاصة.
-- [Open Logic Text، النص الكامل بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/open-logic-complete-machrek-ar.pdf): النص الكامل نفسه، وأرقام الصيغ والجداول فيه بأرقام المشرق.
+- [Open Logic Text، النص الكامل بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/open-logic-complete-machrek-ar.pdf): النص الكامل نفسه، والأرقام في صيغه بأرقام المشرق.
 
 ## الكتاب الدراسي
 
