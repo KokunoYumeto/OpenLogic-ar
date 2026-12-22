@@ -20,7 +20,7 @@
 
 ## البناء
 
-يتبع هذا المستودع بنية ترجمات OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)): انسخه باسم `locale/ar` داخل مستودع OpenLogic. يلزم توزيع حديث من TeX فيه LuaLaTeX وlatexmk. يختار ملف `latexmkrc` محرّك LuaLaTeX ويضيف `-ar` إلى أسماء ملفات PDF. الخط العربي في `fonts/`، والخطوط وإعدادات الكتابة من اليمين إلى اليسار في `open-logic-rtl.tex`.
+يتبع هذا المستودع بنية ترجمات OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)): انسخه باسم `locale/ar` داخل مستودع OpenLogic. يلزم توزيع حديث من TeX فيه LuaLaTeX وlatexmk. يختار ملف `latexmkrc` محرّك LuaLaTeX ويضيف `-ar` إلى أسماء ملفات PDF. الخط العربي في `fonts/`، والخطوط وإعدادات الكتابة من اليمين إلى اليسار في `open-logic-fonts.sty`.
 
 ```sh
 git clone https://github.com/OpenLogicProject/OpenLogic
