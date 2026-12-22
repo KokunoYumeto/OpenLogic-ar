@@ -16,7 +16,7 @@
 
 ## البناء
 
-يتبع هذا المستودع بنية ترجمات OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)): انسخ الفرع `ar-classical` باسم `locale/ar-classical` داخل مستودع OpenLogic. يلزم توزيع حديث من TeX فيه LuaLaTeX وlatexmk. يختار ملف `latexmkrc` محرّك LuaLaTeX ويضيف `-ar-classical` إلى أسماء ملفات PDF. الخطوط في `fonts/` (خط Scheherazade للنص العربي وخط XITS Math للرموز والأرقام الرياضية العربية الشرقية)، وإعدادات الاتجاه والترميز العربي الشرقي في `open-logic-rtl.tex` و`open-logic-classical-runtime.tex` ووحدات الترميز التراثي المرفقة.
+يتبع هذا المستودع بنية ترجمات OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)): انسخ الفرع `ar-classical` باسم `locale/ar-classical` داخل مستودع OpenLogic. يلزم توزيع حديث من TeX فيه LuaLaTeX وlatexmk. يختار ملف `latexmkrc` محرّك LuaLaTeX ويضيف `-ar-classical` إلى أسماء ملفات PDF. الخطوط في `fonts/` (خط Scheherazade للنص العربي وخط XITS Math للرموز والأرقام الرياضية العربية الشرقية)، وإعدادات الاتجاه والترميز العربي الشرقي في `open-logic-fonts.sty` و`open-logic-classical-runtime.tex` ووحدات الترميز التراثي المرفقة.
 
 ```sh
 git clone https://github.com/OpenLogicProject/OpenLogic
