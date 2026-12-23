@@ -67,22 +67,22 @@ $s'$ مغايرًا في~$x$ لـ$s$ كتبنا~$\varAssign{s'}{s}{x}$. (ويص�
   إذا كان~$s$ إسناد متغيرات لـ!!a{structure}~$\Struct M$،
   وكان~$m \in \Domain{M}$، فإن الإسناد~$\Subst{s}{m}{x}$ هو
   إسناد المتغيرات المعرّف بـ
-  \[\Subst{s}{m}{y} = \begin{cases}
+  \[\Subst{s}{m}{x}(y) = \begin{cases}
     m & \text{إذا كان $y \ident x$}\\
     s(y) & \text{فيما عدا ذلك،}
   \end{cases}\]
   وإذا كان~$X$ !!{variable} علاقة ذا~$n$ مواضع، وكانت~$M \subseteq
   \Domain{M}^n$، فإن~$\Subst{s}{M}{X}$ هو إسناد المتغيرات المعرّف بـ
-  \[\Subst{s}{M}{y} = \begin{cases}
-    M & \text{إذا كان $y \ident X$}\\
-    s(y) & \text{فيما عدا ذلك.}
+  \[\Subst{s}{M}{X}(Y) = \begin{cases}
+    M & \text{إذا كان $Y \ident X$}\\
+    s(Y) & \text{فيما عدا ذلك.}
   \end{cases}\]
   وإذا كان~$u$ !!{variable} دالة ذا~$n$ مواضع، وكانت
   $f\colon \Domain{M}^n \to \Domain{M}$، فإن~$\Subst{s}{f}{u}$ هو
   إسناد المتغيرات المعرّف بـ
-  \[\Subst{s}{f}{y} = \begin{cases}
-    f & \text{إذا كان $y \ident u$}\\
-    s(y) & \text{فيما عدا ذلك.}
+  \[\Subst{s}{f}{u}(v) = \begin{cases}
+    f & \text{إذا كان $v \ident u$}\\
+    s(v) & \text{فيما عدا ذلك.}
   \end{cases}\]
   وفي كل حالة يجوز أن يكون~$y$ أي~!!{variable} من الرتبة الأولى أو
   الثانية.
@@ -123,8 +123,8 @@ $s'$ مغايرًا في~$x$ لـ$s$ كتبنا~$\varAssign{s'}{s}{x}$. (ويص�
     \Atom{Y}{z})]$. لا تحتوي هذه الصيغة على مكممات من الرتبة الثانية،
   لكنها تحتوي متغيري الرتبة الثانية~$X$ و$Y$ (ويفهمان هنا على
   أنهما أحاديا الموضع). وتقول ال!!{sentence} المناظرة من الرتبة الأولى
-  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ إن كل ما يقع
-  تحت تأويل~$P$ لا يقع تحت تأويل~$R$ والعكس بالعكس. وفي~!!a{structure} يعطى
+  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ إن كل شيء يقع
+  تحت تأويل~$P$ إذا وفقط إذا لم يقع تحت تأويل~$R$. وفي~!!a{structure} يعطى
   تأويل~!!a{predicate}~$P$ بالتأويل~$\Assign{P}{M}$. أما
   !!{variable}s الرتبة الثانية مثل~$X$ و$Y$، فلا توفر تأويلها
   ال!!{structure} نفسها، بل يوفره إسناد متغيرات. ولما كانت
@@ -133,8 +133,8 @@ $s'$ مغايرًا في~$x$ لـ$s$ كتبنا~$\varAssign{s'}{s}{x}$. (ويص�
   !!a{structure}~$\Struct{M}$ مع إسناد متغيرات~$s$.
 
   تصدق~$\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot
-    \Atom{Y}{z})]}[s]$ متى كانت~!!{element}s~$s(X)$ ليست من
-  !!{element}s~$s(Y)$، والعكس بالعكس؛ أي إذا وفقط إذا
+    \Atom{Y}{z})]}[s]$ إذا وفقط إذا كان كل شيء في واحدة بالضبط
+  من~$s(X)$ و$s(Y)$؛ أي إذا وفقط إذا
   $s(Y) = \Domain{M} \setminus s(X)$. خذ مثلًا
   $\Domain{M} = \{1, 2, 3\}$. ولما لم تدخل أي~!!{predicate}s أو
   !!{function}s أو~!!{constant}s، لم يكن ذا صلة إلا مجال~$\Struct{M}$.
@@ -204,8 +204,9 @@ $s'$ مغايرًا في~$x$ لـ$s$ كتبنا~$\varAssign{s'}{s}{x}$. (ويص�
   $\lforall$ و$\lif$:
   \begin{enumerate}
     \item أثبت أن~$!A \land !B$ تكافئ في منطق الرتبة الثانية
-    $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
-    \lforall[x][X(x)])]$.
+    $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)])) \lif
+    \lforall[x][X(x)])]$، حيث لا يرد متغير العلاقة الأحادي الموضع~$X$
+    حرًا في~$!A$ ولا في~$!B$.
     \item أوجد صيغة من الرتبة الثانية لا تستعمل إلا~$\lforall$
     و$\lif$ وتكافئ~$!A \lor !B$.
   \end{enumerate}

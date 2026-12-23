@@ -20,9 +20,9 @@
 \begin{prop}
 الصيغة~$\fn{Inf}(X) \ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
+\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
       \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
-      \lif \eq/[y][u(x)])]])]
+      \lif \eq/[y][u(x)])])])]
 \end{multline*}
 تُرضى بالنسبة إلى إسناد متغيرات~$s$ إذا وفقط إذا كانت~$s(X)$
 لا نهائية.
@@ -31,9 +31,10 @@
 \begin{prop}
 الصيغة~$\fn{Count}(X) \ident $
 \begin{multline*}
-\lexists[z][\lexists[u][(X(z) \land 
+\lforall[x][\lnot X(x)] \lor {} \\
+\lexists[z][\lexists[u][(X(z) \land
     \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
-      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
 \end{multline*}
 تُرضى بالنسبة إلى إسناد متغيرات~$s$ إذا وفقط إذا كانت~$s(X)$
 !!{enumerable}.
@@ -49,13 +50,12 @@
 من دون أن تكون قابلة للتعداد (أي من الحجم~$\aleph_0$). ويمكننا تعريف
 «$X$ من الحجم~$\aleph_0$» بـ
 $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$. وتكون~$X$
-من الحجم~$\aleph_1$ إذا وفقط إذا كانت جميع مجموعاتها الجزئية
-منتهية أو من الحجم~$\aleph_0$، ولم تكن هي نفسها
-من الحجم~$\aleph_0$. ومن ثم نستطيع التعبير عن ذلك بالصيغة
-$\fn{Aleph_1}(X) \ident
-\lforall[Y][(Y \subseteq X \lif
-  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot
-\fn{Aleph}_0(X)$. ويعرّف كون المجموعة من الحجم~$\aleph_2$ على نحو
+من الحجم~$\aleph_1$ إذا وفقط إذا كانت لا نهائية، ولم تكن
+من الحجم~$\aleph_0$، وكانت كل مجموعة جزئية منها غير متساوية عددًا معها
+منتهية أو من الحجم~$\aleph_0$. ومن ثم نستطيع التعبير عن ذلك بالصيغة
+$\fn{Aleph_1}(X) \ident \fn{Inf}(X) \land \lnot\fn{Aleph}_0(X) \land
+\lforall[Y][((Y \subseteq X \land \lnot\cardeq{X}{Y}) \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))]$. ويعرّف كون المجموعة من الحجم~$\aleph_2$ على نحو
 مماثل، وهكذا.
 
 وثمة حجم له أهمية خاصة، هو ما يسمى كاردينالية المتصل. وهو حجم
