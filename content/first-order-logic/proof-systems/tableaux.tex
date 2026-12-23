@@ -27,23 +27,25 @@
 المضافتان نهايتيهما.
 
 ينتج من تطبيق قاعدة على !!{signed formula} مركبة إضافة
-!!{signed formula}s تكون !!{formula}sًا جزئية مباشرة. وتأتي القواعد في
-أزواج، قاعدة لكل واحدة من العلامتين. فمثلًا، تنطبق القاعدة
+!!{signed formula}s تكون !!{formula}sًا جزئية مباشرة\iftag{FOL}{ (أو حالات تعويض منها في حال
+المكممات)}{}. وتأتي القواعد في أزواج، قاعدة لكل واحدة من العلامتين. فمثلًا، تنطبق القاعدة
 $\TRule{\True}{\land}$ على~$\sFmla{\True}{!A \land !B}$، وتجيز إضافة
 كلتا الصيغتين الموقّعتين، $\sFmla{\True}{!A}$ و~$\sFmla{\True}{!B}$، إلى نهاية أي فرع يحتوي على
 $\sFmla{\True}{!A \land !B}$؛ أما القاعدة
-$\TRule{\False}{!A \land !B}$ فتجيز شطر فرع بإضافة
+$\TRule{\False}{\land}$ فتجيز شطر فرع بإضافة
 $\sFmla{\False}{!A}$ و$\sFmla{\False}{!B}$ متجاورتين. ويكون
 !!^a{tableau} مغلقًا إذا احتوى كل فرع من فروعه على
 زوج متقابل من الصيغ الموقّعة، $\sFmla{\True}{!A}$ و
-$\sFmla{\False}{!A}$.
+$\sFmla{\False}{!A}$\iftag{prvTrue}{، أو على
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{، أو على
+$\sFmla{\True}{\lfalse}$}{}.
 
 تُعرّف علاقة~$\Proves$ القائمة على الجداول الدلالية كما يأتي:
 $\Gamma \Proves !A$ إذا وفقط إذا وجدت مجموعة منتهية
 $\Gamma_0 = \{!B_1, \dots, !B_n\} \subseteq \Gamma$ وكان ثمة
 !!{tableau} مغلق للافتراضات
 \[
-\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} 
+\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
 \]
 فمثلًا، هذا !!{tableau} مغلق يبين أن $\Proves
 (!A \land !B) \lif !A$:
@@ -51,8 +53,8 @@ $\Gamma_0 = \{!B_1, \dots, !B_n\} \subseteq \Gamma$ وكان ثمة
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}}, just = \TAss
     [\sFmla{\True}{\formula{A} \land \formula{B}}, just = {\TRule{\False}{\lif}[1]}
       [\sFmla{\False}{\formula{A}}, just = {\TRule{\False}{\lif}[1]}
-        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\lif}[2]}
-          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\lif}[2]}, close]
+        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\land}[2]}
+          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\land}[2]}, close]
         ]
       ]
     ]
@@ -72,11 +74,10 @@ $\Gamma_0 = \{!B_1, \dots, !B_n\} \subseteq \Gamma$ وكان ثمة
 هذه الطبيعة المنهجية للجداول الدلالية، يسهل أيضًا تنفيذها بالحاسوب. لكن
 قراءة !!a{tableau} كثيرًا ما تكون عسيرة، ولا يسهل أحيانًا رؤية صلته
 بالبراهين. وهذه المقاربة عامة إلى حد بعيد أيضًا، ولكثير من الأنظمة
-المنطقية أنظمة من الجدول الدلالي. وتساعدنا الجداول الدلالية كذلك على
-العثور على !!{structure}s ترضي !!{sentence}s (أو مجموعات منها)
+المنطقية أنظمة من الجدول الدلالي. وتساعدنا الجداول الدلالية كذلك على العثور على \iftag{FOL}{!!{structure}s}{!!{valuation}s} ترضي !!{sentence}s (أو مجموعات منها)
 معطاة: فإذا كانت المجموعة قابلة للإرضاء، فلن يكون
-لها !!{tableau} مغلق؛ أي إن لكل !!{tableau} فرعًا مفتوحًا. ويمكن
-استخلاص ال!!{structure} التي تحقق الإرضاء من فرع مفتوح، بشرط أن تكون
+لها !!{tableau} مغلق؛ أي إن لكل !!{tableau} فرعًا مفتوحًا. ويمكن استخلاص \iftag{FOL}{ال!!{structure} التي تحقق}{ال!!{valuation} الذي
+يحقق} الإرضاء من فرع مفتوح، بشرط أن تكون
 كل قاعدة يمكن تطبيقها قد طُبقت على ذلك الفرع. وثمة أيضًا صلة وثيقة
 جدًا بحساب المتتابعات: فالجدول الدلالي المغلق، في جوهره،
 !!{derivation} مكثف في حساب المتتابعات، مكتوب رأسًا على عقب.
