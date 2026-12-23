@@ -12,6 +12,7 @@ _[Incompleteness and Computability](https://ic.openlogicproject.org/)_،
 
 - [نسخة للقراءة على الشاشة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/ic-screen-ar.pdf)
 - [نسخة للطباعة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/ic-print-ar.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/ic-ar.epub)
 - [الغلاف (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/ic-print-cover-ar.pdf)
 - [نسخة للقراءة على الشاشة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/ic-screen-machrek-ar.pdf)
 - [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/ic-print-machrek-ar.pdf)

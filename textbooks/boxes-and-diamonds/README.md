@@ -11,6 +11,7 @@ _[Boxes and Diamonds](https://bd.openlogicproject.org/)_، الكتاب الدر
 
 - [نسخة للقراءة على الشاشة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/bd-screen-ar.pdf)
 - [نسخة للطباعة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/bd-print-ar.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/bd-ar.epub)
 - [الغلاف (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/bd-print-cover-ar.pdf)
 - [نسخة للقراءة على الشاشة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/bd-screen-machrek-ar.pdf)
 - [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/bd-print-machrek-ar.pdf)

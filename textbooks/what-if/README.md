@@ -10,6 +10,7 @@ _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_، الكت�
 
 - [نسخة للقراءة على الشاشة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/wi-screen-ar.pdf)
 - [نسخة للطباعة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/wi-print-ar.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/wi-ar.epub)
 - [الغلاف (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/wi-print-cover-ar.pdf)
 - [نسخة للقراءة على الشاشة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/wi-screen-machrek-ar.pdf)
 - [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/wi-print-machrek-ar.pdf)

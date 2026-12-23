@@ -18,6 +18,7 @@ _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_، وهو
 
 - [نسخة للقراءة على الشاشة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/settheory-screen-ar.pdf)
 - [نسخة للطباعة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/settheory-print-ar.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/settheory-ar.epub)
 - [الغلاف (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/settheory-print-cover-ar.pdf)
 - [نسخة للقراءة على الشاشة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/settheory-screen-machrek-ar.pdf)
 - [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/settheory-print-machrek-ar.pdf)
