@@ -8,18 +8,15 @@
 
 \olfileid[ar-classical]{nml}{syn}{ent}
 
-\olsection{اللزوم}
+\olsection{الاستلزام}
 
 \begin{explain}
-  بعد ضبط الصدق في عالم، يمكن ضبط اللزوم بين ال!!{formula}s.
-  فمعنى أن !!^a{formula}~$!B$ تلزم الصيغة~$!A$ أن~$!A$
-  تصدق كلما صدقت~$!B$. وليس المراد عالمًا بعينه ولا نموذجًا بعينه؛
-  بل يجري هذا الشرط في أي عالم من أي نموذج.
+  بتعريف الصدق عند عالم يمكننا أن نعرّف علاقة استلزام بين ال!!{formula}s. فإن !!^a{formula}~$!B$ تستلزم~$!A$ إذا وفقط إذا كانت~$!A$ تصدق أيضًا كلما صدقت~$!B$. ومعنى «كلما» هنا «أيًا كان النموذج الذي ننظر فيه» و«أيًا كان العالم الذي ننظر فيه من ذلك النموذج» معًا.
 \end{explain}
 
 \begin{defn}
   إذا كانت~${\OLId{greek-variable}{Gamma}}$ مجموعة من ال!!{formula}s وكانت~$!A$ !!a{formula}،
-  فإن~${\OLId{greek-variable}{Gamma}}$ \emph{تلزم}~$!A$، ويرمز إلى ذلك بـ
+  فإن~${\OLId{greek-variable}{Gamma}}$ \emph{تستلزم}~$!A$، ويرمز إلى ذلك بـ
   ${\OLId{greek-variable}{Gamma}} \Entails !A$، إذا وفقط إذا كان لكل نموذج
   $\mModel{M} = \tuple{{\OLId{latin-looped}{W}}, {\OLId{latin-looped}{R}}, {\OLId{latin-looped}{V}}}$ وعالم~${\OLId{latin-ordinary}{w}} \in {\OLId{latin-looped}{W}}$: إذا كان
   $\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$ لكل~$!B \in {\OLId{greek-variable}{Gamma}}$، فإن~$\mSat{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$.
@@ -28,8 +25,7 @@
 \end{defn}
 
 \begin{ex}
-  إثبات لزوم !!a{formula} لأخرى يقتضي استدلالًا يعم النماذج،
-  مستنده تعريف~$\mSat{{\OLId{latin-looped}{M}}}{}[{\OLId{latin-ordinary}{w}}]$. ولنبرهن مثلًا
+  إثبات استلزام !!a{formula} لأخرى يقتضي استدلالًا يعم جميع النماذج، مستنده تعريف~$\mSat{{\OLId{latin-looped}{M}}}{}[{\OLId{latin-ordinary}{w}}]$. فمثلًا، يمكن أن نستدل كما يأتي على أن
   ${\OLId{latin-ordinary}{p}} \lif \Diamond {\OLId{latin-ordinary}{p}} \Entails \Box\lnot {\OLId{latin-ordinary}{p}} \lif \lnot {\OLId{latin-ordinary}{p}}$.
   خذ~$\mModel{M} = \tuple{{\OLId{latin-looped}{W}}, {\OLId{latin-looped}{R}}, {\OLId{latin-looped}{V}}}$ وعالمًا~${\OLId{latin-ordinary}{w}} \in {\OLId{latin-looped}{W}}$،
   وافرض~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{latin-ordinary}{p}} \lif \Diamond {\OLId{latin-ordinary}{p}}}[{\OLId{latin-ordinary}{w}}]$. نريد
@@ -42,7 +38,7 @@
   غير أن~$\mSat{{\OLId{latin-looped}{M}}}{\Box \lnot {\OLId{latin-ordinary}{p}}}[{\OLId{latin-ordinary}{w}}]$ يقتضي
   $\mSat{{\OLId{latin-looped}{M}}}{\lnot {\OLId{latin-ordinary}{p}}}[{\OLId{latin-ordinary}{w}}']$؛ فقد اجتمع النقيضان.
 
-  ولكي نثبت أن !!a{formula}~$!B$ لا تلزم أخرى~$!A$، يجب أن نقدم
+  ولكي نثبت أن !!a{formula}~$!B$ لا تستلزم أخرى~$!A$، يجب أن نقدم
   مثالًا مضادًا، أي نموذجًا~$\mModel{M} = \tuple{{\OLId{latin-looped}{W}}, {\OLId{latin-looped}{R}}, {\OLId{latin-looped}{V}}}$ نثبت فيه
   أنه، في عالم ما~${\OLId{latin-ordinary}{w}} \in {\OLId{latin-looped}{W}}$، لدينا~$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$ لكن
   $\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$. فلنثبت أن
@@ -66,7 +62,7 @@
   \ollabel{fig:counterex}
   \end{figure}
 
-  وقد يغني المثال المضاد اليسير عن رسم أطول. فخذ النموذج
+  وكثيرًا ما تكفي أمثلة مضادة بسيطة جدًا. فخذ النموذج
   $\mModel{M'} = \{{\OLId{latin-looped}{W}}', {\OLId{latin-looped}{R}}', {\OLId{latin-looped}{V}}'\}$ حيث~${\OLId{latin-looped}{W}}' = \{{\OLId{latin-ordinary}{w}}\}$،
   و${\OLId{latin-looped}{R}}' = \emptyset$، و${\OLId{latin-looped}{V}}'({\OLId{latin-ordinary}{p}}) = \emptyset$. هو مثال مضاد أيضًا:
   فمن~$\mSat/{{\OLId{latin-looped}{M}}'}{{\OLId{latin-ordinary}{p}}}[{\OLId{latin-ordinary}{w}}]$ ينتج~$\mSat{{\OLId{latin-looped}{M}}'}{{\OLId{latin-ordinary}{p}} \lif \Diamond {\OLId{latin-ordinary}{p}}}[{\OLId{latin-ordinary}{w}}]$.

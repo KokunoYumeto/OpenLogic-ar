@@ -13,19 +13,19 @@
       {\olfileid[ar-classical]{fol}{tab}{ppr}}
       {\olfileid[ar-classical]{pl}{tab}{ppr}}
 
-\olsection{\usetoken{S}{derivability} والروابط القضيّة}
+\olsection{\usetoken{S}{derivability} والروابط القضوية}
 
 \begin{explain}
-  نبيّن أن علاقة ال!!{derivability}~$\Proves$ في الجداول الدلالية
-  تفي بإثبات الأصول الآتية للروابط القضوية؛ ومنها
+  نبيّن أن علاقة !!{derivability}~$\Proves$ في الجداول الدلالية
+  قوية بما يكفي لإثبات بعض الحقائق الأساسية في الروابط القضوية؛ ومنها
   $!A \land !B \Proves !A$ و$!A, !A \lif !B \Proves !B$
-  (قاعدة إثبات المقدَّم). وإنما نجمع هذه النتائج لحاجتنا إليها
-  في برهان مبرهنة الاكتمال.
+  (قاعدة إثبات المقدَّم). وهذه الحقائق لازمة
+  لبرهان مبرهنة الاكتمال.
 \end{explain}
 
 \begin{prop}\ollabel{prop:provability-land}
   \begin{enumerate}
-  \item \ollabel{prop:provability-land-left} كل من $!A \land !B \Proves
+  \item \ollabel{prop:provability-land-left} يصح كل من $!A \land !B \Proves
     \formula{A}$ و$!A \land !B \Proves !B$.
   \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land
     \formula{B}$.
@@ -36,7 +36,7 @@
   \begin{enumerate}
   \item للمجموعتين~$\{\sFmla{\False}{!A}, \sFmla{\True}{!A \land !B}\}$ و
     $\{\sFmla{\False}{!B}, \sFmla{\True}{!A \land !B}\}$
-    !!{tableau}s مغلقة؛ ويكفي في كل منهما تحليل الوصل:
+    جدولان دلاليان مغلقان:
     \begin{oltableau}{}
       [\sFmla{\False}{\formula{A}}, just=\TAss
         [\sFmla{\True}{\formula{A} \land \formula{B}}, just=\TAss
@@ -57,9 +57,8 @@
         ]
       ]
     \end{oltableau}
-    \item وأما !!{tableau} المغلق لـ~$\{\sFmla{\True}{!A},
-      \sFmla{\True}{!B}, \sFmla{\False}{!A \land !B}\}$،
-      فينشأ بتفريع كذب الوصل:
+    \item وهذا !!{tableau} مغلق لـ~$\{\sFmla{\True}{!A},
+      \sFmla{\True}{!B}, \sFmla{\False}{!A \land !B}\}$:
       \begin{oltableau}
         [\sFmla{\False}{\formula{A} \land \formula{B}}, just = \TAss
           [\sFmla{\True}{\formula{A}}, just = \TAss
@@ -76,16 +75,15 @@
 \begin{prop}\ollabel{prop:provability-lor}
   \begin{enumerate}
   \item المجموعة $\{!A \lor !B, \lnot !A, \lnot !B\}$ غير متسقة.
-  \item كل من $!A \Proves !A \lor !B$ و$!B \Proves !A \lor !B$.
+  \item يصح كل من $!A \Proves !A \lor !B$ و$!B \Proves !A \lor !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-  \item يكفي لبيان عدم الاتساق !!{tableau} مغلق لـ
+  \item نعطي جدولًا دلاليًا مغلقًا لـ
     $\{\sFmla{\True}{!A \lor !B},
-    \sFmla{\True}{\lnot !A}, \sFmla{\True}{\lnot !B}\}$،
-    نحلّل فيه النفيين ثم نفرّع الفصل:
+    \sFmla{\True}{\lnot !A}, \sFmla{\True}{\lnot !B}\}$:
     \begin{oltableau}
       [\sFmla{\True}{\formula{A} \lor \formula{B}}, just = \TAss
         [\sFmla{\True}{\lnot \formula{A}}, just = \TAss
@@ -102,7 +100,7 @@
     \end{oltableau}
   \item وللمجموعتين~$\{\sFmla{\False}{!A \lor !B}, \sFmla{\True}{!A}\}$ و
     $\{\sFmla{\False}{!A \lor !B}, \sFmla{\True}{!B}\}$
-    !!{tableau}s مغلقة؛ فحلّ كذب الفصل يكشف التناقض في كل منهما:
+    جدولان دلاليان مغلقان:
     \begin{oltableau}{}
       [\sFmla{\False}{\formula{A} \lor \formula{B}}, just=\TAss
         [\sFmla{\True}{\formula{A}}, just=\TAss
@@ -130,15 +128,14 @@
   \begin{enumerate}
   \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$.
   \item \ollabel{prop:provability-lif-right}
-    كل من $\lnot !A \Proves !A \lif !B$ و$!B \Proves !A \lif !B$.
+    يصح كل من $\lnot !A \Proves !A \lif !B$ و$!B \Proves !A \lif !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
     \item المجموعة~$\{\sFmla{\False}{!B}, \sFmla{\True}{!A \lif !B},
-      \sFmla{\True}{!A}\}$ يغلق لها !!{tableau}
-      بتفريع صدق الشرط، إذ يغلق كلا فرعيه:
+      \sFmla{\True}{!A}\}$ لها !!{tableau} مغلق:
       \begin{oltableau}
         [\sFmla{\False}{\formula{B}}, just=\TAss
           [\sFmla{\True}{\formula{A} \lif \formula{B}}, just=\TAss
@@ -151,8 +148,7 @@
       \end{oltableau}
     \item وأما~$\{\sFmla{\False}{!A \lif !B},
       \sFmla{\True}{\lnot !A}\}$ و$\{\sFmla{\False}{!A \lif !B},
-      \sFmla{\True}{!B}\}$ فلهما !!{tableau}s مغلقة
-      بالوجهين الآتيين:
+      \sFmla{\True}{!B}\}$ فلهما جدولان دلاليان مغلقان:
       \begin{oltableau}
         [\sFmla{\False}{\formula{A} \lif \formula{B}}, just = \TAss
           [\sFmla{\True}{\lnot \formula{A}}, just = \TAss

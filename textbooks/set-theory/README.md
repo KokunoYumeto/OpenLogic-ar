@@ -1,8 +1,8 @@
 # نظرية المجموعات: مدخل مفتوح
 
-مدخل مفتوح إلى فلسفة نظرية المجموعات وبنيتها الرياضية، مترجم إلى العربية التراثية عن نص مشروع المنطق المفتوح (Open Logic Project) المستند إلى كتاب تيم باتون. يبحث في نشأة نظرية المجموعات، وردّ الرياضيات والحساب إليها، والتصور التكراري التراكمي للمجموعات، وتسويغ مسلّمات نظرية ZFC.
+مدخل مفتوح إلى فلسفة نظرية المجموعات وبنيتها الرياضية، مترجم إلى العربية التراثية عن نص مشروع المنطق المفتوح (Open Logic Project) المستند إلى كتاب تيم باتن. يبحث في نشأة نظرية المجموعات، وردّ الرياضيات والحساب إليها، والتصور التراكمي-التكراري للمجموعات، وتسويغ بديهيات نظرية ZFC.
 
-هذه الترجمة العربية التراثية من عمل الذكاء الاصطناعي، ولم تراجعها جهة بشرية؛ ترجم النصوص الخاصة بهذا الكتاب Gemini 4 Neon (Google) at extra high effort وفق سجل المصطلحات المعتمد للطبعة العربية التراثية، وأما فصول النص الأصلي فمصدرها فرع `ar-classical` في المستودع [OpenLogic-ar](https://github.com/KokunoYumeto/OpenLogic-ar/tree/ar-classical).
+هذه الترجمة العربية التراثية من عمل الذكاء الاصطناعي، ولم تراجعها جهة بشرية؛ ترجم النصوص الخاصة بهذا الكتاب Gemini 4 Neon (Google, effort extra high) وفق سجل المصطلحات المعتمد للطبعة العربية التراثية، وأما فصول النص الأصلي فمصدرها فرع `ar-classical` في المستودع [OpenLogic-ar](https://github.com/KokunoYumeto/OpenLogic-ar/tree/ar-classical).
 
 ## التنزيل والبناء
 
@@ -23,7 +23,7 @@ latexmk -r ../../latexmkrc settheory-screen.tex
 
 [![رخصة المشاع الإبداعي](https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by.png)](https://creativecommons.org/licenses/by/4.0/deed.ar)
 
-يُنشر كتاب _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_ من تأليف [تيم باتون](http://www.nottub.com/) ومشروع [Open Logic Project](https://openlogicproject.org/) بموجب [رخصة المشاع الإبداعي: نَسْبُ المُصنَّف 4.0 الدولية](https://creativecommons.org/licenses/by/4.0/deed.ar)، وكذلك هذه الترجمة. والصور الشخصية على الغلاف وفي الرسوم من إعداد ماثيو ليدبيتر بموجب رخصة CC BY-NC 4.0؛ وللصور الفوتوغرافية شروطها الخاصة، وهي مذكورة في بيانات نسب الصور.
+يُنشر كتاب _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_ من تأليف [تيم باتن](http://www.nottub.com/) ومشروع [Open Logic Project](https://openlogicproject.org/) بموجب [رخصة المشاع الإبداعي: نَسْبُ المُصنَّف 4.0 الدولية](https://creativecommons.org/licenses/by/4.0/deed.ar)، وكذلك هذه الترجمة. والصور الشخصية على الغلاف وفي الرسوم من إعداد ماثيو ليدبيتر بموجب رخصة CC BY-NC 4.0؛ وللصور الفوتوغرافية شروطها الخاصة، وهي مذكورة في بيانات نسب الصور.
 
 ---
 title: 'نظرية المجموعات: مدخل مفتوح'
@@ -33,5 +33,5 @@ author:
 - Tim Button
 - Open Logic Project
 description: |
-  ترجمة عربية تراثية بالذكاء الاصطناعي لكتاب Set Theory: An Open Introduction من تأليف تيم باتون: نظرية المجموعات الساذجة والتكرارية، والعلاقات والدوال، والأعداد الأصلية والترتيبية، ومسلّمات ZFC.
+  ترجمة عربية تراثية بالذكاء الاصطناعي لكتاب Set Theory: An Open Introduction من تأليف تيم باتن: نظرية المجموعات الساذجة والتكرارية، والعلاقات والدوال، والكاردينالات والترتيبية، وبديهيات ZFC.
 ---

@@ -16,15 +16,15 @@
 \olsection{\usetoken{S}{derivability} والروابط القضوية}
 
 \begin{explain}
-  نبيّن هنا أن علاقة ال!!{derivability}~$\Proves$ في الاستنتاج الطبيعي
-  تفي بإثبات جملة من الأصول المتعلقة بالروابط القضوية؛ ومنها
+  نبيّن هنا أن علاقة قابلية الاشتقاق~$\Proves$ في الاستنتاج الطبيعي
+  تفي بإثبات بعض الحقائق الأساسية المتعلقة بالروابط القضوية؛ ومنها
   $!A \land !B \Proves !A$ و$!A, !A \lif !B \Proves !B$
   (قاعدة إثبات المقدَّم). وهذه نتائج نحتاج إليها في برهان مبرهنة الاكتمال.
 \end{explain}
 
 \begin{prop}\ollabel{prop:provability-land}
   \begin{enumerate}
-  \item \ollabel{prop:provability-land-left} كل من $!A \land !B \Proves
+  \item \ollabel{prop:provability-land-left} يصح كل من $!A \land !B \Proves
     \formula{A}$ و$!A \land !B \Proves !B$.
   \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$.
   \end{enumerate}
@@ -32,7 +32,7 @@
 
 \begin{proof}
   \begin{enumerate}
-  \item بحذف الوصل يمكن !!{derive} كلا الطرفين:
+  \item يمكن !!{derive} كليهما:
     \begin{prooftree}
       \AxiomC{$!A \land !B$}
       \RightLabel{\Elim{\land}}
@@ -42,7 +42,7 @@
       \RightLabel{\Elim{\land}}
       \UnaryInfC{$!B$}
     \end{prooftree}
-  \item وبإدخال الوصل يمكن !!{derive}:
+  \item ويمكن !!{derive}:
     \begin{prooftree}
       \AxiomC{$!A$}
       \AxiomC{$!B$}
@@ -56,13 +56,13 @@
 \begin{prop}\ollabel{prop:provability-lor}
   \begin{enumerate}
   \item المجموعة $!A \lor !B, \lnot !A, \lnot !B$ غير متسقة.
-  \item كل من $!A \Proves !A \lor !B$ و$!B \Proves !A \lor !B$.
+  \item يصح كل من $!A \Proves !A \lor !B$ و$!B \Proves !A \lor !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-  \item نجري حذف الفصل، فنحصل على ال!!{derivation} الآتي:
+  \item لننظر في ال!!{derivation} الآتي:
     \begin{prooftree}
       \AxiomC{$!A \lor !B$}
       \AxiomC{$\lnot !A$}
@@ -76,9 +76,9 @@
       \DischargeRule{\Elim{\lor}}{{\OLMathNumeral{1}}}
       \TrinaryInfC{$\lfalse$}
     \end{prooftree}
-    فالحاصل !!a{derivation} لـ~$\lfalse$، وليس فيه من الافتراضات
-    ال!!{undischarged} إلا~$!A \lor !B$ و$\lnot !A$ و$\lnot !B$.
-  \item وبإدخال الفصل يمكن !!{derive} على كلا الوجهين:
+    فالحاصل !!a{derivation} لـ~$\lfalse$، وليس فيه من الفروض
+    غير المسقطة إلا~$!A \lor !B$ و$\lnot !A$ و$\lnot !B$.
+  \item ويمكن !!{derive} كليهما:
     \begin{prooftree}
       \AxiomC{$!A$}
       \RightLabel{\Intro{\lor}}
@@ -95,13 +95,13 @@
   \begin{enumerate}
   \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$.
   \item \ollabel{prop:provability-lif-right}
-    كل من $\lnot !A \Proves !A \lif !B$ و$!B \Proves !A \lif !B$.
+    يصح كل من $\lnot !A \Proves !A \lif !B$ و$!B \Proves !A \lif !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-  \item حذف الشرط كافٍ هنا، إذ يمكن !!{derive}:
+  \item يمكن !!{derive}:
     \begin{prooftree}
       \AxiomC{$!A \lif !B$}
       \AxiomC{$!A$}
@@ -109,7 +109,7 @@
       \BinaryInfC{$!B$}
     \end{prooftree}
     
-  \item وأما الوجهان الآخران فشاهدهما هذه ال!!{derivation}s:
+  \item يبيّن ذلك الاشتقاقان الآتيان:
     \begin{prooftree}
       \AxiomC{$\lnot !A$}
       \AxiomC{$\Discharge{!A}{{\OLMathNumeral{1}}}$}
@@ -124,8 +124,7 @@
       \RightLabel{\Intro{\lif}}
       \UnaryInfC{$!A \lif !B$}
     \end{prooftree}
-    ففي~$\Intro{\lif}$ يجوز !!{discharge} الافتراض~$!A$، ولا يجب؛
-    وعلى عدم الوجوب جرى الاشتقاق الثاني.
+    ولاحظ أنه في~$\Intro{\lif}$ يجوز !!{discharge} الفرض~$!A$، ولا يجب.
   \end{enumerate}
 \end{proof}
 

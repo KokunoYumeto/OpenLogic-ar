@@ -11,37 +11,37 @@
 \olsection{سلامة \Log{K}}
 
 \begin{editorial}
-  يُعاد هنا برهان السلامة للمنطق القضي الكلاسيكي من أوله، ليكون البرهان
-  مستغنيًا عما سواه. فمن سبق له برهان سلامة الجداول الدلالية المعتادة
-  وجد بعض المسائل مكررة. والمقصود أن يتاح الاختيار بين هذا العرض
-  المستقل وعرض آخر يبني على الحالة غير الجهوية.
+  يعيد برهان السلامة هذا استعمال برهان السلامة للمنطق القضوي الكلاسيكي، أي إنه
+  يبرهن كل شيء من أوله. ولا بأس بذلك لمن أراد برهان سلامة مستغنيًا عما سواه.
+  ومن سبق له أن رأى سلامة الجداول الدلالية المعتادة وجد فيه تكرارًا.
+  والمقصود أن يتاح الاختيار بين عرض مستقل وعرض آخر يبني على الحالة غير الجهوية.
 \end{editorial}
 
 \begin{explain}
-  سلامة ال!!{tableau}s ذات البادئات معناها أن الافتراضات
+  لإثبات سلامة الجداول الدلالية ذات البادئات علينا أن نثبت أن الفروض
   \[
   \sFmla{\True}{!B_{\OLMathNumeral{1}}}[{\OLMathNumeral{1}}], \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}[{\OLMathNumeral{1}}], \sFmla{\False}{!A}[{\OLMathNumeral{1}}]
   \]
   إذا كان لها !!{tableau} مغلق لزم~$!B_{\OLMathNumeral{1}}, \dots, !B_{\OLId{latin-ordinary}{n}} \Entails !A$.
   والأيسر أن نأخذ عكس النقيض: إذا وجد نموذج~$\mModel{M}$ وعالم~${\OLId{latin-ordinary}{w}}$
   يحققان~$\mSat{{\OLId{latin-looped}{M}}}{!B_{\OLId{latin-ordinary}{i}}}[{\OLId{latin-ordinary}{w}}]$ لكل~${\OLId{latin-ordinary}{i}}={\OLMathNumeral{1}}$، \dots،~${\OLId{latin-ordinary}{n}}$، مع
-  $\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$، امتنع إغلاق أي !!{tableau} لهذه الافتراضات.
-  فهذا النموذج المضاد شاهد على قابلية افتراضات ال!!{tableau} للإرضاء.
+  $\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$، امتنع إغلاق أي !!{tableau} لهذه الفروض.
+  فهذا النموذج المضاد يبيّن أن الفروض الابتدائية للجدول الدلالي قابلة للإرضاء.
   وسبيل البرهان أن نثبت أن ال!!{formula}s ذات البادئات الواقعة على
   فرع من !!a{tableau} إذا أمكن إرضاؤها، بقي بعد كل تطبيق لقاعدة
   فرع ممتد واحد على الأقل يمكن إرضاؤه. ولما كان الفرع المغلق غير قابل
   للإرضاء، وجب أن يبقى في كل !!{tableau} لمجموعة قابلة للإرضاء من
-  ال!!{formula}s ذات البادئات فرع مفتوح.
+  ال!!{formula}s ذات البادئات فرع مفتوح واحد على الأقل.
 
-  ونحتاج، لإجراء هذا البرهان في المنطق الجهوي، إلى بيان قابلية الإرضاء
-  للنماذج الجهوية والبادئات. فإذا استقر هذا المعنى تيسّر البرهان.
+  ونحتاج، لاتباع هذا السبيل في الحالة الجهوية، إلى توسيع تعريفنا لقولنا «قابل للإرضاء»
+  حتى يشمل النماذج الجهوية والبادئات. غير أن البرهان يتيسر متى استقر ذلك.
 \end{explain}
 
 \begin{defn}
   لتكن~${\OLId{latin-looped}{P}}$ مجموعة بادئات، أي~${\OLId{latin-looped}{P}} \subseteq (\PosInt)^*
   \setminus \{\emptyseq\}$، وليكن~$\mModel{M}$ نموذجًا.
   نسمي الدالة~${\OLId{latin-ordinary}{f}}\colon {\OLId{latin-looped}{P}} \to {\OLId{latin-looped}{W}}$ \emph{تأويلًا لـ}~${\OLId{latin-looped}{P}}$ في~$\mModel{M}$
-  متى حفظت النفاذ، بمعنى أن~${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})$ كلما كان
+  إذا كان~${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{f}}(\sigma){\OLId{latin-ordinary}{f}}(\sigma.{\OLId{latin-ordinary}{n}})$ كلما كان
   $\sigma$ و$\sigma.{\OLId{latin-ordinary}{n}}$ كلاهما في~${\OLId{latin-looped}{P}}$.
 
   وباختيار تأويل للبادئات~${\OLId{latin-looped}{P}}$ يتحدد الإرضاء على الوجه الآتي:
@@ -55,7 +55,7 @@
 
 \begin{defn}
   لتكن~${\OLId{greek-variable}{Gamma}}$ مجموعة من ال!!{formula}s ذات البادئات، وليرمز
-  ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ إلى مجموع البادئات الواردة فيها. فإذا كان~${\OLId{latin-ordinary}{f}}$ تأويلًا
+  ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ إلى مجموعة البادئات الواردة فيها. فإذا كان~${\OLId{latin-ordinary}{f}}$ تأويلًا
   لـ~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ في~$\mModel{M}$، فمعنى أن~$\mModel{M}$ يرضي
   ${\OLId{greek-variable}{Gamma}}$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$، ورمزه~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، أن~$\mModel{M}$
   يرضي كل !!{formula} ذات بادئة في~${\OLId{greek-variable}{Gamma}}$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$.
@@ -83,33 +83,33 @@
 
 \begin{proof}
 نقول عن فرع من !!a{tableau} إنه قابل للإرضاء إذا وفقط إذا أمكن إرضاء
-مجموعة ال!!{signed formula}s عليه؛ وعن !!a{tableau} إنه قابل للإرضاء
+مجموعة الصيغ الموقّعة عليه؛ وعن !!a{tableau} إنه قابل للإرضاء
 إذا كان له فرع واحد على الأقل كذلك.
 
-وموضع الحجة أن توسيع !!{tableau} قابل للإرضاء بإحدى قواعد الاستدلال
-يبقيه !!{tableau} قابلًا للإرضاء. وبثبوت ذلك تتم المبرهنة؛ إذ كل
-!!{tableau} مغلق ناشئ عن !!{tableau} ابتدائي ليس فيه إلا افتراضات
+ونثبت الآتي: توسيع !!{tableau} قابل للإرضاء بإحدى قواعد الاستدلال
+يفضي دائمًا إلى !!{tableau} قابل للإرضاء. وبثبوت ذلك تثبت المبرهنة؛ إذ كل
+!!{tableau} مغلق ناشئ بتطبيق قواعد الاستدلال على !!{tableau} ليس فيه إلا فروض
 من~${\OLId{greek-variable}{Gamma}}$. فلو أمكن إرضاء~${\OLId{greek-variable}{Gamma}}$ لأمكن إرضاء كل !!{tableau}
-ناشئ عنها. لكن ال!!{tableau} المغلق يمتنع إرضاؤه، لأن فروعه كلها
+ناشئ عنها. لكن من الواضح أن الجدول الدلالي المغلق غير قابل للإرضاء، لأن فروعه كلها
 مغلقة، وكل فرع مغلق غير قابل للإرضاء.
 
-فلنأخذ !!{tableau} قابلًا للإرضاء، أي !!a{tableau} له فرع يمكن إرضاؤه.
-القاعدة إما أن تزيد !!{signed formula}s في فرع، وإما أن تشعبه إلى
-فرعين. فإن كان في ال!!{tableau} فرع قابل للإرضاء لم تتناوله القاعدة،
-بقي في ال!!{tableau} الموسع على حاله، وثبت المطلوب. فلا يبقى إلا أن
+فلنأخذ جدولًا دلاليًا قابلًا للإرضاء، أي جدولًا دلاليًا له فرع واحد على الأقل يمكن إرضاؤه.
+وتطبيق قاعدة الاستدلال إما أن تزيد !!{signed formula}s في فرع، وإما أن تشعبه إلى
+فرعين. فإن كان في الجدول الدلالي فرع قابل للإرضاء لم تتناوله القاعدة،
+بقي في الجدول الدلالي الموسع فرعًا قابلًا للإرضاء، فيكون الجدول الدلالي الموسع قابلًا للإرضاء. فلا يبقى إلا أن
 تتناول القاعدة فرعًا قابلًا للإرضاء.
 
-نرمز إلى مجموعة ال!!{signed formula}s على هذا الفرع بـ~${\OLId{greek-variable}{Gamma}}$،
-ولتكن~$\sFmla{{\OLId{latin-looped}{S}}}{!A}[\sigma] \in {\OLId{greek-variable}{Gamma}}$ هي ال!!{signed formula}
-التي أُجريت عليها القاعدة. فإن لم تتشعب، وجب إثبات قابلية إرضاء
-${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشعبت، كفى أن يمكن إرضاء أحد الفرعين
-الناتجين على الأقل.
+نرمز إلى مجموعة الصيغ الموقّعة على هذا الفرع بـ~${\OLId{greek-variable}{Gamma}}$،
+ولتكن~$\sFmla{{\OLId{latin-looped}{S}}}{!A}[\sigma] \in {\OLId{greek-variable}{Gamma}}$ هي الصيغة الموقّعة
+التي أُجريت عليها القاعدة. فإن لم تشعّب القاعدة الفرع، وجب إثبات أن الفرع الممتد، أي
+${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة، ما زال قابلًا للإرضاء؛ وإن شعّبته، وجب إثبات أن أحد الفرعين
+الناتجين على الأقل قابل للإرضاء.
 \tagfalse{prvDiamond}
 أولًا، ننظر في الاستدلالات الممكنة ذات المقدمة الواحدة فقط.
 \begin{enumerate}
 \item إذا أُجريت~$\TRule{\True}{\lnot}$ على
   $\sFmla{\True}{\lnot !B}[\sigma] \in {\OLId{greek-variable}{Gamma}}$،
-  صارت مجموعة ال!!{signed formula}s في الفرع الممتد
+  صارت مجموعة الصيغ الموقّعة في الفرع الممتد
   ${\OLId{greek-variable}{Gamma}} \cup
   \{\sFmla{\False}{!B}[\sigma]\}$. ولنفرض~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$؛
   ففي جملة ما يصدق~$\mSat{{\OLId{latin-looped}{M}}}{\lnot !B}[{\OLId{latin-ordinary}{f}}(\sigma)]$، ومنه
@@ -119,7 +119,7 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
   $\sFmla{\False}{\lnot !B}[\sigma] \in {\OLId{greek-variable}{Gamma}}$: تمرين.
 \item وإذا أُجريت~$\TRule{\True}{\land}$ على
   $\sFmla{\True}{!B \land !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$،
-  زيد في الفرع !!{signed formula}s اثنتان، هما
+  زيدت في الفرع صيغتان موقّعتان جديدتان، هما
   $\sFmla{\True}{!B}[\sigma]$ و$\sFmla{\True}{!C}[\sigma]$.
   فإن فرضنا~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، لزم خاصةً~$\mSat{{\OLId{latin-looped}{M}}}{!B \land
     \formula{C}}[{\OLId{latin-ordinary}{f}}(\sigma)]$؛ ومنه~$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{f}}(\sigma)]$
@@ -130,7 +130,7 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
   $\sFmla{\False}{!B \lor !C} \in {\OLId{greek-variable}{Gamma}}$: تمرين.
 \item وإذا أُجريت~$\TRule{\False}{\lif}$ على
   $\sFmla{\False}{!B \lif !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$،
-  نتجت !!{signed formula}s اثنتان:
+  نتجت في الفرع صيغتان موقّعتان جديدتان:
   $\sFmla{\True}{!B}[\sigma]$ و$\sFmla{\False}{!C}[\sigma]$.
   ولنفرض~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، فيلزم خاصةً
   $\mSat/{{\OLId{latin-looped}{M}}}{!B \lif !C}[{\OLId{latin-ordinary}{f}}(\sigma)]$، ومن ثم
@@ -238,12 +238,11 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة؛ وإن تشع�
   إذا ثبت~${\OLId{greek-variable}{Gamma}} \Proves !A$، وجدت صيغ~$!B_{\OLMathNumeral{1}}$، \dots، $!B_{\OLId{latin-ordinary}{n}} \in
   {\OLId{greek-variable}{Gamma}}$ بحيث يكون للمجموعة~${\OLId{greek-variable}{Delta}} = \{\sFmla{\False}{!A}[{\OLMathNumeral{1}}],
   \sFmla{\True}{!B_{\OLMathNumeral{1}}}[{\OLMathNumeral{1}}], \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}[{\OLMathNumeral{1}}]\}$
-  !!{tableau} مغلق. ونريد~${\OLId{greek-variable}{Gamma}} \Entails !A$.
+  !!{tableau} مغلق. ونريد أن نثبت أن~${\OLId{greek-variable}{Gamma}} \Entails !A$.
   فلو انتفى ذلك لوجد نموذج~$\mModel{M}$ وعالم~${\OLId{latin-ordinary}{w}}$ يحققان
   $\mSat{{\OLId{latin-looped}{M}}}{!B_{\OLId{latin-ordinary}{i}}}[{\OLId{latin-ordinary}{w}}]$ لكل~${\OLId{latin-ordinary}{i}}={\OLMathNumeral{1}}$، \dots،~${\OLId{latin-ordinary}{n}}$، مع
   $\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$. نضع~${\OLId{latin-ordinary}{f}}({\OLMathNumeral{1}}) = {\OLId{latin-ordinary}{w}}$، فتكون~${\OLId{latin-ordinary}{f}}$ تأويلًا
-  لـ~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})$ في~$\mModel{M}$، ويكون~$\mModel{M}$ مرضيًا
-  لـ~${\OLId{greek-variable}{Delta}}$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$. وهذا خلاف
+  لـ~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})$ في~$\mModel{M}$، ويرضي~$\mModel{M}$ المجموعة~${\OLId{greek-variable}{Delta}}$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$. وهذا خلاف
   \olref{thm:tableau-soundness}، فإن~${\OLId{greek-variable}{Delta}}$ لا تقبل الإرضاء لوجود
   !!{tableau} مغلق لها. فثبت إذن~${\OLId{greek-variable}{Gamma}} \Proves !A$.
 \end{proof}

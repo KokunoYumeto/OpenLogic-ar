@@ -11,15 +11,14 @@
 \olsection{النماذج المضادة من \usetoken{P}{tableau}}
 
 \begin{explain}
-  لا تقتصر فائدة برهان التمام على أن~$\Entails !A$ يستلزم
+  لا تقتصر فائدة برهان الاكتمال على أن~$\Entails !A$ يستلزم
   $\Proves !A$؛ بل منه نستخرج نموذجًا مضادًا لـ~$!A$
   متى كان~$\Entails/ !A$. وهذه الطريقة في~$\Log{K}$ \emph{إجراء قرار}.
-  فلنفرض، مثلًا،~$\Entails/ !A$. يعطينا برهان
-  \olref[cpl]{prop:complete-tableau} طريقًا لبناء !!{tableau} تام،
-  وهذا البناء ينتهي. فإن القواعد القضية في~$\Log{K}$ لا تزيد إلا
-  !!{formula}s ذات بادئات أقل تعقيدًا؛ فلا حاجة إلى إعادة قاعدة
-  قضية في الفرع على الصيغة الموقعة نفسها~$\sFmla{{\OLId{latin-looped}{S}}}{!A}[\sigma]$.
-  وأما إنشاء البادئات الجديدة فمختص بالقاعدة
+  وذلك أنا إذا فرضنا~$\Entails/ !A$، أعطانا برهان
+  \olref[cpl]{prop:complete-tableau} طريقًا لبناء !!{tableau} كامل،
+  وهذه الطريقة تنتهي دائمًا في واقع الأمر. فإن القواعد القضوية في~$\Log{K}$ لا تزيد إلا
+  !!{formula}s ذات بادئات أقل تعقيدًا؛ فلا حاجة إلى إعادة قاعدة قضوية في الفرع على الصيغة الموقعة نفسها~$\sFmla{{\OLId{latin-looped}{S}}}{!A}[\sigma]$.
+  وأما إنشاء البادئات الجديدة فلا يكون إلا بـ
   \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     و}\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}
   \iftag{notprvBox,notprvDiamond}{، ولا يلزم تطبيقها}{، ولا يلزم تطبيقهما}
@@ -29,14 +28,14 @@
     و}\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
   \iftag{notprvBox,notprvDiamond}{عدة مرات}{عدة مرات}، ولكن مرة واحدة
   فقط لكل بادئة، ولا يُولّد إلا عدد منتهٍ من البادئات الجديدة. ولذلك
-  ينتهي البناء بعد عدد منتهٍ من المراحل إما إلى فرع مغلق وإما إلى فرع تام.
+  ينتهي البناء بعد عدد منتهٍ من المراحل إما إلى فرع مغلق وإما إلى فرع كامل.
 
-  فإذا حصل جدول دلالي فيه فرع مفتوح تام، أمكن ببرهان
+  فإذا حصل جدول دلالي فيه فرع مفتوح كامل، أمكن ببرهان
   \olref[cpl]{thm:tableau-completeness} تعيين نموذج يرضي المجموعة
   الأصلية من ال!!{formula}s ذات البادئات. فليست النتيجة مجرد أن
   ${\OLId{greek-variable}{Gamma}} \Entails !A$ يقتضي وجود !!{tableau} مغلق، ومن ثم
-  ${\OLId{greek-variable}{Gamma}} \Proves !A$؛ بل إذا طلبنا ال!!{tableau} المغلق على الوجه
-  الصحيح وانتهينا إلى !!{tableau} «تام»،
+  ${\OLId{greek-variable}{Gamma}} \Proves !A$؛ بل إذا طلبنا الجدول الدلالي المغلق على الوجه
+  الصحيح وانتهينا إلى !!{tableau} «كامل»،
   لم نقتصر على معرفة~${\OLId{greek-variable}{Gamma}} \Entails/ !A$ بل قدرنا على بناء نموذج مضاد بالفعل.
 \end{explain}
 
@@ -67,7 +66,7 @@
       ]
     ]
   \end{oltableau}
-  ولم يتم ال!!{tableau} بعد. فلننظر في السطر الذي بقي بلا علامة
+  وبطبيعة الحال لم يتم الجدول الدلالي بعد. فلننظر في الخطوة الآتية في السطر الذي بقي بلا علامة
   فحص، وهو ال!!{formula} ذات البادئة
   $\sFmla{\True}{\Box({\OLId{latin-ordinary}{p}} \lor {\OLId{latin-ordinary}{q}})}[{\OLMathNumeral{1}}]$ في السطر~${\OLMathNumeral{2}}$.
   وتقتضي طريقة بناء الجدول الدلالي المغلق إجراء قاعدة~$\TRule{\True}{\Box}$ لكل بادئة
@@ -143,16 +142,15 @@
       ]
     ]
   \end{oltableau}
-  لم يبق إلا فرع واحد مفتوح، وهو تام. فنأخذ منه عوالم النموذج
+  لم يبق إلا فرع واحد مفتوح، وهو كامل. فنأخذ منه عوالم النموذج
   ${\OLId{latin-looped}{W}} = \{{\OLMathNumeral{1}}, \OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{1}}}, \OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{2}}}\}$، وهي جميع البادئات في ذلك الفرع،
-  ونجعل علاقة الإتاحة
+  ونجعل علاقة النفاذ
   ${\OLId{latin-looped}{R}} = \{\tuple{{\OLMathNumeral{1}}, \OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{1}}}}, \tuple{{\OLMathNumeral{1}}, \OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{2}}}}\}$.
   وأما الإسناد فـ~${\OLId{latin-looped}{V}}({\OLId{latin-ordinary}{p}}) =
   \{\OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{2}}}\}$، لورود~$\sFmla{\True}{{\OLId{latin-ordinary}{p}}}[\OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{2}}}]$ في السطر~\OLClassicalDigits{11}؛
   و${\OLId{latin-looped}{V}}({\OLId{latin-ordinary}{q}}) = \{\OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{1}}}\}$، لورود
   $\sFmla{\True}{{\OLId{latin-ordinary}{q}}}[\OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{1}}}]$ في السطر~\OLClassicalDigits{10}. وهذا هو النموذج المرسوم في
-  \olref{fig:counter-Box}. فتحقق من أنه مضاد للصيغة
-  $\Box({\OLId{latin-ordinary}{p}} \lor {\OLId{latin-ordinary}{q}}) \lif (\Box {\OLId{latin-ordinary}{p}} \lor \Box {\OLId{latin-ordinary}{q}})$.
+  \olref{fig:counter-Box}. ويمكنك أن تتحقق من أنه نموذج مضاد للصيغة $\Box({\OLId{latin-ordinary}{p}} \lor {\OLId{latin-ordinary}{q}}) \lif (\Box {\OLId{latin-ordinary}{p}} \lor \Box {\OLId{latin-ordinary}{q}})$.
   \begin{figure}
   \begin{center}
     \begin{tikzpicture}[modal]
@@ -197,7 +195,7 @@
       ]
     ]
   \end{oltableau}
-  ولم يتم ال!!{tableau} بعد؛ إذ بقي سطر واحد بلا علامة فحص، فيه
+  وبطبيعة الحال لم يتم الجدول الدلالي بعد؛ إذ بقي سطر واحد بلا علامة فحص، فيه
   ال!!{formula} ذات البادئة
   $\sFmla{\True}{\Diamond({\OLId{latin-ordinary}{p}} \land {\OLId{latin-ordinary}{q}})}[{\OLMathNumeral{1}}]$، وهو السطر~${\OLMathNumeral{3}}$.
   وتقتضي طريقة بناء الجدول الدلالي المغلق إجراء قاعدة~$\TRule{\True}{\Diamond}$ لكل بادئة
@@ -275,14 +273,13 @@
   \end{oltableau}
   فالفرع المفتوح الباقي واحد، وقد تم. نجعل عوالم النموذج
   ${\OLId{latin-looped}{W}} = \{{\OLMathNumeral{1}}, \OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{1}}}, \OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{2}}}\}$، إذ لا بادئات سواها في هذا الفرع،
-  وعلاقة الإتاحة
+  وعلاقة النفاذ
   ${\OLId{latin-looped}{R}} = \{\tuple{{\OLMathNumeral{1}}, \OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{1}}}}, \tuple{{\OLMathNumeral{1}}, \OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{2}}}}\}$.
   ونضع~${\OLId{latin-looped}{V}}({\OLId{latin-ordinary}{p}}) =
   \{\OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{1}}}\}$ لورود~$\sFmla{\True}{{\OLId{latin-ordinary}{p}}}[\OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{1}}}]$ في السطر~\OLClassicalDigits{6}،
   و${\OLId{latin-looped}{V}}({\OLId{latin-ordinary}{q}}) = \{\OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{2}}}\}$ لورود
   $\sFmla{\True}{{\OLId{latin-ordinary}{q}}}[\OLBuildNumericAtom{{\OLMathNumeral{1}}.{\OLMathNumeral{1}}}]$ في السطر~\OLClassicalDigits{7}. والنموذج في
-  \olref{fig:counter-Diamond}؛ فتحقق من أنه مضاد للصيغة
-  $(\Diamond {\OLId{latin-ordinary}{p}} \land \Diamond {\OLId{latin-ordinary}{q}}) \lif \Diamond ({\OLId{latin-ordinary}{p}} \land {\OLId{latin-ordinary}{q}})$.
+  \olref{fig:counter-Diamond}؛ ويمكنك أن تتحقق من أنه نموذج مضاد للصيغة $(\Diamond {\OLId{latin-ordinary}{p}} \land \Diamond {\OLId{latin-ordinary}{q}}) \lif \Diamond ({\OLId{latin-ordinary}{p}} \land {\OLId{latin-ordinary}{q}})$.
   \begin{figure}
   \begin{center}
     \begin{tikzpicture}[modal]

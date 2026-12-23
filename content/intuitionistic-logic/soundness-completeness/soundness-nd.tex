@@ -8,11 +8,11 @@
 
 \olfileid[ar-classical]{int}{sc}{snd}
 
-\olsection{سلامة الاستنباط الطبيعي}
+\olsection{سلامة الاستنتاج الطبيعي}
 
-نقصد الآن إلى إقامة سلامة الاستنباط الطبيعي في الدلالات العلائقية. ومعنى
-السلامة هنا أن كل !!a{formula} تكون !!{derivable} من جملة افتراضات،
-تلزم عن تلك الافتراضات؛ فلا يجاوز الاشتقاق ما تستلزمه من !!{formula}.
+نقصد الآن إلى إقامة سلامة الاستنتاج الطبيعي في الدلالات العلائقية. أي إلى بيان أنه إذا كانت
+!!a{formula} !!{derivable} من مجموعة فروض، فإن تلك المجموعة
+تستلزم ال!!{formula}.
 
 \begin{thm}[السلامة]
   \ollabel{thm:soundness}
@@ -24,18 +24,18 @@
   ونستقرئ لذلك في !!{derivation}~$!A$ من~${\OLId{greek-variable}{Gamma}}$.
 
   \begin{enumerate}
-  \item إن اقتصرت ال!!{derivation} على الافتراض~$!A$ وحده، فلنا
+  \item إن اقتصر ال!!{derivation} على الفرض~$!A$ وحده، فلنا
     $!A \Proves !A$، والمطلوب~$!A \Entails !A$. فلنفرض
     $\mSat{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$؛ وليس~$\mSat{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$ إلا الفرض نفسه.
 
   \item وإن كان آخر ال!!{derivation} هو~$\Intro{\land}$:
     \iftag{probAnd}{يُترك برهانه تمرينًا.}{لدينا اشتقاقا المقدمتين: ينتهي أحدهما
-      بـ$!B$ وافتراضاته غير المسقطة هي~${\OLId{greek-variable}{Gamma}}$، وينتهي الآخر بـ$!C$
-      وافتراضاته غير المسقطة هي~${\OLId{greek-variable}{Delta}}$. فثبت~${\OLId{greek-variable}{Gamma}} \Proves !B$ و
+      بـ$!B$ وفروضه غير المسقطة هي~${\OLId{greek-variable}{Gamma}}$، وينتهي الآخر بـ$!C$
+      وفروضه غير المسقطة هي~${\OLId{greek-variable}{Delta}}$. فثبت~${\OLId{greek-variable}{Gamma}} \Proves !B$ و
       ${\OLId{greek-variable}{Delta}} \Proves !C$. ويعطي فرض الاستقراء
       ${\OLId{greek-variable}{Gamma}} \Entails !B$ و${\OLId{greek-variable}{Delta}} \Entails !C$. والمطلوب
-      ${\OLId{greek-variable}{Gamma}} \cup {\OLId{greek-variable}{Delta}} \Entails !A \land !B$؛ لأن الافتراضات غير
-      المسقطة في ال!!{derivation} بأسرها هي~${\OLId{greek-variable}{Gamma}}$ مع~${\OLId{greek-variable}{Delta}}$. ليكن إذن
+      ${\OLId{greek-variable}{Gamma}} \cup {\OLId{greek-variable}{Delta}} \Entails !A \land !B$؛ لأن الفروض غير
+      المسقطة في ال!!{derivation} بأسره هي~${\OLId{greek-variable}{Gamma}}$ مع~${\OLId{greek-variable}{Delta}}$. ليكن إذن
       $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}} \cup {\OLId{greek-variable}{Delta}}}[{\OLId{latin-ordinary}{w}}]$؛ فيلزم
       $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{w}}]$. وقد كان~${\OLId{greek-variable}{Gamma}} \Entails !B$، فيثبت
       $\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$؛ وعلى مثاله~$\mSat{{\OLId{latin-looped}{M}}}{!C}[{\OLId{latin-ordinary}{w}}]$. فينتج
@@ -43,7 +43,7 @@
 
   \item وإن كان آخر ال!!{derivation} هو~$\Elim{\land}$:
     \iftag{probAnd}{يُترك برهانه تمرينًا.}{إن !!{derivation} المقدمة
-      $!B \land !C$ وافتراضاتها غير المسقطة هي~${\OLId{greek-variable}{Gamma}}$؛ فهي تشهد بأن
+      $!B \land !C$ من الفروض غير المسقطة~${\OLId{greek-variable}{Gamma}}$ يشهد بأن
       ${\OLId{greek-variable}{Gamma}} \Proves !B \land !C$. فبالاستقراء
       ${\OLId{greek-variable}{Gamma}} \Entails !B \land !C$، وعلينا إقامة
       ${\OLId{greek-variable}{Gamma}} \Entails !B$. نأخذ~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{w}}]$؛ ومن
@@ -52,9 +52,9 @@
       $\Elim\land$ إلى~$!C$، جرى البرهان نفسه فثبت
       ${\OLId{greek-variable}{Gamma}} \Entails !C$.}
 
-  \item وإن انتهت ال!!{derivation} إلى~$\Intro{\lor}$:
-    \iftag{probOr}{يُترك برهانه تمرينًا.}{لتكن المقدمة~$!B$؛ ولتكن مجموعة الافتراضات
-      غير المسقطة في ال!!{derivation} المنتهية بـ~$!B$ هي
+  \item وإن انتهى ال!!{derivation} إلى~$\Intro{\lor}$:
+    \iftag{probOr}{يُترك برهانه تمرينًا.}{لتكن المقدمة~$!B$؛ ولتكن مجموعة الفروض
+      غير المسقطة في ال!!{derivation} المنتهي بـ~$!B$ هي
       ${\OLId{greek-variable}{Gamma}}$. فلنا~${\OLId{greek-variable}{Gamma}} \Proves !B$، ومن الاستقراء
       ${\OLId{greek-variable}{Gamma}} \Entails !B$. والمقصود إثبات
       ${\OLId{greek-variable}{Gamma}} \Entails !B \lor !C$. ليكن~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{w}}]$؛
@@ -62,11 +62,11 @@
       $\mSat{{\OLId{latin-looped}{M}}}{!B \lor !C}[{\OLId{latin-ordinary}{w}}]$. وأما إذا كانت المقدمة~$!C$، فإن
       ${\OLId{greek-variable}{Gamma}} \Entails !C$، ويجري الوجه نفسه.}
 
-  \item وإن انتهت ال!!{derivation} إلى~$\Elim{\lor}$:
+  \item وإن انتهى ال!!{derivation} إلى~$\Elim{\lor}$:
     \iftag{probOr}{يُترك برهانه تمرينًا.}{ال!!{derivation}s الثلاث التي تنتهي إلى
-      المقدمات هي: اشتقاق~$!B \lor !C$ وافتراضاته غير المسقطة هي
-      ${\OLId{greek-variable}{Gamma}}$؛ واشتقاق~$!D$ وافتراضاته غير المسقطة هي
-      ${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{1}} \cup \{!B\}$؛ واشتقاق~$!D$ وافتراضاته غير المسقطة هي
+      المقدمات هي: اشتقاق~$!B \lor !C$ وفروضه غير المسقطة هي
+      ${\OLId{greek-variable}{Gamma}}$؛ واشتقاق~$!D$ وفروضه غير المسقطة هي
+      ${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{1}} \cup \{!B\}$؛ واشتقاق~$!D$ وفروضه غير المسقطة هي
       ${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{2}} \cup \{!C\}$. فثبت
       ${\OLId{greek-variable}{Gamma}} \Proves !B \lor !C$ و
       ${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{1}} \cup \{!B\} \Proves !D$ و
@@ -88,9 +88,9 @@
     ${\OLId{greek-variable}{Delta}}_{\OLMathNumeral{2}} \cup !C \Entails !D$ يثبت~$\mSat{{\OLId{latin-looped}{M}}}{!D}[{\OLId{latin-ordinary}{w}}]$.
     فالحاصل على كلا الوجهين~$\mSat{{\OLId{latin-looped}{M}}}{!D}[{\OLId{latin-ordinary}{w}}]$، وهذا مرادنا.}
 
-  \item وإن خُتمت ال!!{derivation} بـ~$\Intro{\lif}$ وكانت النتيجة
-    $!B \lif !C$، فالمقدمة~$!C$، ومجموعة الافتراضات غير المسقطة في
-    ال!!{derivation} المنتهية إلى تلك المقدمة هي
+  \item وإن خُتم ال!!{derivation} بـ~$\Intro{\lif}$ وكانت النتيجة
+    $!B \lif !C$، فالمقدمة~$!C$، ومجموعة الفروض غير المسقطة في
+    ال!!{derivation} المنتهي إلى تلك المقدمة هي
     ${\OLId{greek-variable}{Gamma}} \cup \{!B\}$. فيثبت
     ${\OLId{greek-variable}{Gamma}} \cup \{!B\} \Proves !C$، وبالاستقراء
     ${\OLId{greek-variable}{Gamma}} \cup \{!B\} \Entails !C$. والمطلوب
@@ -102,10 +102,10 @@
     \olref[sem][rel]{prop:true-monotonic}
     $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{w}}']$؛ ومع
     ${\OLId{greek-variable}{Gamma}} \cup \{!B\} \Entails !C$ يثبت~$\mSat{{\OLId{latin-looped}{M}}}{!C}[{\OLId{latin-ordinary}{w}}']$،
-    فيتم هذا القسم.
+    وهو ما أردنا إثباته.
 
-  \item وإن انتهت ال!!{derivation} بـ~$\Elim{\lif}$ إلى~$!C$،
-    فالمقدمتان~$!B \lif !C$ و$!B$، ولهما !!{derivation}s افتراضاتهما
+  \item وإن انتهى ال!!{derivation} بـ~$\Elim{\lif}$ إلى~$!C$،
+    فالمقدمتان~$!B \lif !C$ و$!B$، ولهما اشتقاقان فروضهما
     غير المسقطة هي~${\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Delta}}$ على الترتيب. فلدينا
     ${\OLId{greek-variable}{Gamma}} \Proves !B \lif !C$ و${\OLId{greek-variable}{Delta}} \Proves !B$؛ ومن
     الاستقراء~${\OLId{greek-variable}{Gamma}} \Entails !B \lif !C$ و
@@ -114,15 +114,15 @@
 
     ليكن~$\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}} \cup {\OLId{greek-variable}{Delta}}}[{\OLId{latin-ordinary}{w}}]$. فمن
     $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{w}}]$ و${\OLId{greek-variable}{Gamma}} \Entails !B \lif !C$ يلزم
-    $\mSat{{\OLId{latin-looped}{M}}}{!B \lif !C}[{\OLId{latin-ordinary}{w}}]$. أي إن كل~${\OLId{latin-ordinary}{w}}'$ يحقق
+    $\mSat{{\OLId{latin-looped}{M}}}{!B \lif !C}[{\OLId{latin-ordinary}{w}}]$. ومعنى ذلك بحسب التعريف أن كل~${\OLId{latin-ordinary}{w}}'$ يحقق
     ${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{w}}{\OLId{latin-ordinary}{w}}'$ يلزم فيه من~$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}']$ أن~$\mSat{{\OLId{latin-looped}{M}}}{!C}[{\OLId{latin-ordinary}{w}}']$.
     ولانعكاسية~${\OLId{latin-looped}{R}}$ يكون~${\OLId{latin-ordinary}{w}}$ أحد هذه العوالم~${\OLId{latin-ordinary}{w}}'$ التي تحقق~${\OLId{latin-looped}{R}}{\OLId{latin-ordinary}{w}}{\OLId{latin-ordinary}{w}}'$؛
     فمتى ثبت~$\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$ ثبت~$\mSat{{\OLId{latin-looped}{M}}}{!C}[{\OLId{latin-ordinary}{w}}]$. ومن
     $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Delta}}}[{\OLId{latin-ordinary}{w}}]$ و${\OLId{greek-variable}{Delta}} \Entails !B$ نعلم
     $\mSat{{\OLId{latin-looped}{M}}}{!B}[{\OLId{latin-ordinary}{w}}]$؛ فثبت~$\mSat{{\OLId{latin-looped}{M}}}{!C}[{\OLId{latin-ordinary}{w}}]$، وهو المقصود.
 
-  \item وإن كان آخر ال!!{derivation} هو~$\FalseInt$ ونتيجتها~$!A$،
-    فالمقدمة~$\lfalse$، ومجموعة الافتراضات غير المسقطة في
+  \item وإن كان آخر ال!!{derivation} هو~$\FalseInt$ ونتيجته~$!A$،
+    فالمقدمة~$\lfalse$، ومجموعة الفروض غير المسقطة في
     !!{derivation} تلك المقدمة هي~${\OLId{greek-variable}{Gamma}}$. فلدينا
     ${\OLId{greek-variable}{Gamma}} \Proves \lfalse$، ومن فرض الاستقراء
     ${\OLId{greek-variable}{Gamma}} \Entails \lfalse$. ونريد إقامة
@@ -133,10 +133,9 @@
     $\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$. إلا أن~${\OLId{greek-variable}{Gamma}} \Entails \lfalse$ يوجب
     $\mSat{{\OLId{latin-looped}{M}}}{\lfalse}[{\OLId{latin-ordinary}{w}}]$، وهو محال، لأن التعريف يقضي بـ
     $\mSat/{{\OLId{latin-looped}{M}}}{\lfalse}[{\OLId{latin-ordinary}{w}}]$. فثبت~${\OLId{greek-variable}{Gamma}} \Entails !A$.
-  \item وإن انتهت ال!!{derivation} إلى~$\Intro\lnot$، فبرهانها تمرين.
-  \item وإن انتهت ال!!{derivation} إلى~$\Elim\lnot$، فبرهانها تمرين.
+  \item وإن انتهى ال!!{derivation} إلى~$\Intro\lnot$: تمرين.
+  \item وإن انتهى ال!!{derivation} إلى~$\Elim\lnot$: تمرين.
   \end{enumerate}
-  % تصحيح ترجمة (0505-M1): حُققت «الافتراضات غير المسقطة» سياقيًا بدل إدخال اسم العملية في موضع الصفة.
 \end{proof}
 
 \begin{prob}

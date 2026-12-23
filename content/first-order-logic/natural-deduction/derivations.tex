@@ -10,7 +10,7 @@
       {\olfileid[ar-classical]{fol}{ntd}{der}}
       {\olfileid[ar-classical]{pl}{ntd}{der}}
 
-\olsection{\usetoken{P}{derivation}}
+\olsection{ال\usetoken{P}{derivation}}
 
 \begin{explain}
 قد عُرف الفرض وقواعد الاستدلال؛ ومنهما تُنشأ
@@ -20,7 +20,7 @@
 
 \begin{defn}[!!^{derivation}]
 يكون \emph{!!{derivation}} لـ!!a{sentence}~$!A$
-من افتراضات~${\OLId{greek-variable}{Gamma}}$ شجرة منتهية من ال!!{sentence}s تحقق الشروط الآتية:
+من فروض~${\OLId{greek-variable}{Gamma}}$ شجرة منتهية من ال!!{sentence}s تحقق الشروط الآتية:
 \begin{enumerate}
 \item تكون ال!!{sentence}s العليا في الشجرة إما في~${\OLId{greek-variable}{Gamma}}$ وإما
   !!{discharged} باستدلال في الشجرة.
@@ -29,17 +29,17 @@
   الأسفل تكون مقدمةً لتطبيق صحيح لقاعدة استدلال تقع نتيجتها
   مباشرة تحت تلك ال!!{sentence} في الشجرة.
 \end{enumerate}
-ونقول عندئذ إن~$!A$ هي \emph{نتيجة} ال!!{derivation}، وإن~${\OLId{greek-variable}{Gamma}}$ هي افتراضاته
-ال!!{undischarged}.
+ونقول عندئذ إن~$!A$ هي \emph{نتيجة} ال!!{derivation}، وإن~${\OLId{greek-variable}{Gamma}}$ هي فروضه
+غير المسقطة.
 
 إذا وجد !!a{derivation} لـ~$!A$ من~${\OLId{greek-variable}{Gamma}}$، قلنا إن~$!A$
 \emph{!!{derivable}} من~${\OLId{greek-variable}{Gamma}}$، أو بالرموز: ${\OLId{greek-variable}{Gamma}} \Proves !A$.
-وإذا وجد !!a{derivation} لـ~$!A$ تكون فيه كل الافتراضات
+وإذا وجد !!a{derivation} لـ~$!A$ تكون فيه كل الفروض
 !!{discharged}، كتبنا~$\Proves !A$.
 \end{defn}
 
 \begin{ex}
-كل افتراض قائم بذاته !!a{derivation}. فمثلًا، تكون~$!A$ بمفردها
+كل فرض قائم بذاته !!a{derivation}. فمثلًا، تكون~$!A$ بمفردها
 !!a{derivation}، وكذلك~$!B$ بمفردها. ويمكننا الحصول على !!{derivation}
 جديد منهما بتطبيق قاعدة~$\Intro{\land}$ مثلًا:
 \begin{prooftree}
@@ -48,7 +48,7 @@
 \RightLabel{\Intro{\land}}
 \BinaryInfC{$!A \land !B$}
 \end{prooftree}
-والقاعدة عامة؛ فلنا أن نضع موضع~$!A$
+ويراد بهذه القواعد أن تكون عامة؛ فلنا أن نضع موضع~$!A$
 و$!B$ ما شئنا من !!{sentence}s، كـ~$!C$ و$!D$.
 فتصير النتيجة $!C \land !D$، ويكون الآتي
 \begin{prooftree}
@@ -57,7 +57,7 @@
 \RightLabel{\Intro{\land}}
 \BinaryInfC{$!C \land !D$}
 \end{prooftree}
-!!{derivation} صحيحًا. وبالطبع يمكننا كذلك تبديل الافتراضين، فتقوم~$!D$
+!!{derivation}ًا صحيحًا. وبالطبع يمكننا كذلك تبديل الفرضين، فتقوم~$!D$
 مقام~$!A$، وتقوم~$!C$ مقام~$!B$. ولذلك يكون
 \begin{prooftree}
 \AxiomC{$!D$}
@@ -65,11 +65,11 @@
 \RightLabel{\Intro{\land}}
 \BinaryInfC{$!D \land !C$}
 \end{prooftree}
-!!{derivation} صحيحًا أيضًا.
+!!{derivation}ًا صحيحًا أيضًا.
 
 ثم نلحق قاعدة أخرى، كـ~$\Intro{\lif}$، فنستنتج شرطية، ويجوز معها
 !!{discharge} كل فرض يطابق مقدَّمها.
-فال!!{derivation}s الآتية صحيحة:
+فالاشتقاقان الآتيان كلاهما صحيح:
 \begin{prooftree}
 \AxiomC{$\Discharge{!C}{{\OLMathNumeral{1}}}$}
 \AxiomC{$!D$}
@@ -85,12 +85,12 @@
 \DischargeRule{\Intro{\lif}}{{\OLMathNumeral{1}}}
 \UnaryInfC{$!D \lif (!C \land !D)$}
 \end{prooftree}
-وهما تبينان، على الترتيب، أن~$!D \Proves !C \lif (!C \land !D)$ وأن
+وهما يبينان، على الترتيب، أن~$!D \Proves !C \lif (!C \land !D)$ وأن
 $!C \Proves !D \lif (!C \land !D)$.
 
 ولا يُنسى أن إسقاط الفروض جائز لا لازم. بل يجوز تطبيق القاعدة وإن لم يوجد الفرض أصلًا في ال!!{derivation}.
-فالمثال الآتي صحيح، مع أنه لا فرض~$!A$ يصير
-!!{discharged}:
+فالمثال الآتي صحيح، مع أنه لا يوجد فرض~$!A$
+ليُسقط:
 \begin{prooftree}
   \AxiomC{$!B$}
   \DischargeRule{\Intro{\lif}}{{\OLMathNumeral{1}}}

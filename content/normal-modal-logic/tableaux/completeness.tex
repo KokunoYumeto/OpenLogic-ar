@@ -8,30 +8,21 @@
 
 \olfileid[ar-classical]{nml}{tab}{cpl}
 
-\olsection{تمام \Log{K}}
+\olsection{اكتمال \Log{K}}
 
 \begin{explain}
-  ولإثبات تمام طريقة ال!!{tableau}s يكفي أن نبين أنه متى لم يوجد
-  !!{tableau} مغلق لـ~${\OLId{greek-variable}{Gamma}} \Proves !A$، كان~${\OLId{greek-variable}{Gamma}} \Entails/ !A$؛
-  أي أمكن بناء نموذج مضاد. ومعنى عدم وجوده أن كل طريق إلى بنائه لا يفضي
-  إلى الإغلاق. فيكفي أن نختار من تلك الطرق طريقًا
-  \emph{منتظمًا يستنفد القواعد}: فإن امتنع الإغلاق عمومًا امتنع فيه
-  أيضًا، ولو وجد !!{tableau} مغلق لأفضى هذا الطريق المستنفد إلى
-  الإغلاق. ونجد في فرع مفتوح من ال!!{tableau} الناتج جميع ما يحتاج إليه
+  لإثبات اكتمال طريقة الجداول الدلالية علينا أن نبين أنه متى لم يوجد !!{tableau} مغلق يبين أن~${\OLId{greek-variable}{Gamma}} \Proves !A$، كان~${\OLId{greek-variable}{Gamma}} \Entails/ !A$؛ أي وُجد نموذج مضاد. ولكن معنى «لا يوجد !!{tableau} مغلق» أن كل طريق يمكن أن نحاول به بناءه لا بد أن يخفق في الإغلاق. والحيلة أن نرى أنه إذا أخفق كل طريق من هذه في الإغلاق، أخفق فيه أيضًا طريق بعينه، \emph{منتظم ومستنفد}. وهذا الطريق المنتظم المستنفد كان ليفضي إلى الإغلاق لو وُجد !!{tableau} مغلق. ونجد في فرع مفتوح من الجدول الدلالي الناتج جميع ما يحتاج إليه
   بناء النموذج المضاد. نأخذ البادئات المستعملة في ذلك الفرع عوالم،
   ونجعل !!a{propositional variable}~${\OLId{latin-ordinary}{p}}$ صادقة عند~$\sigma$ إذا وفقط إذا
   وردت~$\sFmla{\True}{{\OLId{latin-ordinary}{p}}}[\sigma]$ في الفرع.
 \end{explain}
 
 \begin{defn}
-  الفرع التام في !!a{tableau} هو الذي لا تنقصه نتائج القواعد الواجبة
-  عليه: فمتى احتوى !!{formula} ذات بادئة~$\sFmla{{\OLId{latin-looped}{S}}}{!A}[\sigma]$
+  يسمى الفرع في !!a{tableau} كاملًا إذا كان، متى احتوى !!{formula} ذات بادئة~$\sFmla{{\OLId{latin-looped}{S}}}{!A}[\sigma]$
   تصلح لتطبيق قاعدة، احتوى كذلك:
   \begin{enumerate}
-    \item جميع ال!!{formula}s ذات البادئات الناتجة عن القاعدة، إن
-      كانت قاعدة قضية لا تشعّب الفرع؛
-    \item واحدة من !!{formula}s النتيجة على الأقل، إن كانت القاعدة
-      القضية تشعّب الفرع؛
+    \item ال!!{formula}s ذات البادئات التي هي النتائج المقابلة للقاعدة، إن كانت قاعدة قضوية لا تشعّب الفرع؛
+    \item واحدة من !!{formula}s النتيجة المقابلة، إن كانت قاعدة قضوية تشعّب الفرع؛
     \item نتيجة ممكنة واحدة على الأقل، إن كانت القاعدة الجهوية
       تقتضي بادئة جديدة؛
     \item النتيجة المقابلة لكل بادئة واردة في الفرع،
@@ -40,7 +31,7 @@
 \end{defn}
 
 \begin{explain}
-فمن ذلك أن الفرع التام يحتوي~$\sFmla{\True}{!B}[\sigma]$
+فمن ذلك أن الفرع الكامل يحتوي~$\sFmla{\True}{!B}[\sigma]$
 و$\sFmla{\True}{!C}[\sigma]$ متى احتوى
 $\sFmla{\True}{!B \land !C}$. ومتى احتوى
 $\sFmla{\True}{!B \lor !C}[\sigma]$ لم يخل من واحدة على الأقل من
@@ -59,7 +50,7 @@ $\sFmla{\False}{!B}[\sigma]$ و$\sFmla{\True}{!C}[\sigma]$.
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
-  لكل ${\OLId{greek-variable}{Gamma}}$ منتهية !!a{tableau} يكون كل فرع فيه تامًا.
+  لكل ${\OLId{greek-variable}{Gamma}}$ منتهية !!a{tableau} يكون كل فرع فيه كاملًا.
 \end{prop}
 
 \begin{proof}
@@ -74,20 +65,20 @@ $\sFmla{\False}{!B}[\sigma]$ و$\sFmla{\True}{!C}[\sigma]$.
   واحد منها، ونكرر ذلك. ولكن بمقتضى البناء، يكون كل فرع مغلقًا.
 \end{proof}
 
-\begin{thm}[التمام]
+\begin{thm}[الاكتمال]
   \ollabel{thm:tableau-completeness}
   إذا لم يكن لـ${\OLId{greek-variable}{Gamma}}$ !!{tableau} مغلق، فإن ${\OLId{greek-variable}{Gamma}}$
   قابلة للإرضاء.
 \end{thm}
 
 \begin{proof}
-بمقتضى القضية يوجد لـ~${\OLId{greek-variable}{Gamma}}$ !!a{tableau} كل فرع فيه تام. ولما لم يوجد
-لها !!{tableau} مغلق، كان لها !!a{tableau} فيه فرع مفتوح وتام.
+بمقتضى القضية يوجد لـ~${\OLId{greek-variable}{Gamma}}$ !!a{tableau} كل فرع فيه كامل. ولما لم يوجد
+لها !!{tableau} مغلق، كان لها !!a{tableau} فيه فرع مفتوح وكامل.
 نأخذ~${\OLId{greek-variable}{Delta}}$ مجموعة ال!!{formula}s ذات البادئات في هذا الفرع،
 و${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})$ مجموعة ما ورد فيه من البادئات.
 
 ثم نبني~$\mModel{M(\Delta)} = \tuple{{\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}}), {\OLId{latin-looped}{R}}, {\OLId{latin-looped}{V}}}$، جاعلين
-عوالمه البادئات الواقعة في~${\OLId{greek-variable}{Delta}}$، وعلاقة الإتاحة فيه:
+عوالمه البادئات الواقعة في~${\OLId{greek-variable}{Delta}}$، وعلاقة النفاذ فيه:
 \[
 {\OLId{latin-looped}{R}}\sigma\sigma' \quad \text{إذا وفقط إذا} \quad
 \sigma'=\sigma.{\OLId{latin-ordinary}{n}} \quad \text{لبعض~${\OLId{latin-ordinary}{n}}$}
@@ -96,7 +87,7 @@ $\sFmla{\False}{!B}[\sigma]$ و$\sFmla{\True}{!C}[\sigma]$.
 \[
 {\OLId{latin-looped}{V}}({\OLId{latin-ordinary}{p}}) = \Setabs{\sigma}{\sFmla{\True}{{\OLId{latin-ordinary}{p}}}[\sigma] \in {\OLId{greek-variable}{Delta}}}.
 \]
-وموضع البرهان بالاستقراء على~$!A$ أمران: إذا كان
+ونبين بالاستقراء على~$!A$ أنه إذا كان
 $\sFmla{\True}{!A}[\sigma] \in
 {\OLId{greek-variable}{Delta}}$ كان~$\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!A}[\sigma]$؛ وإذا كان
 $\sFmla{\False}{!A}[\sigma] \in {\OLId{greek-variable}{Delta}}$ كان
@@ -113,67 +104,67 @@ $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!A}[\sigma]$.
     $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.}
   \item \indcase{!A}{\lnot !B}{\iftag{probNot}{تمرين.}{إذا كان
       $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإن
-      $\sFmla{\False}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع تام. وبفرض
+      $\sFmla{\False}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$، ومن ثم
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.
 
       وإذا كان $\sFmla{\False}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإن
-      $\sFmla{\True}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع تام. وبفرض
+      $\sFmla{\True}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$، ومن ثم
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \land !C}{\iftag{probAnd}{تمرين.}{إذا كان
       $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإن كلًا من
       $\sFmla{\True}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ و
-      $\sFmla{\True}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع تام. وبفرض
+      $\sFmla{\True}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$ و
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!C}[\sigma]$. ومن ثم
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.
 
       وإذا كان $\sFmla{\False}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإما
       أن يكون $\sFmla{\False}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ أو يكون
-      $\sFmla{\False}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع تام. وبفرض
+      $\sFmla{\False}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، إما $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$ أو
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$. ومن ثم
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{تمرين.}{إذا كان
       $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإما أن يكون
       $\sFmla{\True}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ أو يكون
-      $\sFmla{\True}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع تام. وبفرض
+      $\sFmla{\True}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، إما $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$ أو
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!C}[\sigma]$. ومن ثم
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.
 
       وإذا كان $\sFmla{\False}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإن
       كلًا من $\sFmla{\False}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ و
-      $\sFmla{\False}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع تام. وبفرض
+      $\sFmla{\False}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، يتحقق كل من $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$ و
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$. ومن ثم
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{تمرين.}{إذا كان
       $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإما أن يكون
       $\sFmla{\False}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ أو يكون
-      $\sFmla{\True}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع تام. وبفرض
+      $\sFmla{\True}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، إما $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$ أو
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!C}[\sigma]$. ومن ثم
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.
 
       وإذا كان $\sFmla{\False}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإن
       كلًا من $\sFmla{\True}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ و
-      $\sFmla{\False}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع تام. وبفرض
+      $\sFmla{\False}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، يتحقق كل من $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$ و
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$. ومن ثم
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{تمرين.}{إذا كان
       $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإن
       $\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}] \in {\OLId{greek-variable}{Delta}}$ لكل $\sigma.{\OLId{latin-ordinary}{n}}$
-      مستعملة على الفرع، لأن الفرع تام؛ أي لكل $\sigma'
+      مستعملة على الفرع، لأن الفرع كامل؛ أي لكل $\sigma'
       \in {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})$ بحيث ${\OLId{latin-looped}{R}}\sigma\sigma'$. وبفرض الاستقراء،
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma']$ لكل $\sigma'$ بحيث
       ${\OLId{latin-looped}{R}}\sigma\sigma'$. ومن ثم $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.
 
       وإذا كان $\sFmla{\False}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فلبعض
       $\sigma.{\OLId{latin-ordinary}{n}}$ يكون $\sFmla{\False}{!B}[\sigma.{\OLId{latin-ordinary}{n}}] \in {\OLId{greek-variable}{Delta}}$ لأن
-      الفرع تام. وبفرض الاستقراء،
+      الفرع كامل. وبفرض الاستقراء،
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$. ولأن
       ${\OLId{latin-looped}{R}}\sigma(\sigma.{\OLId{latin-ordinary}{n}})$، توجد~$\sigma'$ بحيث
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma']$. ومن ثم
@@ -181,14 +172,14 @@ $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!A}[\sigma]$.
   \item \indcase{!A}{\Diamond !B}{\iftag{probDiamond}{تمرين.}{إذا كان
       $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فلبعض
       $\sigma.{\OLId{latin-ordinary}{n}}$ يكون $\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}] \in {\OLId{greek-variable}{Delta}}$ لأن
-      الفرع تام. وبفرض الاستقراء، $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$.
+      الفرع كامل. وبفرض الاستقراء، $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$.
       ولأن ${\OLId{latin-looped}{R}}\sigma(\sigma.{\OLId{latin-ordinary}{n}})$، توجد~$\sigma'$ بحيث
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma']$. ومن ثم
       $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.
 
       وإذا كان $\sFmla{\False}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإن
       $\sFmla{\False}{!B}[\sigma.{\OLId{latin-ordinary}{n}}] \in {\OLId{greek-variable}{Delta}}$ لكل $\sigma.{\OLId{latin-ordinary}{n}}$
-      مستعملة على الفرع، لأن الفرع تام؛ أي لكل $\sigma'
+      مستعملة على الفرع، لأن الفرع كامل؛ أي لكل $\sigma'
       \in {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})$ بحيث ${\OLId{latin-looped}{R}}\sigma\sigma'$. وبفرض الاستقراء،
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma']$ لكل $\sigma'$ بحيث
       ${\OLId{latin-looped}{R}}\sigma\sigma'$. ومن ثم $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.}}

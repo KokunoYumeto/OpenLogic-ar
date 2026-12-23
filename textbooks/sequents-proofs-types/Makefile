@@ -1,4 +1,4 @@
-# المتتاليات، البراهين، الأنماط
+# المتتابعات، البراهين، الأنماط
 # Makefile
 
 # YOU DO NOT HAVE TO USE THIS MAKEFILE

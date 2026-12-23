@@ -11,9 +11,9 @@
 
 الدوال العودية العامة هي الحاصلة من الدوال الأساس~$\Zero$ و$\Succ$
 و$\Proj{{\OLId{latin-ordinary}{n}}}{{\OLId{latin-ordinary}{i}}}$، بإعمال التركيب والعودية البدائية والتصغير النظامي.
-وقد ثبت أمر الدوال الأساس والإغلاق تحت العمليتين الأوليين؛ فلكي نثبت
-أن كل دالة عودية عامة !!{lambda definable}، بقي أن نثبت أن التصغير
-النظامي لدالة~!!{lambda definable} ينتج دالة !!{lambda definable}.
+ولكي نثبت
+أن كل دالة عودية عامة !!{lambda definable}، علينا أن نثبت أن كل دالة تُعرَّف بالتصغير
+النظامي من دالة~!!{lambda definable} هي نفسها !!{lambda definable}.
 
 \begin{lem}
   \ollabel{lem:min} إذا كانت~${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}, \dots, {\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{k}}, {\OLId{latin-ordinary}{y}})$ نظامية
@@ -26,8 +26,8 @@
 
 \begin{proof}
   افترض أن حد~$\lambda$~${\OLId{latin-looped}{F}}$ يعرّف بلامبدا الدالة النظامية
-  ${\OLId{latin-ordinary}{f}}(\vec {\OLId{latin-ordinary}{x}}, {\OLId{latin-ordinary}{y}})$. ونبني، لكي !!{lambda define}~${\OLId{latin-ordinary}{h}}$، حد بحث نستعمل
-  معه مركّب نقطة ثابتة:
+  ${\OLId{latin-ordinary}{f}}(\vec {\OLId{latin-ordinary}{x}}, {\OLId{latin-ordinary}{y}})$. ولتعريف~${\OLId{latin-ordinary}{h}}$ بلامبدا نستعمل دالة بحث
+  ومركّب نقطة ثابتة:
   \begin{align*}
     \fn{Search} & \ident \lambd[{\OLId{latin-ordinary}{g}}][\lambd[{\OLId{latin-ordinary}{f}}\,\vec{{\OLId{latin-ordinary}{x}}}\,{\OLId{latin-ordinary}{y}}][
         \fn{IsZero} ({\OLId{latin-ordinary}{f}}\, \vec{{\OLId{latin-ordinary}{x}}}\, {\OLId{latin-ordinary}{y}})\, {\OLId{latin-ordinary}{y}}\, ({\OLId{latin-ordinary}{g}}\, {\OLId{latin-ordinary}{f}}\, \vec{{\OLId{latin-ordinary}{x}}}\, (\fn{Succ}\, {\OLId{latin-ordinary}{y}}))]]\\
@@ -36,12 +36,12 @@
   حيث~${\OLId{latin-looped}{Y}}$ أي مركّب نقطة ثابتة. وبعبارة غير صورية،
   فإن~$\fn{Search}$ دالة محيلة إلى ذاتها: تبدأ من~${\OLId{latin-ordinary}{y}}$،
   وتختبر ما إذا كان~${\OLId{latin-ordinary}{f}}\,\vec {\OLId{latin-ordinary}{x}}\,{\OLId{latin-ordinary}{y}}$ صفرًا؛
-  فإن كان كذلك ردّت~${\OLId{latin-ordinary}{y}}$، وإلا استدعت نفسها بالوسيط~$\fn{Succ}\,{\OLId{latin-ordinary}{y}}$.
-  فإذا بدأنا بالصفر، أعاد
+  فإن كان كذلك ردّت~${\OLId{latin-ordinary}{y}}$، وإلا استدعت نفسها بالوسيطة~$\fn{Succ}\,{\OLId{latin-ordinary}{y}}$.
+  وهكذا يعيد
   $({\OLId{latin-looped}{Y}} \, \fn{Search}) {\OLId{latin-looped}{F}} \num{{\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}}}\dots\num{{\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}}}\,\num{{\OLMathNumeral{0}}}$
   أصغر~${\OLId{latin-ordinary}{m}}$ يحقق~${\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}}, \dots, {\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}}, {\OLId{latin-ordinary}{m}}) = {\OLMathNumeral{0}}$.
   
-  وتفصيل ذلك أن
+  وعلى التفصيل، لاحظ أن
   \begin{align*}
     ({\OLId{latin-looped}{Y}} \, \fn{Search}) {\OLId{latin-looped}{F}} \num{{\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}}}
     \dots\num{{\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}}}\, \num{{\OLId{latin-ordinary}{m}}} & \red \num{{\OLId{latin-ordinary}{m}}}
@@ -52,8 +52,7 @@
     ({\OLId{latin-looped}{Y}} \, \fn{Search}) {\OLId{latin-looped}{F}} \num{{\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}}} \dots\num{{\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}}}\,\num{{\OLMathNumeral{0}}}
     & \red \num{{\OLId{latin-ordinary}{h}}({\OLId{latin-ordinary}{n}}_{\OLMathNumeral{1}}, \dots, {\OLId{latin-ordinary}{n}}_{\OLId{latin-ordinary}{k}})}.
     \end{align*}
-  فالنظامية تضمن انتهاء هذا البحث، والحد الأخير يمثل الدالة المطلوبة.
-\end{proof}
+  \end{proof}
 
 
 \begin{prop}
@@ -62,9 +61,8 @@
 
 \begin{proof}
  فالدوال الأساس !!{lambda definable} بـ\olref[prf]{lem:basic}،
- وصنف الدوال !!{lambda definable} مغلق تحت التركيب والعودية البدائية والتصغير النظامي
+ والدوال القابلة للتعريف بلامبدا مغلقة تحت التركيب والعودية البدائية والتصغير النظامي
  بـ\olref[prf]{lem:comp} و\olref[prf]{lem:prim} و\olref{lem:min}.
- وهذه هي عمليات بناء الدوال العودية العامة، فيثبت المطلوب.
 \end{proof}
 
 \end{document}

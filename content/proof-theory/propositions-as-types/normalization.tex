@@ -10,10 +10,10 @@
 
 \olsection{في التطبيع}
 
-نثبت في هذا القسم أنه وفق ترتيبٍ ما للاختزال يمكن ردُّ كل استنتاج إلى
-استنتاج سويّ، وهي الخاصية المسماة \emph{خاصية التطبيع}. وسنستعين بتناظر
-القضايا والأنماط: فنبيّن أن كل حد برهان يقبل الاختزال إلى صيغة سوية، ومن
-ذلك ينتج التطبيع لـ!!{derivation} الاستنباط الطبيعي.
+نثبت في هذا القسم أنه وفق ترتيبٍ ما للاختزال يمكن ردُّ كل استنباط إلى
+استنباط سويّ، وهي الخاصية المسماة \emph{خاصية التطبيع}. وسنستعين بمقابلة
+القضايا بالأنماط: فنبيّن أن كل حد برهان يقبل الاختزال إلى صورة سوية، ومن
+ذلك ينتج التطبيع لاشتقاقات الاستنتاج الطبيعي.
 
 نعرّف أولًا بعض الدوال التي تقيس تعقيد الحدود. ويُعرَّف
 \emph{طول}~$\len{!A}$ لكل~!!a{formula} على هذا الوجه:
@@ -23,7 +23,7 @@
   \len{!A \lor !B} &= \len{!A} + \len{!B} + {\OLMathNumeral{1}} \\
   \len{!A \lif !B} &= \len{!A} + \len{!B} + {\OLMathNumeral{1}}.
 \end{align*}
-ويقاس تعقيد الردكس~${\OLId{latin-looped}{M}}$ بـ\emph{رتبة القطع}~$\cutrank{{\OLId{latin-looped}{M}}}$:
+ويقاس تعقيد موضع الاختزال~${\OLId{latin-looped}{M}}$ بـ\emph{رتبة قطعه}~$\cutrank{{\OLId{latin-looped}{M}}}$:
 \begin{align*}
   \cutrank{(\lambd[\typeof{{\OLId{latin-ordinary}{x}}}{!A}][\typeof{{\OLId{latin-looped}{N}}}{!B}]){\OLId{latin-looped}{Q}}} &=
   \len{!A} + \len{!B} + {\OLMathNumeral{1}} \\
@@ -34,16 +34,16 @@
     {\typeof{{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{2}}}{!A_{\OLMathNumeral{2}}}}{\typeof{{\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}}{!C}}} &=
   \len{!A} + \len{!B} + {\OLMathNumeral{1}}
 \end{align*}
-ويقاس تعقيد حد البرهان بأشدّ ردكس فيه تعقيدًا، وبـ~${\OLMathNumeral{0}}$ إذا كان سويًا:
+ويقاس تعقيد حد البرهان بأشدّ مواضع الاختزال فيه تعقيدًا، وبـ~${\OLMathNumeral{0}}$ إذا كان سويًا:
 \[
-  \maxrank{{\OLId{latin-looped}{M}}} = \max \{\cutrank{{\OLId{latin-looped}{N}}} | {\OLId{latin-looped}{N}} \text{ حد جزئي من } {\OLId{latin-looped}{M}} \text{ وهو ردكس}\}
+  \maxrank{{\OLId{latin-looped}{M}}} = \max \{\cutrank{{\OLId{latin-looped}{N}}} | {\OLId{latin-looped}{N}} \text{ حد جزئي من } {\OLId{latin-looped}{M}} \text{ وهو موضع اختزال}\}
 \]
 
 \begin{lem}\ollabel{lem:subst}
-  إذا كان~$\Subst{{\OLId{latin-looped}{M}}}{\typeof{{\OLId{latin-looped}{N}}}{!A}}{\typeof{{\OLId{latin-ordinary}{x}}}{!A}}$ ردكسًا وكان
+  إذا كان~$\Subst{{\OLId{latin-looped}{M}}}{\typeof{{\OLId{latin-looped}{N}}}{!A}}{\typeof{{\OLId{latin-ordinary}{x}}}{!A}}$ موضع اختزال وكان
   ${\OLId{latin-looped}{M}}\not\ident {\OLId{latin-ordinary}{x}}$، تحققت إحدى الحالات الآتية:
   \begin{enumerate}
-  \item يكون~${\OLId{latin-looped}{M}}$ نفسه ردكسًا؛ أو
+  \item يكون~${\OLId{latin-looped}{M}}$ نفسه موضع اختزال؛ أو
   \item يكون~${\OLId{latin-looped}{M}}$ من الصورة~$\ande{{\OLId{latin-ordinary}{i}}}{{\OLId{latin-ordinary}{x}}}$، ويكون~${\OLId{latin-looped}{N}}$ من الصورة
     $\andi{{\OLId{latin-looped}{P}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{P}}_{\OLMathNumeral{2}}}$
   \item يكون~${\OLId{latin-looped}{M}}$ من الصورة~$\ore{{\OLId{latin-ordinary}{i}}}{{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{P}}_{\OLMathNumeral{1}}}{{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{2}}}{{\OLId{latin-looped}{P}}_{\OLMathNumeral{2}}}$، ويكون~${\OLId{latin-looped}{N}}$
@@ -58,22 +58,22 @@
   البرهان بالاستقراء في~${\OLId{latin-looped}{M}}$.
   \begin{enumerate}
   \item إذا كان~${\OLId{latin-looped}{M}}$ متغيرًا مفردًا~${\OLId{latin-ordinary}{y}}$ وكان~${\OLId{latin-ordinary}{y}}\not\ident {\OLId{latin-ordinary}{x}}$، فإن
-    $\Subst{{\OLId{latin-ordinary}{y}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}$ هو~${\OLId{latin-ordinary}{y}}$، فلا يكون ردكسًا.
+    $\Subst{{\OLId{latin-ordinary}{y}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}$ هو~${\OLId{latin-ordinary}{y}}$، فلا يكون موضع اختزال.
   \item إذا كان~${\OLId{latin-looped}{M}}$ من إحدى الصور~$\andi{{\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}}$ أو
     $\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-looped}{N}}]$ أو~$\ori{{\OLId{latin-ordinary}{i}}}{!A}{{\OLId{latin-looped}{N}}}$، فإن
     $\Subst{{\OLId{latin-looped}{M}}}{\typeof{{\OLId{latin-looped}{N}}}{!A}}{\typeof{{\OLId{latin-ordinary}{x}}}{!A}}$ يكون من الصورة نفسها،
-    ومن ثم لا يكون ردكسًا.
+    ومن ثم لا يكون موضع اختزال.
   \item إذا كان~${\OLId{latin-looped}{M}}$ من الصورة~$\ande{{\OLId{latin-ordinary}{i}}}{{\OLId{latin-looped}{P}}}$، ننظر في حالتين.
     \begin{enumerate}
       \item إذا كان~${\OLId{latin-looped}{P}}$ من الصورة~$\andi{{\OLId{latin-looped}{P}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{P}}_{\OLMathNumeral{2}}}$، كان
-        ${\OLId{latin-looped}{M}}\ident\ande{{\OLId{latin-ordinary}{i}}}{\andi{{\OLId{latin-looped}{P}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{P}}_{\OLMathNumeral{2}}}}$ ردكسًا، ومن الواضح أن
+        ${\OLId{latin-looped}{M}}\ident\ande{{\OLId{latin-ordinary}{i}}}{\andi{{\OLId{latin-looped}{P}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{P}}_{\OLMathNumeral{2}}}}$ موضع اختزال، ومن الواضح أن
         \[
         \Subst{{\OLId{latin-looped}{M}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}\ident
         \ande{{\OLId{latin-ordinary}{i}}}{\andi{\Subst{{\OLId{latin-looped}{P}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}}{\Subst{{\OLId{latin-looped}{P}}_{\OLMathNumeral{2}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}}}
         \]
-        ردكس كذلك. ورتبتا القطع متساويتان.
+        موضع اختزال كذلك. ورتبتا القطع متساويتان.
       \item إذا كان~${\OLId{latin-looped}{P}}$ متغيرًا مفردًا، فلا بد أن يكون~${\OLId{latin-ordinary}{x}}$ لكي يجعل
-        التعويض ردكسًا، ولا بد أن يكون~${\OLId{latin-looped}{N}}$ من الصورة~$\andi{{\OLId{latin-looped}{P}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{P}}_{\OLMathNumeral{2}}}$.
+        الإحلال موضع اختزال، ولا بد أن يكون~${\OLId{latin-looped}{N}}$ من الصورة~$\andi{{\OLId{latin-looped}{P}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{P}}_{\OLMathNumeral{2}}}$.
         انظر الآن في
         \[
         \Subst{{\OLId{latin-looped}{M}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}\ident
@@ -87,7 +87,7 @@
 
 \begin{lem}
   إذا تقلص~${\OLId{latin-looped}{M}}$ إلى~${\OLId{latin-looped}{M}}'$، وكان
-  $\cutrank{{\OLId{latin-looped}{M}}}>\cutrank{{\OLId{latin-looped}{N}}}$ لكل حد جزئي أصلي ردكس~${\OLId{latin-looped}{N}}$ من~${\OLId{latin-looped}{M}}$، فإن
+  $\cutrank{{\OLId{latin-looped}{M}}}>\cutrank{{\OLId{latin-looped}{N}}}$ لكل حد جزئي فعلي~${\OLId{latin-looped}{N}}$ من~${\OLId{latin-looped}{M}}$ يكون موضع اختزال، فإن
   $\cutrank{{\OLId{latin-looped}{M}}}>\maxrank{{\OLId{latin-looped}{M}}'}$.
 \end{lem}
 
@@ -95,11 +95,11 @@
   البرهان بالحالات.
   \begin{enumerate}
   \item إذا كان~${\OLId{latin-looped}{M}}$ من الصورة~$\ande{{\OLId{latin-ordinary}{i}}}{\andi{{\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}}}$، فإن
-    ${\OLId{latin-looped}{M}}'$ هو~${\OLId{latin-looped}{M}}_{\OLId{latin-ordinary}{i}}$؛ ولما كان كل حد جزئي من~${\OLId{latin-looped}{M}}_{\OLId{latin-ordinary}{i}}$ حدًّا جزئيًا أصليًا من~${\OLId{latin-looped}{M}}$، ثبتت الدعوى.
+    ${\OLId{latin-looped}{M}}'$ هو~${\OLId{latin-looped}{M}}_{\OLId{latin-ordinary}{i}}$؛ ولما كان كل حد جزئي من~${\OLId{latin-looped}{M}}_{\OLId{latin-ordinary}{i}}$ حدًّا جزئيًا فعليًا من~${\OLId{latin-looped}{M}}$، ثبتت الدعوى.
   \item إذا كان~${\OLId{latin-looped}{M}}$ من الصورة
     $(\lambd[\typeof{{\OLId{latin-ordinary}{x}}}{!A}][{\OLId{latin-looped}{N}}])\typeof{{\OLId{latin-looped}{Q}}}{!A}$، فإن~${\OLId{latin-looped}{M}}'$ هو
-    $\Subst{{\OLId{latin-looped}{N}}}{\typeof{{\OLId{latin-looped}{Q}}}{!A}}{\typeof{{\OLId{latin-ordinary}{x}}}{!A}}$. لننظر في ردكس في~${\OLId{latin-looped}{M}}'$.
-    فإما أن يقابله ردكس في~${\OLId{latin-looped}{N}}$ له رتبة القطع نفسها، وهي أصغر من~$\cutrank{{\OLId{latin-looped}{M}}}$ بالفرض، وإما أن
+    $\Subst{{\OLId{latin-looped}{N}}}{\typeof{{\OLId{latin-looped}{Q}}}{!A}}{\typeof{{\OLId{latin-ordinary}{x}}}{!A}}$. لننظر في موضع اختزال في~${\OLId{latin-looped}{M}}'$.
+    فإما أن يقابله موضع اختزال في~${\OLId{latin-looped}{N}}$ له رتبة القطع نفسها، وهي أصغر من~$\cutrank{{\OLId{latin-looped}{M}}}$ بالفرض، وإما أن
     تساوي رتبة القطع~$\len{!A}$، وهي بالتعريف أصغر من~$\cutrank{(\lambd[{\OLId{latin-ordinary}{x}}^{!A}][{\OLId{latin-looped}{N}}]){\OLId{latin-looped}{Q}}}$.
   \item إذا كان~${\OLId{latin-looped}{M}}$ من الصورة
     \[
@@ -107,8 +107,8 @@
         {\typeof{{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}}{!A_{\OLMathNumeral{1}}}}{\typeof{{\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}}{!C}}
         {\typeof{{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{2}}}{!A_{\OLMathNumeral{2}}}}{\typeof{{\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}}{!C}},
     \]
-    فإن~${\OLId{latin-looped}{M}}'\ident\Subst{{\OLId{latin-looped}{N}}_{\OLId{latin-ordinary}{i}}}{{\OLId{latin-looped}{N}}}{\typeof{{\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{i}}}{!A_{\OLId{latin-ordinary}{i}}}}$. لننظر في ردكس في~${\OLId{latin-looped}{M}}'$.
-    فإما أن يقابله ردكس في~${\OLId{latin-looped}{N}}_{\OLId{latin-ordinary}{i}}$ له رتبة القطع نفسها، وهي أصغر من~$\cutrank{{\OLId{latin-looped}{M}}}$ بالفرض؛ وإما أن
+    فإن~${\OLId{latin-looped}{M}}'\ident\Subst{{\OLId{latin-looped}{N}}_{\OLId{latin-ordinary}{i}}}{{\OLId{latin-looped}{N}}}{\typeof{{\OLId{latin-ordinary}{x}}_{\OLId{latin-ordinary}{i}}}{!A_{\OLId{latin-ordinary}{i}}}}$. لننظر في موضع اختزال في~${\OLId{latin-looped}{M}}'$.
+    فإما أن يقابله موضع اختزال في~${\OLId{latin-looped}{N}}_{\OLId{latin-ordinary}{i}}$ له رتبة القطع نفسها، وهي أصغر من~$\cutrank{{\OLId{latin-looped}{M}}}$ بالفرض؛ وإما أن
     تساوي رتبة القطع~$\len{!A_{\OLId{latin-ordinary}{i}}}$، وهي بالتعريف أصغر من
     $\cutrank{\ore{\ori{{\OLId{latin-ordinary}{i}}}{}{\typeof{{\OLId{latin-looped}{N}}}{!A_{\OLId{latin-ordinary}{i}}}}}
       {\typeof{{\OLId{latin-ordinary}{x}}_{\OLMathNumeral{1}}}{!A_{\OLMathNumeral{1}}}}{\typeof{{\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}}{!C}}
@@ -117,60 +117,60 @@
 \end{proof}
 
 \begin{thm}
-  تختزل جميع حدود البراهين إلى صيغ سوية؛ وتختزل جميع ال!!{derivation}s إلى
+  تختزل جميع حدود البراهين إلى صور سوية؛ وتختزل جميع ال!!{derivation}s إلى
   !!{derivation}s سوية.
 \end{thm}
 \begin{proof}
-  تنتج الدعوى الثانية من الأولى. ونبرهن الأولى بالاستقراء التام على
+  تنتج الدعوى الثانية من الأولى. ونبرهن الأولى بالاستقراء القوي على
   ${\OLId{latin-ordinary}{m}}=\maxrank{{\OLId{latin-looped}{M}}}$، حيث~${\OLId{latin-looped}{M}}$ حد برهان.
   \begin{enumerate}
 
   \item إذا كان~${\OLId{latin-ordinary}{m}}={\OLMathNumeral{0}}$، فإن~${\OLId{latin-looped}{M}}$ سويّ من أصله.
   \item
-    وإلا، فنسير بالاستقراء على~${\OLId{latin-ordinary}{n}}$، وهو عدد الردكسات في~${\OLId{latin-looped}{M}}$ التي تساوي رتبة قطعها~${\OLId{latin-ordinary}{m}}$.
+    وإلا، فنسير بالاستقراء على~${\OLId{latin-ordinary}{n}}$، وهو عدد مواضع الاختزال في~${\OLId{latin-looped}{M}}$ التي تساوي رتبة قطعها~${\OLId{latin-ordinary}{m}}$.
     \begin{enumerate}
-    \item إذا كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{1}}$، نختار أي ردكس~${\OLId{latin-looped}{N}}$ يحقق
-      ${\OLId{latin-ordinary}{m}} = \cutrank{{\OLId{latin-looped}{N}}} > \cutrank{{\OLId{latin-looped}{P}}}$ لكل حد جزئي أصلي~${\OLId{latin-looped}{P}}$ يكون ردكسًا أيضًا. ولا بد من وجود مثل هذا الردكس، إذ ليس لأي حد إلا عدد متناهٍ من الحدود الجزئية.
+    \item إذا كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{1}}$، نختار أي موضع اختزال~${\OLId{latin-looped}{N}}$ يحقق
+      ${\OLId{latin-ordinary}{m}} = \cutrank{{\OLId{latin-looped}{N}}} > \cutrank{{\OLId{latin-looped}{P}}}$ لكل حد جزئي فعلي~${\OLId{latin-looped}{P}}$ يكون موضع اختزال أيضًا. ولا بد من وجود موضع اختزال كهذا، إذ ليس لأي حد إلا عدد منتهٍ من الحدود الجزئية.
 
       وليكن~${\OLId{latin-looped}{N}}'$ مختزَل~${\OLId{latin-looped}{N}}$. وبموجب القضية المساعدة يكون
-      $\maxrank{{\OLId{latin-looped}{N}}'} < \maxrank{{\OLId{latin-looped}{N}}}$، فنرى أن~${\OLId{latin-ordinary}{n}}$، وهو عدد الردكسات التي تحقق~$\cutrank={\OLId{latin-ordinary}{m}}$، قد نقص. ومن ثم ينقص~${\OLId{latin-ordinary}{m}}$ (بمقدار~${\OLMathNumeral{1}}$ أو أكثر)، ونستطيع إعمال فرض الاستقراء على~${\OLId{latin-ordinary}{m}}$.
-    \item وفي خطوة الاستقراء نفرض~${\OLId{latin-ordinary}{n}}>{\OLMathNumeral{1}}$. والطريقة مماثلة، غير أن~${\OLId{latin-ordinary}{n}}$ لا ينقص إلا إلى عدد موجب فلا يتغير~${\OLId{latin-ordinary}{m}}$. فنعمل فرض الاستقراء على~${\OLId{latin-ordinary}{n}}$.
+      $\maxrank{{\OLId{latin-looped}{N}}'} < \maxrank{{\OLId{latin-looped}{N}}}$، فنرى أن~${\OLId{latin-ordinary}{n}}$، وهو عدد مواضع الاختزال التي تحقق~$\cutrank={\OLId{latin-ordinary}{m}}$، قد نقص. ومن ثم ينقص~${\OLId{latin-ordinary}{m}}$ (بمقدار~${\OLMathNumeral{1}}$ أو أكثر)، ونستطيع إعمال فرض الاستقراء على~${\OLId{latin-ordinary}{m}}$.
+    \item وفي خطوة الاستقراء نفرض~${\OLId{latin-ordinary}{n}}>{\OLMathNumeral{1}}$. والطريقة مماثلة، غير أن~${\OLId{latin-ordinary}{n}}$ لا ينقص إلا إلى عدد موجب فلا يتغير~${\OLId{latin-ordinary}{m}}$. فلا نحتاج إلا إلى إعمال فرض الاستقراء على~${\OLId{latin-ordinary}{n}}$.
     \end{enumerate}
   \end{enumerate}
 \end{proof}
 
-إن تطبيع حدود~$\lambd$ المنمّطة يعني أن لكل حدٍّ من هذا القبيل \emph{صيغة سوية}.
-وإذا نظرنا إلى اختزال~$\beta$ لحدود~$\lambd$ إلى صيغتها السوية على أنه تنفيذ حساب،
-وإلى الصيغة السوية على أنها قيمة الحساب، فإن ذلك يعني أن كل حساب في حساب~$\lambd$
-المنمّط ينتهي آخر الأمر ويعطي قيمة. وفضلًا على ذلك، يضمن حفظ النوع أن القيمة تكون من
-النوع الصحيح. فمثلًا، إذا كان~${\OLId{latin-looped}{N}}$ من النوع~$!A \lif !B$ (أي إنه دالة تعمل على معطيات من النوع~$!A$ وتنتج قيمًا من النوع~$!B$) وأعملناه على حد~${\OLId{latin-looped}{M}}$ من النوع~$!A$ (الدخل)، فإن~$({\OLId{latin-looped}{N}}{\OLId{latin-looped}{M}})$ يختزل إلى حد~${\OLId{latin-looped}{N}}'$ (الخرج)، ويكون مضمونًا أن هذا الخرج من النوع~$!B$.
+وكون حدود~$\lambd$ المنمّطة قابلة للتطبيع يعني أن لكل حدٍّ من هذا القبيل \emph{صورة سوية}.
+وإذا نظرنا إلى اختزال~$\beta$ لحدود~$\lambd$ إلى صورها السوية على أنه تنفيذ حوسبة،
+وإلى الصورة السوية على أنها قيمة الحوسبة، فإن ذلك يعني أن كل حوسبة في حساب~$\lambd$
+المنمّط تتوقف آخر الأمر وتعطي قيمة. وفضلًا على ذلك، يضمن حفظ النمط أن القيمة تكون من
+النمط الصحيح. فمثلًا، إذا كان~${\OLId{latin-looped}{N}}$ من النمط~$!A \lif !B$ (أي إنه دالة يُفترض أن تعمل على وسائط من النمط~$!A$ وتنتج قيمًا من النمط~$!B$) وأعملناه على حد~${\OLId{latin-looped}{M}}$ من النمط~$!A$ (المدخل)، فإن~$({\OLId{latin-looped}{N}}{\OLId{latin-looped}{M}})$ يختزل إلى حد~${\OLId{latin-looped}{N}}'$ (المخرج)، ويكون مضمونًا أن هذا المخرج من النمط~$!B$.
 
-والحق أن حدود حساب~$\lambd$ المنمّط لا تبلغ صيغًا سوية بطريقة واحدة
-لتطبيق اختزالات~$\beta$ على الحدود الجزئية فحسب، بل تنتهي \emph{كل} طريقة لتطبيق اختزالات~$\beta$ على الحدود الجزئية إلى صيغة سوية.
-وتسمى هذه الخاصية \emph{التطبيع القوي}. فليس الأمر أن ثمة طريقة تضمن توقف الحساب
-وإعطاءه قيمة فحسب، بل إن \emph{كل} طريقة لتنفيذه تؤدي في النهاية إلى قيمة.
+والحق أن حدود حساب~$\lambd$ المنمّط لا تبلغ صورًا سوية بطريقة واحدة
+لتطبيق اختزالات~$\beta$ على الحدود الجزئية فحسب، بل تنتهي \emph{كل} طريقة لتطبيق اختزالات~$\beta$ على الحدود الجزئية إلى صورة سوية.
+وتسمى هذه الخاصية \emph{التطبيع القوي}. فليس الأمر أن ثمة طريقة تضمن توقف الحوسبة
+وإعطاءها قيمة فحسب، بل إن \emph{كل} طريقة لتنفيذها تؤدي في النهاية إلى قيمة.
 
-وكيف نعلم أن الطرائق المختلفة لتنفيذ حسابٍ ما تعطي القيمة \emph{نفسها}؟ لا نعلم
-إلى هنا (من حفظ النوع) إلا أن جميع القيم التي يعطيها من النوع نفسه. ولحساب~$\lambd$
-المنمّط خاصية مهمة أخرى: فهو \emph{متلاقٍ} أو ذو خاصية \emph{تشيرش--روسر}. إذا كان
-${\OLId{latin-looped}{N}} \red {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{N}} \red {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$، وُجد حد~${\OLId{latin-looped}{N}}'$ بحيث~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} \red {\OLId{latin-looped}{N}}'$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}} \red {\OLId{latin-looped}{N}}'$. وتذكّر أن~${\OLId{latin-looped}{N}} \red {\OLId{latin-looped}{N}}'$ يعني أن~${\OLId{latin-looped}{N}}'$ ينتج من صفر أو أكثر من خطوات الاختزال~$\redone$. فإذا كان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ في صيغة سوية، لم يكن الحد~${\OLId{latin-looped}{N}}'$ الذي يحقق~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} \red {\OLId{latin-looped}{N}}'$ إلا~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ نفسه (عبر صفر من خطوات~$\redone$). ويلزم من ذلك أنه إذا كان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$ كليهما في صيغة سوية، فإن~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} = {\OLId{latin-looped}{N}}' = {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$. بعبارة أخرى، لما كانت~$\red$ مطبّعة بقوة، فإن كل طريق لاختزال حدٍّ يفضي آخر الأمر إلى صيغة سوية. ولما كانت~$\red$ ذات خاصية تشيرش--روسر، فإن أي صيغتين سويتين متساويتان. فينتج أن الحساب في حساب~$\lambd$ المنمّط ينتهي دائمًا وتكون القيمة (الصيغة السوية) واحدة أيًا كانت الطريقة التي يجري بها الحساب.
+وكيف نعلم أن الطرائق المختلفة لتنفيذ حوسبة ما تعطي القيمة \emph{نفسها}؟ لا نعلم
+إلى هنا (من حفظ النمط) إلا أن جميع القيم التي تعطيها من النمط نفسه. ولحساب~$\lambd$
+المنمّط خاصية مهمة أخرى: فهو \emph{متلاقٍ} أو ذو خاصية \emph{تشرتش--روسر}. إذا كان
+${\OLId{latin-looped}{N}} \red {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{N}} \red {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$، وُجد حد~${\OLId{latin-looped}{N}}'$ بحيث~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} \red {\OLId{latin-looped}{N}}'$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}} \red {\OLId{latin-looped}{N}}'$. وتذكّر أن~${\OLId{latin-looped}{N}} \red {\OLId{latin-looped}{N}}'$ يعني أن~${\OLId{latin-looped}{N}}'$ ينتج من صفر أو أكثر من خطوات الاختزال~$\redone$. فإذا كان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ في صورة سوية، لم يكن الحد~${\OLId{latin-looped}{N}}'$ الذي يحقق~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} \red {\OLId{latin-looped}{N}}'$ إلا~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ نفسه (عبر صفر من خطوات~$\redone$). ويلزم من ذلك أنه إذا كان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$ كليهما في صورة سوية، فإن~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} = {\OLId{latin-looped}{N}}' = {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$. بعبارة أخرى، لما كانت~$\red$ مطبّعة بقوة، فإن كل طريق لاختزال حدٍّ يفضي آخر الأمر إلى صورة سوية. ولما كانت~$\red$ ذات خاصية تشرتش--روسر، فإن أي صورتين سويتين متساويتان. فينتج أن الحوسبة في حساب~$\lambd$ المنمّط تتوقف دائمًا وتكون القيمة (الصورة السوية) واحدة أيًا كانت الطريقة التي تجري بها الحوسبة.
 
-غالبًا ما يصعب إثبات تلاقي علاقة، غير أنه يسهل إثبات الشرط الأضعف الآتي:
+غالبًا ما يصعب إثبات تلاقي علاقة، غير أننا نستطيع أن نثبت بسهولة الشرط الأضعف الآتي:
 
-\begin{prop}[خاصية تشيرش--روسر الضعيفة]
+\begin{prop}[خاصية تشرتش--روسر الضعيفة]
 إذا كان~${\OLId{latin-looped}{N}} \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{N}} \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$، وُجد حد~${\OLId{latin-looped}{N}}'$ بحيث
 ${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} \red {\OLId{latin-looped}{N}}'$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}} \red {\OLId{latin-looped}{N}}'$.
 \end{prop}
 
 \begin{proof}
-  يحصل الحدان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$ من~${\OLId{latin-looped}{N}}$ بإبدال الردكس~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$ أو~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$
-  بمختزَله، على الترتيب. والردكسان~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ حدان جزئيان من~${\OLId{latin-looped}{N}}$،
-  فلا يتداخلان؛ أي إن أحدهما حد جزئي من الآخر، أو يقعان في موضعين
+  يحصل الحدان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$ من~${\OLId{latin-looped}{N}}$ بأن يحل المختزَل محل موضع الاختزال~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$ أو~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$،
+  على الترتيب. وموضعا الاختزال~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$ و${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ حدان جزئيان من~${\OLId{latin-looped}{N}}$،
+  فلا يمكن أن يتداخلا؛ أي إما أن يكون أحدهما حدًا جزئيًا من الآخر، وإما أن يقعا في موضعين
   مختلفين غير متداخلين من~${\OLId{latin-looped}{N}}$. ولننظر في هذه الحالة الأخيرة: يكون~${\OLId{latin-looped}{N}}$ على
-  الصورة~${\OLId{latin-looped}{N}}({\OLId{latin-looped}{M}}_{\OLMathNumeral{1}},{\OLId{latin-looped}{M}}_{\OLMathNumeral{2}})$. فإن أبدلنا~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$ بمختزَله~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}'$ حصل~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$،
-  وهو~${\OLId{latin-looped}{N}}({\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}',{\OLId{latin-looped}{M}}_{\OLMathNumeral{2}})$، وإن أبدلنا~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ بمختزَله~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}'$ حصل~${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$،
+  الصورة~${\OLId{latin-looped}{N}}({\OLId{latin-looped}{M}}_{\OLMathNumeral{1}},{\OLId{latin-looped}{M}}_{\OLMathNumeral{2}})$. فإن حل محل~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$ مختزَلُه~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}'$ حصل~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$،
+  وهو~${\OLId{latin-looped}{N}}({\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}',{\OLId{latin-looped}{M}}_{\OLMathNumeral{2}})$، وإن حل محل~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ مختزَلُه~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}'$ حصل~${\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}$،
   وهو~${\OLId{latin-looped}{N}}({\OLId{latin-looped}{M}}_{\OLMathNumeral{1}},{\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}')$. وكلاهما يختزل إلى~${\OLId{latin-looped}{N}}({\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}',{\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}')$.
-  وأما الحالة الأخرى فلنفرض أن~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ حد جزئي من~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$ (والحالة المقابلة نظيرها) ونميّز الحالات بحسب نوع الردكس~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$.
+  وأما الحالة الأخرى فلنفرض أن~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ حد جزئي من~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$ (والحالة المقابلة مناظرة لها)، ولنميّز الحالات بحسب نوع موضع الاختزال~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$.
   ومثاله أن يكون~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}\ident\proj{{\OLMathNumeral{1}}}{\pair{{\OLId{latin-looped}{O}}_{\OLMathNumeral{1}}}{{\OLId{latin-looped}{O}}_{\OLMathNumeral{2}}}}$، فيختزل إلى~${\OLId{latin-looped}{O}}_{\OLMathNumeral{1}}$.
   فإن كان~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ حدًّا جزئيًا من~${\OLId{latin-looped}{O}}_{\OLMathNumeral{1}}$، أفضى تحويل~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ إلى~${\OLId{latin-looped}{O}}_{\OLMathNumeral{1}}'$.
   فتحويل~${\OLId{latin-looped}{M}}_{\OLMathNumeral{1}}$ أولًا ثم~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ يفضي إلى~${\OLId{latin-looped}{O}}_{\OLMathNumeral{1}}'$. وأما تحويل~${\OLId{latin-looped}{M}}_{\OLMathNumeral{2}}$ أولًا
@@ -178,19 +178,19 @@ ${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} \red {\OLId{latin-looped}{N}}'$ و
 \end{proof}
 
 \begin{lem}[قضية نيومان المساعدة]
-إذا كانت~$\red$ مطبّعة بقوة ولها خاصية تشيرش--روسر الضعيفة، فهي متلاقية.
+إذا كانت~$\red$ مطبّعة بقوة ولها خاصية تشرتش--روسر الضعيفة، فهي متلاقية.
 \end{lem}
 
 \begin{proof}
-  لما كانت~$\red$ مطبّعة بقوة، فإن كل متتالية اختزال تفضي إلى صيغة سوية. وتكون الصيغ السوية وحيدة إذا وفقط إذا كانت~$\red$ متلاقية.
-  فلنفرض أن لبعض الحدود~${\OLId{latin-looped}{N}}$ صيغتين سويتين مختلفتين~${\OLId{latin-looped}{N}}'$ و${\OLId{latin-looped}{N}}''$، ناتجتين من متتاليتي اختزال
+  لما كانت~$\red$ مطبّعة بقوة، فإن كل متتالية اختزال تفضي إلى صورة سوية. وتكون الصور السوية وحيدة إذا وفقط إذا كانت~$\red$ متلاقية.
+  فلنفرض أن لبعض الحدود~${\OLId{latin-looped}{N}}$ صورتين سويتين مختلفتين~${\OLId{latin-looped}{N}}'$ و${\OLId{latin-looped}{N}}''$، ناتجتين من متتاليتي اختزال
   \begin{align*}
   {\OLId{latin-looped}{N}} & = {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}' \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}' \redone \dots \redone {\OLId{latin-looped}{N}}_{\OLId{latin-ordinary}{k}}' = {\OLId{latin-looped}{N}}' \text{ و}\\
   {\OLId{latin-looped}{N}} & = {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}'' \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}}'' \redone \dots \redone {\OLId{latin-looped}{N}}_{\OLId{latin-ordinary}{l}}'' = {\OLId{latin-looped}{N}}''
   \end{align*}
-  (لا بد أن يكون طول متتالية الاختزال~$>{\OLMathNumeral{0}}$، وإلا لكان~${\OLId{latin-looped}{N}}$ في صيغة سوية من أصله.)
+  (لا بد أن يكون طول متتالية الاختزال~$>{\OLMathNumeral{0}}$، وإلا لكان~${\OLId{latin-looped}{N}}$ في صورة سوية من أصله.)
 
-  فإذا كان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}' = {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}''$ فله صيغتان سويتان مختلفتان (${\OLId{latin-looped}{N}}'$ و${\OLId{latin-looped}{N}}''$). وإذا كان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}' \neq {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}''$، فبموجب خاصية تشيرش--روسر الضعيفة يوجد حد~${\OLId{latin-looped}{N}}'''$ بحيث~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}' \red {\OLId{latin-looped}{N}}'''$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}'' \red {\OLId{latin-looped}{N}}'''$. ولما كان~${\OLId{latin-looped}{N}}' \neq {\OLId{latin-looped}{N}}''$، فإن إما~${\OLId{latin-looped}{N}}''' \neq {\OLId{latin-looped}{N}}'$ أو~${\OLId{latin-looped}{N}}''' \neq {\OLId{latin-looped}{N}}''$. ومن ثم فإن إما~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}'$ أو~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}''$ له صيغتان سويتان مختلفتان. فقد بيّنا أنه إذا كان لـ~${\OLId{latin-looped}{N}}$ صيغتان سويتان مختلفتان، وُجد~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ بحيث~${\OLId{latin-looped}{N}} \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ ويكون لـ~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ صيغتان سويتان مختلفتان. ومن الظاهر أننا نستطيع المضي على هذا النحو وإنتاج~${\OLId{latin-looped}{N}} \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}} \redone \dots$، وهذا محال لأن~$\redone$ مطبّعة بقوة.
+  فإذا كان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}' = {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}''$ فله صورتان سويتان مختلفتان (${\OLId{latin-looped}{N}}'$ و${\OLId{latin-looped}{N}}''$). وإذا كان~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}' \neq {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}''$، فبموجب خاصية تشرتش--روسر الضعيفة يوجد حد~${\OLId{latin-looped}{N}}'''$ بحيث~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}' \red {\OLId{latin-looped}{N}}'''$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}'' \red {\OLId{latin-looped}{N}}'''$. ولما كان~${\OLId{latin-looped}{N}}' \neq {\OLId{latin-looped}{N}}''$، فإما~${\OLId{latin-looped}{N}}''' \neq {\OLId{latin-looped}{N}}'$ وإما~${\OLId{latin-looped}{N}}''' \neq {\OLId{latin-looped}{N}}''$. ومن ثم يكون لأحد الحدين~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}'$ و${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}''$ صورتان سويتان مختلفتان. فقد بيّنا أنه إذا كان لـ~${\OLId{latin-looped}{N}}$ صورتان سويتان مختلفتان، وُجد~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ بحيث~${\OLId{latin-looped}{N}} \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ ويكون لـ~${\OLId{latin-looped}{N}}_{\OLMathNumeral{1}}$ صورتان سويتان مختلفتان. ومن الظاهر أننا نستطيع المضي على هذا النحو وإنتاج~${\OLId{latin-looped}{N}} \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{1}} \redone {\OLId{latin-looped}{N}}_{\OLMathNumeral{2}} \redone \dots$، وهذا محال لأن~$\redone$ مطبّعة بقوة.
 \end{proof}
 
 

@@ -10,9 +10,9 @@
 \olsection{الإحلال}
 
 \begin{explain}
-لما كانت المتغيرات الحرة تحيل إلى متغيرات البيئة، جاز أن نضع قيمة بعينها موضع المتغير الحر.
-فقد نريد، مثلًا، أن نستبدل~${\OLId{latin-ordinary}{f}}$ في
-$\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{f}} {\OLId{latin-ordinary}{x}}]$ بحد معين، هو دالة الهوية~$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{y}}]$، فنحصل على
+لما كانت المتغيرات الحرة تحيل إلى متغيرات البيئة، كان من المعقول أن نضع فعلًا قيمة بعينها موضع المتغير الحر.
+فقد نريد، مثلًا، أن نضع موضع~${\OLId{latin-ordinary}{f}}$ في
+$\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{f}} {\OLId{latin-ordinary}{x}}]$ حدًا معينًا، كدالة الهوية~$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{y}}]$، فنحصل على
 $\lambd[{\OLId{latin-ordinary}{x}}][(\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{y}}]) {\OLId{latin-ordinary}{x}}]$. وهذا الاستبدال، أعني وضع حدود لامبدا موضع المتغيرات الحرة، هو الإحلال.
 \end{explain}
 
@@ -39,16 +39,16 @@ $\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{y}}]$ بل ببساط
 
 ولإحلال~${\OLId{latin-looped}{N}}$ محل~${\OLId{latin-ordinary}{x}}$ في~$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-looped}{P}}]$ شرط آخر، هو~${\OLId{latin-ordinary}{y}}
 \notin \FV{{\OLId{latin-looped}{N}}}$.
-فلا يجوز في هذا التعريف الجزئي أن نحل~${\OLId{latin-ordinary}{y}}$ محل~${\OLId{latin-ordinary}{x}}$ في~$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{x}}]$؛
-إذ يكون~$\Subst{\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{x}}]}{{\OLId{latin-ordinary}{y}}}{{\OLId{latin-ordinary}{x}}}$ غير معرّف. ولو أجرينا الاستبدال بلا احتراز لحصلنا على
-$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{y}}]$، وهو يمثل دالة تأخذ وسيطًا ثم تردّه كما هو.
+فلا يجوز، مثلًا، أن نحل~${\OLId{latin-ordinary}{y}}$ محل~${\OLId{latin-ordinary}{x}}$ في~$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{x}}]$،
+أي~$\Subst{\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{x}}]}{{\OLId{latin-ordinary}{y}}}{{\OLId{latin-ordinary}{x}}}$، لأنا نحصل بذلك على
+$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{y}}]$، وهو حد يمثل دالة تأخذ وسيطة ثم تردّها كما هي.
 لكن~$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{x}}]$ يمثل دالة تردّ دائمًا الحد~${\OLId{latin-ordinary}{x}}$، أو ما يدل عليه~${\OLId{latin-ordinary}{x}}$.
-فالمطلوب في الحقيقة دالة تأخذ وسيطًا وتهمله، ثم تردّ متغير البيئة~${\OLId{latin-ordinary}{y}}$.
-ولا يستقيم هذا إلا بتغيير اسم المتغير المقيد~${\OLId{latin-ordinary}{y}}$ أولًا؛ وسيأتي في تحويل ألفا حل هذه المسألة.
+فالمطلوب في الحقيقة دالة تأخذ وسيطة وتهملها، ثم تردّ متغير البيئة~${\OLId{latin-ordinary}{y}}$.
+ولا يستقيم هذا إلا بأن «نعيد تسمية» المتغير المقيد~${\OLId{latin-ordinary}{y}}$ أولًا.
 \end{explain}
 
 \begin{prob}
-  احسب الإحلالات الآتية، وبيّن ما ليس معرّفًا منها:
+  ما نتيجة الإحلالات الآتية؟
   \begin{enumerate}
   \item $\Subst{\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{x}}(\lambd[{\OLId{latin-ordinary}{w}}][{\OLId{latin-ordinary}{v}}{\OLId{latin-ordinary}{w}}{\OLId{latin-ordinary}{x}}])]}{({\OLId{latin-ordinary}{u}}{\OLId{latin-ordinary}{v}})}{{\OLId{latin-ordinary}{x}}}$
   \item $\Subst{\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{x}}(\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{x}}])]}{(\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{y}}])}{{\OLId{latin-ordinary}{x}}}$
@@ -58,7 +58,7 @@ $\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{y}}]$، وهو يمث
 
 \begin{thm} \ollabel{thm:notinfv}
   من~${\OLId{latin-ordinary}{x}} \notin \FV{{\OLId{latin-looped}{M}}}$ يلزم~$\FV{\Subst{{\OLId{latin-looped}{M}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}} = \FV{{\OLId{latin-looped}{M}}}$،
-  على شرط أن يكون الطرف الأيسر معرّفًا.
+  على شرط أن يكون الطرف الأول معرّفًا.
 \end{thm}
 
 \begin{proof}
@@ -86,26 +86,26 @@ $\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{y}}]$، وهو يمث
 \end{proof}
 
 \begin{prob}
-  أتمّ الحالات المتروكة من برهان~\olref[lam][syn][sub]{thm:notinfv}.
+  أتمّ برهان~\olref[lam][syn][sub]{thm:notinfv}.
 \end{prob}
 
 \begin{thm} \ollabel{thm:infv}
   من~${\OLId{latin-ordinary}{x}} \in \FV{{\OLId{latin-looped}{M}}}$ يلزم~$\FV{\Subst{{\OLId{latin-looped}{M}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}} = (\FV{{\OLId{latin-looped}{M}}} \setminus
-  \{{\OLId{latin-ordinary}{x}}\}) \cup \FV{{\OLId{latin-looped}{N}}}$، متى كان الطرف الأيسر معرّفًا.
+  \{{\OLId{latin-ordinary}{x}}\}) \cup \FV{{\OLId{latin-looped}{N}}}$، متى كان الطرف الأول معرّفًا.
 \end{thm}
 
 \begin{proof}
   نستقرئ تكوين~${\OLId{latin-looped}{M}}$:
   \begin{enumerate}
   \item إن كان~${\OLId{latin-looped}{M}}$ متغيرًا، ترك الإثبات تمرينًا.
-  \item إن كان~${\OLId{latin-looped}{M}}$ على صورة~${\OLId{latin-looped}{P}}{\OLId{latin-looped}{Q}}$، فإن تعريف
-    $\Subst{({\OLId{latin-looped}{P}}{\OLId{latin-looped}{Q}})}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{y}}}$ يقتضي أن يساوي
+  \item إن كان~${\OLId{latin-looped}{M}}$ على صورة~${\OLId{latin-looped}{P}}{\OLId{latin-looped}{Q}}$، فإن كون
+    $\Subst{({\OLId{latin-looped}{P}}{\OLId{latin-looped}{Q}})}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{y}}}$ معرّفًا يقتضي أن يساوي
     $(\Subst{{\OLId{latin-looped}{P}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}})(\Subst{{\OLId{latin-looped}{Q}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}})$، وأن يكون الإحلالان معرّفين.
     ثم إن~${\OLId{latin-ordinary}{x}} \in \FV{{\OLId{latin-looped}{P}}{\OLId{latin-looped}{Q}}}$ يقتضي~${\OLId{latin-ordinary}{x}} \in
     \FV{{\OLId{latin-looped}{P}}}$ أو~${\OLId{latin-ordinary}{x}} \in \FV{{\OLId{latin-looped}{Q}}}$، وقد يجتمعان. والباقي تمرين.
-  \item إن كان~${\OLId{latin-looped}{M}}$ على صورة~$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-looped}{P}}]$، فإن تعريف
-    $\Subst{\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-looped}{P}}]}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}$ يقتضي أن يساوي
-    $\lambd[{\OLId{latin-ordinary}{y}}][\Subst{{\OLId{latin-looped}{P}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}]$، مع تعريف~$\Subst{{\OLId{latin-looped}{P}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}$
+  \item إن كان~${\OLId{latin-looped}{M}}$ على صورة~$\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-looped}{P}}]$، فإن كون
+    $\Subst{\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-looped}{P}}]}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}$ معرّفًا يقتضي أن يساوي
+    $\lambd[{\OLId{latin-ordinary}{y}}][\Subst{{\OLId{latin-looped}{P}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}]$، مع كون~$\Subst{{\OLId{latin-looped}{P}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}$ معرّفًا
     وتحقق~${\OLId{latin-ordinary}{x}} \neq {\OLId{latin-ordinary}{y}}$ و${\OLId{latin-ordinary}{y}} \notin \FV{{\OLId{latin-looped}{N}}}$. ومن~${\OLId{latin-ordinary}{y}} \in
     \FV{\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-looped}{P}}]}$ يلزم~${\OLId{latin-ordinary}{y}} \in \FV{{\OLId{latin-looped}{P}}}$ كذلك. فنحسب
     \begin{multline*}
@@ -124,11 +124,11 @@ $\lambd[{\OLId{latin-ordinary}{y}}][{\OLId{latin-ordinary}{y}}]$، وهو يمث
 \end{proof}
 
 \begin{prob}
-  أتمّ ما ترك من برهان~\olref[lam][syn][sub]{thm:infv}.
+  أتمّ برهان~\olref[lam][syn][sub]{thm:infv}.
 \end{prob}
 
 \begin{thm}\ollabel{thm:clr}
-  تتحقق~${\OLId{latin-ordinary}{x}} \notin \FV{\Subst{{\OLId{latin-looped}{M}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}}$ متى كان الطرف الأيمن معرّفًا
+  تتحقق~${\OLId{latin-ordinary}{x}} \notin \FV{\Subst{{\OLId{latin-looped}{M}}}{{\OLId{latin-looped}{N}}}{{\OLId{latin-ordinary}{x}}}}$ متى كان الطرف الثاني معرّفًا
   وتحقق~${\OLId{latin-ordinary}{x}} \notin \FV{{\OLId{latin-looped}{N}}}$.
 \end{thm}
 

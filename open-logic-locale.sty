@@ -558,13 +558,42 @@
 \DeclareDelimFormat[textcite]{nameyeardelim}{\addspace\ifdefstring{\languagename}{arabic}{\char"200F }{}}
 
 % Upstream Open Logic Text revision (fallback if olprevision.tex is not in cwd)
-\ifdefined\OLPrevision\renewcommand*{\OLPrevision}{cdce7d3d1 (2026-12-22)}\fi
+\ifdefined\OLPrevision\renewcommand*{\OLPrevision}{8d13b5093 (2026-12-22)}\fi
+
+% Works that have been translated into this language: the translation is printed
+% together with the original (bib/open-logic-ar-classical.bib)
+\DeclareSourcemap{\maps[datatype=bibtex]{%
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\A(Hume1740|Russell1905|Russell1919|Russell1967)\Z}, final]
+    \step[fieldset=related, fieldvalue={$1-ar-classical}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+}}
+\makeatletter
+\DeclareNameFormat{olrelated}{\ifnumequal{\value{listcount}}{1}{}{ و}\namepartfamily}
+\DeclareListFormat{olrelated}{#1}
+\newcommand*{\olrel}[3]{\iffieldundef{#1}{}{#2\thefield{#1}#3}}
+\makeatother
+\DeclareFieldFormat{relatedstring:translationas}{}
+\newbibmacro*{related:translationas}[1]{\entrydata{#1}{\foreignlanguage{arabic}{الترجمة العربية: %
+  \printnames[olrelated]{author}، %
+  \ifboolexpr{test {\iffieldundef{booktitle}} and test {\iffieldundef{journaltitle}}}
+    {\emph{\thefield{title}}}
+    {«\thefield{title}»}%
+  \iffieldundef{booktitle}{}{، في \emph{\thefield{booktitle}}}%
+  \ifnameundef{translator}{}{، ترجمة \printnames[olrelated]{translator}}%
+  \iffieldundef{journaltitle}{}{، \emph{\thefield{journaltitle}}}%
+  \olrel{volume}{، المجلد }{}\olrel{number}{، العدد }{}%
+  \iflistundef{publisher}{}{، \iflistundef{location}{}{\printlist[olrelated]{location}: }\printlist[olrelated]{publisher}}%
+  \olrel{year}{، }{}\olrel{pages}{، ص }{}\olrel{note}{ (}{)}.}\nopunct}}
 
 % The imprint of the textbooks is longer here than in English, because it names
 % the models that made the translation. All of it is set in the size of the
 % licence at its foot, so that it stays on one page.
 
 \makeatletter
+% The contents of a Turing machine's tape run from left to right, as in the pictures of the tape and as the words
+% "left" and "right" in the text say; all other formulas of this edition run from right to left.
+\newcommand*{\OLtapecontents}[1]{\hbox{\textdir TLT\OLClassicalSetLocalMathDirection\z@\m@th$\displaystyle#1$}}
 \newcommand{\olp@imprint}[1]{{\fontsize{8.5pt}{11pt}\selectfont#1\par}}
 \AtBeginDocument{%
   \@for\olp@part:=olacknowledgements,olillustrations,olcolophon,olbookrevision\do{%

@@ -12,7 +12,7 @@
 نعود إلى مسألة التوقف، ونتخذ مؤقتًا الرمز
 $\gn{\cfind{{\OLId{latin-ordinary}{x}}}({\OLId{latin-ordinary}{y}})}$ بدل $\tuple{{\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}}}$، كأنه
 «اسم» لقيمة $\cfind{{\OLId{latin-ordinary}{x}}}({\OLId{latin-ordinary}{y}})$. وبه نعيد
-صياغة أحد براهين عدم قابلية مشكلة التوقف للقرار.
+صياغة أحد براهين عدم قابلية مسألة التوقف للقرار.
 
 فنسأل: أتوجد دالة قابلة للحساب ${\OLId{latin-ordinary}{h}}$ تحقق، لكل ${\OLId{latin-ordinary}{x}}$
 و${\OLId{latin-ordinary}{y}}$،
@@ -91,7 +91,7 @@ $\cfind{{\OLId{latin-ordinary}{f}}({\OLId{latin-ordinary}{x}})}({\OLId{latin-ord
 وقبل إثبات (\OLClassicalDigits{1})، وما يتبعها من (\OLClassicalDigits{2})، تأمل ما في معناها من غرابة.
 فلتكن ${\OLId{latin-ordinary}{e}}$ برنامجًا؛ تقول (\OLClassicalDigits{1}) إنه مهما أعطيتنا
 دالة جزئية قابلة للحساب ${\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}})$، أمكن إيجاد برنامج ${\OLId{latin-ordinary}{e}}$
-يحسب ${\OLId{latin-ordinary}{g}}_{\OLId{latin-ordinary}{e}}({\OLId{latin-ordinary}{y}}) \simeq {\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{e}},{\OLId{latin-ordinary}{y}})$. فكأننا نصنع برنامجًا يحسب
+يحسب ${\OLId{latin-ordinary}{g}}_{\OLId{latin-ordinary}{e}}({\OLId{latin-ordinary}{y}}) \simeq {\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{e}},{\OLId{latin-ordinary}{y}})$. وبعبارة أخرى، يمكن إيجاد برنامج يحسب
 دالة ترجع إلى ذلك البرنامج نفسه.
 \end{explain}
 
@@ -112,7 +112,7 @@ ${\OLId{latin-ordinary}{f}}_{\OLId{latin-ordinary}{x}}({\OLId{latin-ordinary}{y}
 \cfind{\fn{diag}({\OLId{latin-ordinary}{x}})}({\OLId{latin-ordinary}{y}}) \simeq \cfind{{\OLId{latin-ordinary}{x}}}({\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}}).
 \]
 والدالة $\fn{diag}$ تحول برنامج دالة ثنائية إلى برنامج
-دالة أحادية، بأن تثبت البرنامج الأول حجةً أولى. ولتعريف
+دالة أحادية، بأن تثبت البرنامج الأصلي وسيطةً أولى لها. ولتعريف
 $\fn{diag}$ تعريفًا صوريًا، نبدأ بتعريف ${\OLId{latin-ordinary}{s}}$ بوضع
 \[
 {\OLId{latin-ordinary}{s}}({\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}}) \simeq \fn{Un}^{\OLMathNumeral{2}}({\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}}),
@@ -142,7 +142,7 @@ ${\OLId{latin-ordinary}{e}}=\fn{diag}(\gn{{\OLId{latin-ordinary}{l}}})$. عند�
 
 \begin{explain}
 فما وجه هذا البناء؟ لنفرض أنك تريد برنامجًا يطبع نفسه،
-وأن لغة البرمجة التي تستعملها ذات مكتبة واسعة، غير مألوفة، من دوال
+وأن لغة البرمجة التي تستعملها ذات مكتبة غنية غريبة من دوال
 السلاسل. ومن جملتها دالة $\fn{diag}$، عملها
 أن تتلقى السلسلة~${\OLId{latin-ordinary}{s}}$، فتعيّن $\fn{diag}$ كل موضع يرد فيه
 الرمز `x' في~${\OLId{latin-ordinary}{s}}$ وتضع مكانه نسخة مقتبسة من السلسلة الأصلية. فإذا
@@ -152,13 +152,13 @@ ${\OLId{latin-ordinary}{e}}=\fn{diag}(\gn{{\OLId{latin-ordinary}{l}}})$. عند�
 hello x world
 \end{verbatim}
 \end{quote}
-دخلًا، أعادت الدالة
+مدخلًا، أعادت الدالة
 \begin{quote}
 \begin{verbatim}
 hello 'hello x world' world
 \end{verbatim}
 \end{quote}
-خرجًا. فيسهل حينئذ إنشاء البرنامج المطلوب؛ وتحقق أن
+مخرجًا. فيسهل حينئذ إنشاء البرنامج المطلوب؛ وتحقق أن
 \begin{quote}
 \begin{verbatim}
 print(diag('print(diag(x))'))
@@ -167,8 +167,8 @@ print(diag('print(diag(x))'))
 يؤدي الغرض. وتجري الفكرة ذاتها في لغات مألوفة، مثل \foreignlanguage{english}{C++} وJava،
 وإن زاد تفصيل تنفيذها.
 
-ومن هنا نصل إلى برهان النقطة الثابتة بخطوتين. لنفرض أن
-لدالة الطباعة صورة معدلة $\fn{print}({\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}})$ تتلقى سلسلة ${\OLId{latin-ordinary}{x}}$ وحجة
+ولا يفصلنا عن برهان مبرهنة النقطة الثابتة إلا خطوتان أو نحوهما. لنفرض أن
+لدالة الطباعة صورة معدلة $\fn{print}({\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}})$ تتلقى سلسلة ${\OLId{latin-ordinary}{x}}$ ووسيطة
 عددية ${\OLId{latin-ordinary}{y}}$، وتطبع السلسلة ${\OLId{latin-ordinary}{x}}$ متكررة ${\OLId{latin-ordinary}{y}}$ مرة.
 فيكون «البرنامج»
 \begin{quote}
@@ -177,7 +177,7 @@ getinput(y);
 print(diag('getinput(y); print(diag(x), y)'), y)
 \end{verbatim}
 \end{quote}
-برنامجًا يطبع نفسه ${\OLId{latin-ordinary}{y}}$ مرة عند الدخل ${\OLId{latin-ordinary}{y}}$. فإذا أقمنا مقام الهيكل
+برنامجًا يطبع نفسه ${\OLId{latin-ordinary}{y}}$ مرة عند المدخل ${\OLId{latin-ordinary}{y}}$. فإذا أقمنا مقام الهيكل
 $\fn{getinput}$---$\fn{print}$---$\fn{diag}$ دالة اعتباطية
 ${\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}})$ حصل
 \begin{quote}
@@ -185,19 +185,19 @@ ${\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}
 g(diag('g(diag(x), y)'), y)
 \end{verbatim}
 \end{quote}
-فهذا برنامج يجري، عند الدخل ${\OLId{latin-ordinary}{y}}$، الدالة ${\OLId{latin-ordinary}{g}}$ على البرنامج نفسه مع
+فهذا برنامج يجري، عند المدخل ${\OLId{latin-ordinary}{y}}$، الدالة ${\OLId{latin-ordinary}{g}}$ على البرنامج نفسه مع
 ${\OLId{latin-ordinary}{y}}$. ومتى فسرنا «الاقتباس» بأنه «استعمال فهرس لـ»، رجعنا إلى
 البرهان المتقدم.
 
 ولا يضر الآن أن يبدو لك البرهان حيلة صورية أو شيئًا من
-السحر؛ وإنما المطلوب أن تقدر على إعادة تفاصيل الحجة. وعند
+السحر الأسود؛ وإنما المطلوب أن تقدر على إعادة تفاصيل الحجة. وعند
 إثبات مبرهنات عدم الاكتمال، و«مبرهنة النقطة الثابتة» المتصلة بها،
 ننظر في وجوه أخرى تفسر نجاح هذا البناء.
 \end{explain}
 
 \begin{tagblock}{lambda}
 \begin{digress}
-وبالفكرة نفسها نحصل على مؤلّف «نقطة ثابتة». فإذا
+وبالفكرة نفسها نحصل على مركّب «نقطة ثابتة». فإذا
 أخذنا حد لامبدا ${\OLId{latin-ordinary}{g}}$، وطلبنا حدًا ${\OLId{latin-ordinary}{k}}$ يكون فيه ${\OLId{latin-ordinary}{k}}$ مكافئًا
 $\beta$ لـ${\OLId{latin-ordinary}{g}}{\OLId{latin-ordinary}{k}}$، عرّفنا الحدين
 \[
@@ -219,13 +219,13 @@ $\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}({\OLId{latin-ordi
 {\OLId{latin-looped}{Y}} = \lambd[{\OLId{latin-ordinary}{g}}][((\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{x}})])(\lambd[{\OLId{latin-ordinary}{x}}][{\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{x}})]))]
 \]
 اختزل ${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$ و${\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}})$ إلى حد مشترك؛ ومن ثم
-${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}} \equiv_\beta {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}})$. ويعرف هذا باسم «مؤلّف كاري». أما إذا أخذنا
+${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}} \equiv_\beta {\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}})$. ويعرف هذا باسم «مركّب كاري». أما إذا أخذنا
 بدلًا منه
 \[
 {\OLId{latin-looped}{Y}} = (\lambd[{\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{g}}][{\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{g}})])(\lambd[{\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{g}}][{\OLId{latin-ordinary}{g}}({\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{x}}{\OLId{latin-ordinary}{g}})])
 \]
-فإن ${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$ يختزل في الواقع إلى ${\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}})$، وهذا أقوى من مجرد التكافؤ. وهذه
-الصورة الأخيرة لـ${\OLId{latin-looped}{Y}}$ تسمى «مؤلّف تورنغ».
+فإن ${\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}}$ يختزل في الواقع إلى ${\OLId{latin-ordinary}{g}}({\OLId{latin-looped}{Y}}{\OLId{latin-ordinary}{g}})$، وهذه دعوى أقوى. وهذه
+الصورة الأخيرة لـ${\OLId{latin-looped}{Y}}$ تسمى «مركّب تورنغ».
 \end{digress}
 \end{tagblock}
 

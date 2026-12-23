@@ -11,10 +11,10 @@
 \olsection{في المقاطع والقطوع}
 
 إذا تعقبت قاعدةُ~!!a{elimination} قاعدةَ~!!^a{introduction} كان ذلك
-التفافًا في~!!a{proof}، وتطبيع~!!a{proof} حذف أمثال هذه الالتفافات. لكن
-قاعدتي~\Elim{\lor} و\Elim{\lexists} تزيدان تعريف «الالتفاف المراد حذفه»
-تعقيدًا؛ لأن قاعدة~!!{elimination} لا يلزم أن تعقب قاعدة~!!{introduction}
-\emph{مباشرةً}، بل ربما توسطتهما~\Elim{\lor} أو~\Elim{\lexists}، مثلًا:
+التفافًا في~!!a{proof}، وتطبيع~!!a{proof} هو حذف أمثال هذه الالتفافات. لكن
+قاعدتي~\Elim{\lor} و\Elim{\lexists} تجعلان تعريف «الالتفاف المراد حذفه» نفسه
+معقدًا بعض الشيء. والمشكلة هي الآتية: بسبب هاتين القاعدتين لا يُضمن في الالتفاف أن تعقب قاعدةُ ال!!{elimination} قاعدةَ ال!!{introduction}
+\emph{مباشرةً}، بل ربما توسطت بينهما~\Elim{\lor} أو~\Elim{\lexists}، مثلًا:
 \[
 \AxiomC{}
 \DeduceC{$\lexists[{\OLId{latin-ordinary}{x}}][!C({\OLId{latin-ordinary}{x}})]$}
@@ -30,7 +30,7 @@
 \BinaryInfC{$!B$}
 \DisplayProof
 \]
-وقد يقع بين~\Intro{\lif} و\Elim{\lif} أي عدد من تطبيقات~\Elim{\lor}
+بل قد يقع في الحقيقة بين~\Intro{\lif} و\Elim{\lif} أي عدد من تطبيقات~\Elim{\lor}
 أو~\Elim{\lexists}، مثلًا:
 \[
 \AxiomC{}
@@ -57,15 +57,15 @@
 \]
 ويظهر من المثال أن تطبيق~\Elim{\lif} الواحد قد يكون في التفافات عدة، إذ
 يقع بعد أكثر من تطبيق واحد لـ~\Intro{\lif}. ولكي نستوعب هذه الوجوه نعرف
-الالتفافات بأنواع مخصوصة من متتاليات وقائع~!!{formula} في برهان
-\Log{N1i}، ونسميها \emph{مقاطع}. والمقطع في مثالنا متتالية من وقائع
-$!A \lif !B$، تتبع فيها مقدمة صغرى لـ~$\Elim{\lor}$ أو~$\Elim{\lexists}$
-نتيجتها. وفيه مقطعان من هذا الضرب، في كل منهما ثلاث وقائع من
-$!A \lif !B$. والحد الدقيق هو الآتي.
+الالتفافات بأنواع مخصوصة من متتاليات وقائع ال!!{formula}s في برهان من
+\Log{N1i}، تسمى \emph{مقاطع}. والمقطع في مثالنا متتالية من وقائع
+$!A \lif !B$، يلي فيها نتيجةُ~$\Elim{\lor}$ أو~$\Elim{\lexists}$ مقدمتَها الصغرى.
+وفيه مقطعان من هذا الضرب، في كل منهما ثلاث وقائع من
+$!A \lif !B$. وهذا هو التعريف الرسمي.
 
 \begin{defn}
-\emph{المقطع} في~!!{proof}~$\delta$ من~\Log{N1i} متتالية الوقائع
-$!A_{\OLMathNumeral{1}}$، \dots، $!A_{\OLId{latin-ordinary}{n}}$ لـ~!!{formula}~$!A$ بعينها في~$\delta$، وتخضع
+\emph{المقطع} في~!!{proof}~$\delta$ من~\Log{N1i} متتالية من الوقائع
+$!A_{\OLMathNumeral{1}}$، \dots، $!A_{\OLId{latin-ordinary}{n}}$ لل!!{formula}~$!A$ نفسها في~$\delta$، وتخضع
 للشروط الآتية:
 \begin{enumerate}
   \item لا تكون~$!A_{\OLMathNumeral{1}}$ نتيجة~\Elim{\lor} أو~\Elim{\lexists}؛
@@ -85,7 +85,7 @@ $!A_{\OLMathNumeral{1}}$، \dots، $!A_{\OLId{latin-ordinary}{n}}$ لـ~!!{formu
 أو~\FalseInt، وإما أن يكون~${\OLId{latin-ordinary}{n}}>{\OLMathNumeral{1}}$.
 \end{defn}
 
-ولا يشترط أن يبدأ مقطع القطع بنتيجة قاعدة~!!a{introduction}؛ وإنما
+ولاحظ أنه لا يشترط أن يبدأ مقطع القطع بنتيجة قاعدة~!!a{introduction}؛ وإنما
 يشترط أن ينتهي بالمقدمة الكبرى لقاعدة~!!a{elimination}. لكن المقطع الذي
 طوله~${\OLMathNumeral{1}}$ لا يعد قطعًا إلا إذا كان نتيجة قاعدة~!!{introduction}.
 
@@ -93,7 +93,7 @@ $!A_{\OLMathNumeral{1}}$، \dots، $!A_{\OLId{latin-ordinary}{n}}$ لـ~!!{formu
 \emph{رتبة} القطع هي~$\depth{!A}$. وأما \emph{رتبة القطع}
 $\cutrank{\delta}$ لـ~!!a{proof}~$\delta$ فهي أعظم رتب قطوع~$\delta$.
 ونسمي القطع \emph{أقصى} في~$\delta$ إذا
-كانت رتبته~$\cutrank{\delta}$، أي بلغت الغاية الممكنة. وأما
+كانت رتبته~$\cutrank{\delta}$، أي كانت رتبته هي العظمى. وأما
 \emph{طول القطع} لـ~$\delta$ فمجموع أطوال قطوعه القصوى كلها.
 \end{defn}
 
