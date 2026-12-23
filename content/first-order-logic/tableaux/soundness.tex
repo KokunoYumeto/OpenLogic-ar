@@ -29,10 +29,9 @@
 
 وجميع هذه الخصائص البرهانية مردّها إلى !!{tableau}s مغلقة
 تختلف صورها. فإثبات~(\OLClassicalDigits{1})--(\OLClassicalDigits{3}) يقتضي إثبات شيء عن الخواص الدلالية
-للجداول الدلالية المغلقة. نعرّف أولًا إرضاء
-!!a{signed formula} في بنية، ثم نثبت أن
-الجدول الدلالي متى أغلق امتنع أن ترضي بنية
-جميع فروضه. وعندئذ تلزم~(\OLClassicalDigits{1})--(\OLClassicalDigits{3}) من هذه النتيجة لوازمَ لها.
+للجداول الدلالية المغلقة. نعرّف أولًا إرضاء !!a{signed formula} في \iftag{FOL}{!!a{structure}}{!!a{valuation}}، ثم
+نثبت أن الجدول الدلالي متى أغلق امتنع أن \iftag{FOL}{ترضي
+!!a{structure}}{يرضي !!a{valuation}} جميع فروضه. وعندئذ تلزم~(\OLClassicalDigits{1})--(\OLClassicalDigits{3}) من هذه النتيجة لوازمَ لها.
 \end{explain}
 
 \begin{defn}
@@ -64,9 +63,10 @@ ${\OLId{greek-variable}{Gamma}}$~\emph{قابلة للإرضاء} إذا وُج�
 فإن كل !!{tableau} مغلق يُبنى بإجراء القواعد على الجدول الدلالي
 المؤلّف من فروض في~${\OLId{greek-variable}{Gamma}}$ وحدها. فلو كانت~${\OLId{greek-variable}{Gamma}}$ قابلة
 للإرضاء، لكان كل !!{tableau} مبني لها قابلًا للإرضاء.
-لكن الجدول الدلالي المغلق واضح أنه لا يقبل الإرضاء؛ فكل فرع يحتوي على
-$\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$ معًا، ولا يمكن لبنية
-أن ترضي~$!A$ ولا ترضيها معًا.
+لكن الجدول الدلالي المغلق واضح أنه لا يقبل الإرضاء؛ إذ يمتنع أن \iftag{FOL}{ترضي !!a{structure}}{يرضي !!a{valuation}}
+$\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$ معًا. \iftag{prvTrue}{ويمتنع كذلك
+إرضاء $\sFmla{\False}{\ltrue}$.}{} \iftag{prvFalse}{ويمتنع كذلك إرضاء
+$\sFmla{\True}{\lfalse}$.}{} فكل فرع مغلق غير قابل للإرضاء.
 
 نفرض !!{tableau} قابلًا للإرضاء، أي !!a{tableau} له فرع قابل
 للإرضاء على الأقل. وإجراء القاعدة إما إلحاق !!{signed formula}s
@@ -76,7 +76,7 @@ $\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$ معًا، ولا يمكن لبنية
 للإرضاء.
 
 نسمّي~${\OLId{greek-variable}{Gamma}}$ مجموعة الصيغ الموقّعة على هذا الفرع،
-ونفرض أن~$\sFmla{{\OLId{latin-looped}{S}}}{!A} \in {\OLId{greek-variable}{Gamma}}$ هي الصيغة الموقّعة
+ونفرض، في غير~\Cut، أن~$\sFmla{{\OLId{latin-looped}{S}}}{!A} \in {\OLId{greek-variable}{Gamma}}$ هي الصيغة الموقّعة
 التي تناولتها القاعدة. إن لم تشعّب القاعدة الفرع، وجب إثبات
 قابلية إرضاء~${\OLId{greek-variable}{Gamma}}$ مع النتائج المضافة. وإن شعّبته،
 وجب إثبات أن أحد الفرعين الناشئين على الأقل قابل للإرضاء.
@@ -121,20 +121,20 @@ $\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$ معًا، ولا يمكن لبنية
 \iftag{FOL}{%
 \item وإذا أجرينا~$\TRule{\True}{\lforall}$ على
   $\sFmla{\True}{\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]} \in {\OLId{greek-variable}{Gamma}}$،
-  ألحقنا بالفرع !!{signed formula} هي~$\sFmla{\True}{!A({\OLId{latin-ordinary}{t}})}$.
+  ألحقنا بالفرع !!{signed formula} هي~$\sFmla{\True}{!B({\OLId{latin-ordinary}{t}})}$.
   نفرض~$\Sat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}$؛ فمنه
-  $\Sat{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{x}}][!A({\OLId{latin-ordinary}{x}})]}$. وبمقتضى
-  \olref[syn][sem]{prop:quant-terms} نحصل على~$\Sat{{\OLId{latin-looped}{M}}}{!A({\OLId{latin-ordinary}{t}})}$؛
-  أي إن~$\Struct{{\OLId{latin-looped}{M}}}$ ترضي~$\sFmla{\True}{!A({\OLId{latin-ordinary}{t}})}$.
+  $\Sat{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]}$. وبمقتضى
+  \olref[syn][sem]{prop:quant-terms} نحصل على~$\Sat{{\OLId{latin-looped}{M}}}{!B({\OLId{latin-ordinary}{t}})}$؛
+  أي إن~$\Struct{{\OLId{latin-looped}{M}}}$ ترضي~$\sFmla{\True}{!B({\OLId{latin-ordinary}{t}})}$.
 
 
 \item وإذا أجرينا~$\TRule{\False}{\lforall}$ على
   $\sFmla{\False}{\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]} \in {\OLId{greek-variable}{Gamma}}$،
-  ألحقنا !!{signed formula} هي~$\sFmla{\False}{!A({\OLId{latin-ordinary}{a}})}$، حيث~${\OLId{latin-ordinary}{a}}$
+  ألحقنا !!{signed formula} هي~$\sFmla{\False}{!B({\OLId{latin-ordinary}{a}})}$، حيث~${\OLId{latin-ordinary}{a}}$
   !!a{constant} لم يرد في~${\OLId{greek-variable}{Gamma}}$. والمجموعة~${\OLId{greek-variable}{Gamma}}$ قابلة
   للإرضاء، فنأخذ~$\Struct{{\OLId{latin-looped}{M}}}$ تحقق~$\Sat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}$، ومنه
   $\Sat/{{\OLId{latin-looped}{M}}}{\lforall[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]}$. ولإثبات قابلية إرضاء
-  ${\OLId{greek-variable}{Gamma}} \cup \{\sFmla{\False}{!A({\OLId{latin-ordinary}{a}})}\}$ نبني بنية ملائمة
+  ${\OLId{greek-variable}{Gamma}} \cup \{\sFmla{\False}{!B({\OLId{latin-ordinary}{a}})}\}$ نبني بنية ملائمة
   $\Struct{{\OLId{latin-looped}{M}}'}$ على الوجه الآتي.
 
   تقضي \olref[syn][ass]{prop:sat-quant} بأن
@@ -147,11 +147,11 @@ $\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$ معًا، ولا يمكن لبنية
   إذ لم يرد~${\OLId{latin-ordinary}{a}}$ في~${\OLId{greek-variable}{Gamma}}$.
 
   ثم تعطينا \olref[syn][ext]{prop:extensionality}
-  $\Sat/{{\OLId{latin-looped}{M}}'}{!A({\OLId{latin-ordinary}{x}})}[{\OLId{latin-ordinary}{s}}]$، وتعطينا
-  \olref[syn][ext]{prop:ext-formulas}~$\Sat/{{\OLId{latin-looped}{M}}'}{!A({\OLId{latin-ordinary}{a}})}[{\OLId{latin-ordinary}{s}}]$.
-  ولأن~$!A({\OLId{latin-ordinary}{a}})$ !!a{sentence}، تنقلنا
-  \olref[syn][ass]{prop:sentence-sat-true} إلى~$\Sat/{{\OLId{latin-looped}{M}}'}{!A({\OLId{latin-ordinary}{a}})}$؛
-  أي إن~$\Struct{{\OLId{latin-looped}{M}}'}$ ترضي~$\sFmla{\False}{!A({\OLId{latin-ordinary}{a}})}$.
+  $\Sat/{{\OLId{latin-looped}{M}}'}{!B({\OLId{latin-ordinary}{x}})}[{\OLId{latin-ordinary}{s}}]$، وتعطينا
+  \olref[syn][ext]{prop:ext-formulas}~$\Sat/{{\OLId{latin-looped}{M}}'}{!B({\OLId{latin-ordinary}{a}})}[{\OLId{latin-ordinary}{s}}]$.
+  ولأن~$!B({\OLId{latin-ordinary}{a}})$ !!a{sentence}، تنقلنا
+  \olref[syn][ass]{prop:sentence-sat-true} إلى~$\Sat/{{\OLId{latin-looped}{M}}'}{!B({\OLId{latin-ordinary}{a}})}$؛
+  أي إن~$\Struct{{\OLId{latin-looped}{M}}'}$ ترضي~$\sFmla{\False}{!B({\OLId{latin-ordinary}{a}})}$.
 \item يُوسَّع الفرع بتطبيق $\TRule{\True}{\lexists}$ على
   $\sFmla{\True}{\lexists[{\OLId{latin-ordinary}{x}}][!B({\OLId{latin-ordinary}{x}})]} \in {\OLId{greek-variable}{Gamma}}$: تمرين.
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\lexists}$ على

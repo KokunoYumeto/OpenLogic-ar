@@ -26,16 +26,19 @@
 !!{signed formula}s متجاورتين. وفي هذه الصورة الثانية ينشطر الفرع، وتكون الصيغتان الموقّعتان المضافتان طرفي الفرعين.
 
 تؤدي القاعدة المطبّقة على !!{signed formula} مركبة إلى إضافة
-!!{signed formula}s هي !!{formula}s فرعية مباشرة لها. ولكل علامة
+!!{signed formula}s هي !!{formula}s فرعية مباشرة لها\iftag{FOL}{ (أو حالات تعويض منها في شأن
+المكممات)}{}. ولكل علامة
 قاعدة، فتأتي القواعد أزواجًا.
 فقاعدة $\TRule{\True}{\land}$ تعمل في~$\sFmla{\True}{!A \land !B}$،
 وتجيز إضافة كلتا الصيغتين الموقّعتين
 $\sFmla{\True}{!A}$ و~$\sFmla{\True}{!B}$ إلى آخر أي فرع يشتمل على
 $\sFmla{\True}{!A \land !B}$. وأما
-$\TRule{\False}{!A \land !B}$ فتشطر الفرع بوضع
+$\TRule{\False}{\land}$ فتشطر الفرع بوضع
 $\sFmla{\False}{!A}$ و$\sFmla{\False}{!B}$ متجاورتين.
 ويكون !!^a{tableau} مغلقًا متى اشتمل كل فرع على صيغتين موقّعتين متطابقتين صيغةً مختلفتين علامةً:
-$\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$.
+$\sFmla{\True}{!A}$ و$\sFmla{\False}{!A}$\iftag{prvTrue}{، أو على
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{، أو على
+$\sFmla{\True}{\lfalse}$}{}.
 
 تُعرّف علاقة~$\Proves$ القائمة على الجداول الدلالية كما يأتي:
 ${\OLId{greek-variable}{Gamma}} \Proves !A$ إذا وفقط إذا وجدت مجموعة منتهية
@@ -50,8 +53,8 @@ ${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}} = \{!B_{\OLMathNumeral{1}}, 
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}}, just = \TAss
     [\sFmla{\True}{\formula{A} \land \formula{B}}, just = {\TRule{\False}{\lif}[{\OLMathNumeral{1}}]}
       [\sFmla{\False}{\formula{A}}, just = {\TRule{\False}{\lif}[{\OLMathNumeral{1}}]}
-        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\lif}[{\OLMathNumeral{2}}]}
-          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\lif}[{\OLMathNumeral{2}}]}, close]
+        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\land}[{\OLMathNumeral{2}}]}
+          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\land}[{\OLMathNumeral{2}}]}, close]
         ]
       ]
     ]
@@ -68,10 +71,10 @@ ${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}} = \{!B_{\OLMathNumeral{1}}, 
 ظهرت الجداول الدلالية في خمسينيات القرن العشرين عند إيفرت بِث وياكو هنتيكا، كلٌّ مستقل عن الآخر، ثم بسطها ريموند سموليان وأشاعها.
 وهي يسيرة الاستعمال جدًا؛ فإن إنشاء !!a{tableau} إجراء شديد الانتظام. وهذا الانتظام نفسه في الجداول الدلالية يعين على تنفيذها بالحاسوب.
 غير أن قراءة !!a{tableau} كثيرًا ما تعسر، ولا تسهل أحيانًا رؤية علاقته بالبراهين. والطريقة أيضًا عامة إلى حد بعيد، ولأنظمة منطقية كثيرة مختلفة أنظمة
-!!{tableau}. ومن فوائد الجداول الدلالية أيضًا استخراج
-!!{structure}s ترضي ما يُعطى من !!{sentence}s أو مجموعات منها.
+!!{tableau}. ومن فوائد الجداول الدلالية أيضًا استخراج \iftag{FOL}{!!{structure}s}{!!{valuation}s} ترضي ما يُعطى من !!{sentence}s أو مجموعات منها.
 فإن أمكن إرضاء المجموعة امتنع وجود !!{tableau} مغلق لها؛ أي بقي في كل
-!!{tableau} فرع مفتوح. وإذا استُنفدت على فرع مفتوح جميع القواعد الممكنة، أمكن أن تُقرأ منه ال!!{structure} المُرضية.
+!!{tableau} فرع مفتوح. وإذا استُنفدت على فرع مفتوح جميع القواعد الممكنة، أمكن أن \iftag{FOL}{تُقرأ منه ال!!{structure} المُرضية}{يُقرأ منه
+ال!!{valuation} المُرضي}.
 وللطريقة أيضًا صلة وثيقة جدًا بحساب المتتابعات: فإن الجدول الدلالي المغلق في جوهره
 !!{derivation} مختصر من ذلك الحساب، لكن اتجاه كتابته معكوس.
 

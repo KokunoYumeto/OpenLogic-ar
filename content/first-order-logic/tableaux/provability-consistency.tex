@@ -23,14 +23,16 @@
 
 \begin{proof}
 نأخذ مجموعتين منتهيتين ${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}} = \{!B_{\OLMathNumeral{1}}, \dots, !B_{\OLId{latin-ordinary}{n}}\}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}
-  =\{!C_{\OLMathNumeral{1}}, \dots, !C_{\OLId{latin-ordinary}{n}}\} \subseteq {\OLId{greek-variable}{Gamma}}$ بحيث
+  =\{!C_{\OLMathNumeral{1}}, \dots, !C_{\OLId{latin-ordinary}{m}}\} \subseteq {\OLId{greek-variable}{Gamma}}$ بحيث
   \begin{align*}
     \{\sFmla{\False}{!A}, &
     \sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\} \\
     \{\sFmla{\True}{!A}, &
     \sFmla{\True}{!C_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!C_{\OLId{latin-ordinary}{m}}}\}
   \end{align*}
-  لهما جدولان دلاليان مغلقان. وبإجراء~\Cut{} على~$!A$ نضمّهما
+  لهما جدولان دلاليان مغلقان. \iftag{FOL}{ولنا، كما في برهان \olref[ptn]{prop:transitivity}، أن نفرض أن كل
+!!{constant} استُعمل متغيرًا مميَّزًا في أحدهما لا يقع في فروض الآخر.}{}
+وبإجراء~\Cut{} على~$!A$ نضمّهما
   في !!{tableau} مغلق واحد، فيثبت عدم اتساق~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}}
   \cup {\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}}$. ولأن~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}}
   \subseteq {\OLId{greek-variable}{Gamma}}$ و${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{1}} \subseteq {\OLId{greek-variable}{Gamma}}$، كان~${\OLId{greek-variable}{Gamma}}_{\OLMathNumeral{0}} \cup
@@ -54,15 +56,12 @@ ${\OLId{greek-variable}{Gamma}} \Proves !A$ إذا وفقط إذا كانت ${\O
 \sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\}.
 \]
 
-ومن جهة أخرى، إذا وُجد !!{tableau} مغلق للمجموعة الأخيرة، أمكن تحويله إلى
-!!{tableau} مغلق للمجموعة الأولى بحذف كل صيغة تنتج عن تطبيق \TRule{\True}{\lnot}
-على الفرض الأول~$\sFmla{\True}{\lnot !A}$ وبحذف هذا الفرض نفسه، وإضافة
-الفرض $\sFmla{\False}{!A}$. فإذا كان فرع مغلقًا قبل ذلك لاحتوائه على نتيجة
-تطبيق \TRule{\True}{\lnot} على $\sFmla{\True}{\lnot !A}$، أي $\sFmla{\False}{!A}$،
-فإن الفرع المقابل في الجدول الدلالي الجديد مغلق أيضًا. وإذا كان فرع في الجدول
-القديم مغلقًا لاحتوائه على الفرض $\sFmla{\True}{\lnot !A}$ وعلى $\sFmla{\False}{\lnot !A}$
-معًا، أمكن تحويله إلى فرع مغلق بتطبيق $\TRule{\False}{\lnot}$ على $\sFmla{\False}{\lnot !A}$
-للحصول على $\sFmla{\True}{!A}$؛ وبذلك يغلق الفرع لأننا أضفنا $\sFmla{\False}{!A}$ فرضًا.
+ومن جهة أخرى، لنفرض وجود !!{tableau} مغلق للمجموعة الأخيرة. نبدأ بفروض
+المجموعة الأولى، ثم نجري~\Cut{} على~$\lnot !A$. ففي الفرع الذي فيه
+$\sFmla{\True}{\lnot !A}$ تتوافر فروض الجدول الدلالي المغلق كلها، فنضيف إليه ما
+وقع منه تحت فروضه، فيغلق كل فرع. وأما الفرع الذي فيه
+$\sFmla{\False}{\lnot !A}$ فنجري فيه $\TRule{\False}{\lnot}$ فنحصل
+على~$\sFmla{\True}{!A}$؛ وهو فرع مغلق، لأن $\sFmla{\False}{!A}$ من الفروض.
 \end{proof}
 
 \begin{prob}
@@ -81,10 +80,9 @@ ${\OLId{greek-variable}{Gamma}} \Proves !A$ إذا وفقط إذا كانت ${\O
   \{\sFmla{\False}{!A}, \sFmla{\True}{!B_{\OLMathNumeral{1}}}, \dots, \sFmla{\True}{!B_{\OLId{latin-ordinary}{n}}}\}
   \]
   لها جدول دلالي مغلق. نجعل مكان الفرض~\sFmla{\False}{!A}
-  الفرض~\sFmla{\True}{\lnot !A}، ثم نثبت بعد الفروض نتيجة
-  \TRule{\True}{\lnot} على~\sFmla{\False}{!A}.
+  الفرض~\sFmla{\True}{\lnot !A}، ثم نثبت بعد الفروض نتيجة \TRule{\True}{\lnot} على~\sFmla{\True}{\lnot !A}.
   فما كان من !!{sentence} في الجدول الدلالي مبرّرًا بالسطر~${\OLMathNumeral{1}}$
-  من الجدول الدلالي القديم، صار مبرّرًا بالسطر~${\OLId{latin-ordinary}{n}}+{\OLMathNumeral{1}}$.
+  من الجدول الدلالي القديم، صار مبرّرًا بالسطر~${\OLId{latin-ordinary}{n}}+{\OLMathNumeral{2}}$.
   فإغلاق الجدول الدلالي القديم يستتبع إغلاق الجديد، ويثبت به عدم
   اتساق~${\OLId{greek-variable}{Gamma}}$، إذ لم تخرج الفروض عن~${\OLId{greek-variable}{Gamma}}$.
 \end{proof}
@@ -110,25 +108,18 @@ ${\OLId{greek-variable}{Gamma}} \Proves !A$ إذا وفقط إذا كانت ${\O
   فينشأ فرعان، أولهما يبتدئ بـ~$\sFmla{\True}{!A}$،
   وثانيهما بـ~$\sFmla{\False}{!A}$.
 
+  \iftag{FOL}{ولنا، كما في برهان \olref[ptn]{prop:transitivity}، أن نفرض أن كل
+  !!{constant} استُعمل متغيرًا مميَّزًا في أحد الجدولين الدلاليين المعطيين لا يقع
+  في فروض الآخر.}{}
   في الجانب الأيسر، نضيف الجزء الواقع تحت فروض الجدول الدلالي الأول.
   وهنا يظل كل تطبيق لقاعدة صحيحًا، إذ كل فرض من فروض الجدول الدلالي
   الأول، ومنها~$\sFmla{\True}{!A}$، متوافر. وهكذا يغلق كل فرع تحت~$\sFmla{\True}{!A}$.
 
-  وفي الجانب الأيمن، نضيف الجزء الواقع تحت فروض الجدول الدلالي الثاني،
-  مع حذف نتائج أي تطبيق لـ~$\TRule{\True}{\lnot}$ على $\sFmla{\True}{\lnot !A}$.
-  فنتيجة تطبيق $\TRule{\True}{\lnot}$ على $\sFmla{\True}{\lnot !A}$ هي
-  $\sFmla{\False}{!A}$، وهي مع ذلك متوافرة لكونها نتيجة قاعدة~\Cut{} في الجانب
-  الأيمن من الجدول الدلالي المدمج.
 
-  فإذا كان فرع في الجدول الثاني قد أغلق لاحتوائه على الفرض
-  $\sFmla{\True}{\lnot !A}$ (الذي لم يعد فرضًا في الجدول الدلالي المدمج)
-  وعلى $\sFmla{\False}{\lnot !A}$ معًا، أمكننا تطبيق $\TRule{\False}{\lnot}$ على
-  $\sFmla{\False}{\lnot !A}$ لنحصل على $\sFmla{\True}{!A}$. وحينئذ يغلق الفرع المقابل
-  في الجدول الدلالي المدمج أيضًا، لاحتوائه على النتيجة اليمنى لقاعدة~\Cut{}،
-  وهي $\sFmla{\False}{!A}$. وإذا كان فرع في الجدول الدلالي الثاني قد أغلق لأي سبب
-  آخر، أغلق الفرع المقابل في الجدول الدلالي المدمج أيضًا، لأن كل !!{signed formula}
-  غير $\sFmla{\True}{\lnot !A}$ وردت على الفرع في الجدول الدلالي الثاني القديم
-  ترد كذلك على الفرع المقابل في الجدول الدلالي المدمج.
-\end{proof}
-
+وفي الجانب الأيمن، نجري~\Cut{} مرة أخرى، وهذه المرة على~$\lnot !A$. ففي الفرع
+  الذي فيه $\sFmla{\True}{\lnot !A}$ تتوافر فروض الجدول الدلالي الثاني كلها،
+  فنضيف إليه ما وقع منه تحت فروضه، فيغلق كل فرع. وأما الفرع الذي فيه
+  $\sFmla{\False}{\lnot !A}$ فنجري فيه $\TRule{\False}{\lnot}$ فنحصل
+  على~$\sFmla{\True}{!A}$؛ وهو فرع مغلق، لأن فيه~$\sFmla{\False}{!A}$ أيضًا.
+  \end{proof}
 \end{document}
