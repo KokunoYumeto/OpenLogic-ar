@@ -27,10 +27,10 @@
   القرار ليبين أن الأمر ليس كذلك.
 
   ولنرجع أولًا إلى برهان \olref[ver]{lem:halt-if-valid}.
-  فقد أنشأنا فيه نموذجًا~$\Struct M$ لـ~$!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$ يصف بالضبط
+  فقد أنشأنا فيه نموذجًا~$\Struct{{\OLId{latin-looped}{M}}}$ لـ~$!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$ يصف بالضبط
   ما تفعله الآلة~${\OLId{latin-looped}{M}}$ عند المدخل~${\OLId{latin-ordinary}{w}}$، وكان مجاله~$\Nat$ غير المنتهي.
   لكن إذا كانت ${\OLId{latin-looped}{M}}$ تتوقف بالفعل عند المدخل~${\OLId{latin-ordinary}{w}}$، أمكن إنشاء نموذج منته
-  $\Struct M'$ بالطريقة نفسها. ولتتوقف ${\OLId{latin-looped}{M}}$ عند المدخل~${\OLId{latin-ordinary}{w}}$
+  $\Struct{{\OLId{latin-looped}{M}}}'$ بالطريقة نفسها. ولتتوقف ${\OLId{latin-looped}{M}}$ عند المدخل~${\OLId{latin-ordinary}{w}}$
   بعد~${\OLId{latin-ordinary}{k}}$ خطوات. نجعل المجال~$\Domain{{\OLId{latin-looped}{M}}'}$ هو
   $\{{\OLMathNumeral{0}},\dots,{\OLId{latin-ordinary}{n}}\}$، حيث ${\OLId{latin-ordinary}{n}}$ أكبر العددين:~${\OLId{latin-ordinary}{k}}$ وطول~${\OLId{latin-ordinary}{w}}$،
   ونضع
@@ -42,11 +42,11 @@
     \end{cases}
   \]
   ونضع $\tuple{{\OLId{latin-ordinary}{x}},{\OLId{latin-ordinary}{y}}}\in\Assign{<}{{\OLId{latin-looped}{M}}'}$ إذا وفقط إذا كان
-  ${\OLId{latin-ordinary}{x}}<{\OLId{latin-ordinary}{y}}$ أو ${\OLId{latin-ordinary}{x}}={\OLId{latin-ordinary}{y}}={\OLId{latin-ordinary}{n}}$. وأما سائر تعريف $\Struct{M'}$ فكتعريف
-  $\Struct{M}$. فيلزم من بناء~$\Struct{M'}$، على نحو ما في
+  ${\OLId{latin-ordinary}{x}}<{\OLId{latin-ordinary}{y}}$ أو ${\OLId{latin-ordinary}{x}}={\OLId{latin-ordinary}{y}}={\OLId{latin-ordinary}{n}}$. وأما سائر تعريف $\Struct{{\OLId{latin-looped}{M}}'}$ فكتعريف
+  $\Struct{{\OLId{latin-looped}{M}}}$. فيلزم من بناء~$\Struct{{\OLId{latin-looped}{M}}'}$، على نحو ما في
   \olref[ver]{lem:halt-if-valid}، أن $\Sat{{\OLId{latin-looped}{M}}'}{!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})}$.
   ومن فرض توقف ${\OLId{latin-looped}{M}}$ عند المدخل~${\OLId{latin-ordinary}{w}}$ يلزم $\Sat{{\OLId{latin-looped}{M}}'}{!E({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})}$.
-  فـ$\Struct{M'}$ نموذج منته لـ$!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\land !E({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$.
+  فـ$\Struct{{\OLId{latin-looped}{M}}'}$ نموذج منته لـ$!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\land !E({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$.
   وتنبه إلى أننا وضعنا $\land$ موضع~$\lif$.
 
   وبذلك قطعنا نصف الطريق إلى البرهان: فقد بينا أن توقف ${\OLId{latin-looped}{M}}$ عند المدخل~${\OLId{latin-ordinary}{w}}$ يقتضي
@@ -58,7 +58,7 @@
   فإنها تبدأ بالمدخل الخالي~${\OLId{latin-ordinary}{w}}=\emptyseq$، ولا تتوقف أبدًا: فهي تدور في حلقة لا تنتهي،
   لكنها لا تغير الشريط ولا تحرك الرأس؛ فتهيئاتها كلها واحدة:
   حالة واحدة، وموضع رأس واحد، ومحتوى شريط واحد. ومع ذلك يمكن
-  تعريف !!{structure} منتهية~$\Struct{M''}$ تحقق
+  تعريف !!{structure} منتهية~$\Struct{{\OLId{latin-looped}{M}}''}$ تحقق
   $!T({\OLId{latin-looped}{M}},\emptyseq)\land !E({\OLId{latin-looped}{M}},\emptyseq)$، كما في التمرين.
   غير أننا نستطيع تغيير $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$ على وجه مناسب يستبعد مثل هذه
   ال!!{structure}s.
@@ -80,7 +80,7 @@
       \lforall[{\OLId{latin-ordinary}{x}}][(\num{{\OLMathNumeral{0}}} < {\OLId{latin-ordinary}{x}} \lif \Obj S_\TMblank({\OLId{latin-ordinary}{x}}, \num{{\OLId{latin-ordinary}{n}}}))] \text{\quad لكل ${\OLId{latin-ordinary}{n}} \in \Nat$}\\
     & \lexists[{\OLId{latin-ordinary}{y}}][(\Obj Q_{{\OLId{latin-ordinary}{q}}_{\OLMathNumeral{0}}}(\num{{\OLMathNumeral{0}}}, {\OLId{latin-ordinary}{y}}) \land \Obj S_{\TMendtape}(\num{{\OLMathNumeral{0}}}, {\OLId{latin-ordinary}{y}}))]
     \end{align*}
-    معًا في~$\Struct{M''}$.
+    معًا في~$\Struct{{\OLId{latin-looped}{M}}''}$.
   \end{prob}
 \end{explain}
 
@@ -163,7 +163,7 @@ ${\OLId{latin-ordinary}{w}}=\sigma_{{\OLId{latin-ordinary}{i}}_{\OLMathNumeral{1
 \end{lem}
 
 \begin{proof}
-  ننشئ $\Struct{M'}$ على نحو ما في برهان
+  ننشئ $\Struct{{\OLId{latin-looped}{M}}'}$ على نحو ما في برهان
   \olref[ver]{lem:halt-if-valid}، غير أننا نجعل
   \begin{align*}
     \Domain{{\OLId{latin-looped}{M}}'} & = \{{\OLMathNumeral{0}}, \dots, {\OLId{latin-ordinary}{n}}\},\\
@@ -193,7 +193,7 @@ ${\OLId{latin-ordinary}{w}}=\sigma_{{\OLId{latin-ordinary}{i}}_{\OLMathNumeral{1
 \begin{proof}
   نثبت عكس النقيض. لتكن ${\OLId{latin-looped}{M}}$ غير متوقفة عند~${\OLId{latin-ordinary}{w}}$.
   فإن لم يكن لـ$!T'({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\land !E({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$ نموذج أصلًا،
-  حصل المطلوب. وإلا فليكن $\Struct{M}$ نموذجًا
+  حصل المطلوب. وإلا فليكن $\Struct{{\OLId{latin-looped}{M}}}$ نموذجًا
   لـ~$!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\land !E({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$؛ وعلينا أن نثبت أنه لا يمكن أن يكون منتهيًا.
 
   يمكن، على مثال حجة \olref[ver]{lem:config}، إثبات أن
@@ -207,8 +207,8 @@ ${\OLId{latin-ordinary}{w}}=\sigma_{{\OLId{latin-ordinary}{i}}_{\OLMathNumeral{1
   \eq/[\num{{\OLId{latin-ordinary}{k}}}][\num{{\OLId{latin-ordinary}{n}}}]$. فيلزم
   $\Sat{{\OLId{latin-looped}{M}}}{\eq/[\num{{\OLId{latin-ordinary}{k}}}][\num{{\OLId{latin-ordinary}{n}}}]}$ لكل~${\OLId{latin-ordinary}{k}}<{\OLId{latin-ordinary}{n}}$.
   فهذه الحدود~$\num{{\OLId{latin-ordinary}{k}}}$، وهي غير منتهية العدد، لها في
-  $\Struct{M}$ قيم متباينة. ولا يسعها إلا مجال $\Domain{{\OLId{latin-looped}{M}}}$
-  غير منته؛ فلا يكون $\Struct{M}$ نموذجًا منتهيًا
+  $\Struct{{\OLId{latin-looped}{M}}}$ قيم متباينة. ولا يسعها إلا مجال $\Domain{{\OLId{latin-looped}{M}}}$
+  غير منته؛ فلا يكون $\Struct{{\OLId{latin-looped}{M}}}$ نموذجًا منتهيًا
   لـ$!T'({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\land !E({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$.
 \end{proof}
 
@@ -238,7 +238,7 @@ ${\OLId{latin-ordinary}{w}}=\sigma_{{\OLId{latin-ordinary}{i}}_{\OLMathNumeral{1
 \begin{cor}\ollabel{cor:fproof-incomp}%
   يمتنع وجود نظام !!{derivation} سليم وكامل للصلاحية
   \emph{المنتهية}، أي نظام !!{derivation} تتحقق فيه $\Proves !B$ إذا وفقط
-  إذا كان $\Sat{{\OLId{latin-looped}{M}}}{!B}$ لكل !!{structure} منتهية~$\Struct{M}$.
+  إذا كان $\Sat{{\OLId{latin-looped}{M}}}{!B}$ لكل !!{structure} منتهية~$\Struct{{\OLId{latin-looped}{M}}}$.
 \end{cor}
 
 \begin{proof}
