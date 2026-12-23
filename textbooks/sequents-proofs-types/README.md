@@ -1,11 +1,11 @@
-# المتتاليات، البراهين، الأنماط
+# المتتابعات، البراهين، الأنماط
 
-«المتتاليات، البراهين، الأنماط» هو الترجمة العربية لكتاب
+«المتتابعات، البراهين، الأنماط» هو الترجمة العربية لكتاب
 _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequents-proofs-types/)_،
 الكتاب الدراسي في نظرية البرهان المبني على مشروع المنطق المفتوح
 (Open Logic Project). والكتاب لا يزال عملًا قيد التطوير!
 
-[![المتتاليات، البراهين، الأنماط](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/spt-ar.png)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/spt-screen-ar.pdf)
+[![المتتابعات، البراهين، الأنماط](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/spt-ar.png)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/spt-screen-ar.pdf)
 
 - [نسخة للقراءة على الشاشة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/spt-screen-ar.pdf)
 - [نسخة للطباعة (PDF)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/spt-print-ar.pdf)
@@ -14,7 +14,7 @@ _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequent
 - [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/spt-print-machrek-ar.pdf)
 
 الترجمة من عمل الذكاء الاصطناعي، ولم يراجعها أي إنسان. ترجم النصوص الخاصة
-بهذا الكتاب Gemini 4 Neon (Google) at extra high effort؛ أما الفصول فهي فصول
+بهذا الكتاب Gemini 4 Neon (Google, effort extra high)؛ أما الفصول فهي فصول
 [الترجمة العربية لنص المنطق المفتوح](https://github.com/KokunoYumeto/OpenLogic-ar/blob/main/README.md)
 (مجموعة KokunoYumeto)، ويذكر ملف README لتلك الترجمة النماذج التي ترجمتها.
 
@@ -62,7 +62,7 @@ latexmk -r ../../latexmkrc spt-screen.tex
 مذكورة في بيانات نسب الصور.
 
 ---
-title: 'المتتاليات، البراهين، الأنماط: مدخل مفتوح إلى نظرية البرهان'
+title: 'المتتابعات، البراهين، الأنماط: مدخل مفتوح إلى نظرية البرهان'
 lang: ar
 dir: rtl
 author:

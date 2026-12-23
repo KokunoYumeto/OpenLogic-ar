@@ -13,22 +13,22 @@
 \olsection{السلامة}
 
 \begin{explain}
-يكون نسق !!^a{derivation}، كالجداول الدلالية، \emph{سليمًا} إذا لم يستطع
-!!{derive} أمورًا لا تلزم في الواقع. ولذلك فالسلامة ضرب من خصائص الأمان
-المضمونة لأنساق ال!!{derivation}. وبحسب الخاصية النظرية البرهانية موضع
+يكون نظام !!^a{derivation}، كالجداول الدلالية، \emph{سليمًا} إذا لم يستطع
+!!{derive} أمور لا تصح في الواقع. ولذلك فالسلامة ضرب من خصائص الأمان
+المضمونة لأنظمة ال!!{derivation}. وبحسب خاصية نظرية البرهان موضع
 البحث، نود أن نعرف مثلًا أن:
 \begin{enumerate}
 \item كل~$!A$ !!{derivable} تكون \iftag{FOL}{صالحة}{تحصيل حاصل}؛
 \item إذا كانت !!a{sentence} !!{derivable} من جمل أخرى، فهي أيضًا نتيجة لها؛
 \item إذا كانت مجموعة من ال!!{sentence}s غير متسقة، فهي غير قابلة للإرضاء.
 \end{enumerate}
-هذه خصائص مهمة لنسق !!a{derivation}. فإذا لم تتحقق أي منها، كان نسق
+هذه خصائص مهمة لنظام !!a{derivation}. فإذا لم تتحقق أي منها، كان نظام
 ال!!{derivation} معيبًا---إذ يكون قادرًا على !!{derive} أكثر مما ينبغي.
-ولذلك فإن إثبات سلامة نسق !!a{derivation} في غاية الأهمية.
+ولذلك فإن إثبات سلامة نظام !!a{derivation} في غاية الأهمية.
 
-ولأن جميع هذه الخصائص النظرية البرهانية تُعرّف بواسطة !!{tableau}s مغلقة
+ولأن جميع خصائص نظرية البرهان هذه تُعرّف بواسطة !!{tableau}s مغلقة
 من نوع أو آخر، فإن إثبات (1)--(3) أعلاه يقتضي إثبات أمر يتعلق بالخصائص
-الدلالية لل!!{tableau}s المغلقة. سنعرّف أولًا ما يعنيه أن تُرضى
+الدلالية للجداول الدلالية المغلقة. سنعرّف أولًا ما يعنيه أن تُرضى
 !!a{signed formula} في بنية، ثم نبين أنه إذا كان
 !!{tableau} مغلقًا، فلا بنية ترضي جميع افتراضاته.
 وعندئذ تلزم (1)--(3) نتائجَ مباشرةً لهذه النتيجة.
@@ -36,15 +36,15 @@
 
 \begin{defn}
 \iftag{FOL}{!!^a{structure}}{!!^a{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
-\emph{ترضي}
+\emph{\iftag{FOL}{ترضي}{يرضي}}
 !!a{signed formula} $\sFmla{\True}{!A}$ إذا وفقط إذا كان
-$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$، وتُرضي
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$، و\iftag{FOL}{تُرضي}{يُرضي}
 $\sFmla{\False}{!A}$ إذا وفقط إذا كان
-$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. وتُرضي
-$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ مجموعة من ال!!{signed formula}s
-~$\Gamma$ إذا وفقط إذا أرضت كل $\sFmla{S}{!A} \in \Gamma$. وتكون
-$\Gamma$~\emph{قابلة للإرضاء} إذا وُجدت
-\iftag{FOL}{!!a{structure}}{!!a{valuation}} ترضيها، و\emph{غير قابلة
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. و\iftag{FOL}{تُرضي}{يُرضي}
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ مجموعة من الصيغ الموقّعة
+~$\Gamma$ إذا وفقط إذا \iftag{FOL}{أرضت}{أرضى} كل $\sFmla{S}{!A} \in \Gamma$. وتكون
+$\Gamma$~\emph{قابلة للإرضاء} إذا
+\iftag{FOL}{وُجدت !!a{structure} ترضيها}{وُجد !!a{valuation} يرضيها}، و\emph{غير قابلة
 للإرضاء} خلاف ذلك.
 \end{defn}
 
@@ -55,28 +55,28 @@ $\Gamma$~\emph{قابلة للإرضاء} إذا وُجدت
 
 \begin{proof}
 لنسمِّ فرعًا من !!a{tableau} قابلًا للإرضاء إذا وفقط إذا كانت مجموعة
-ال!!{signed formula}s الواقعة عليه قابلة للإرضاء، ولنسمِّ !!a{tableau}
+الصيغ الموقّعة الواقعة عليه قابلة للإرضاء، ولنسمِّ !!a{tableau}
 قابلًا للإرضاء إذا احتوى على فرع واحد قابل للإرضاء على الأقل.
 
 نبين ما يأتي: إن توسيع !!{tableau} قابل للإرضاء بإحدى قواعد الاستدلال
-ينتج دائمًا !!{tableau} قابلًا للإرضاء. وهذا يثبت المبرهنة: فكل
-!!{tableau} مغلق ينتج من تطبيق قواعد الاستدلال على ال!!{tableau} المؤلف
+ينتج دائمًا جدولًا دلاليًا قابلًا للإرضاء. وهذا يثبت المبرهنة: فكل
+!!{tableau} مغلق ينتج من تطبيق قواعد الاستدلال على الجدول الدلالي المؤلف
 فقط من افتراضات من~$\Gamma$. ولذلك لو كانت $\Gamma$ قابلة للإرضاء، لكان
-كل !!{tableau} لها قابلًا للإرضاء. لكن ال!!{tableau} المغلق غير قابل
+كل !!{tableau} لها قابلًا للإرضاء. لكن الجدول الدلالي المغلق غير قابل
 للإرضاء بوضوح: إذ يحتوي كل فرع على $\sFmla{\True}{!A}$ و
 $\sFmla{\False}{!A}$ معًا، ولا يمكن لأي بنية أن ترضي
 $!A$ ولا ترضيها في آن واحد.
 
-افترض أن لدينا !!{tableau} قابلًا للإرضاء، أي !!a{tableau} له فرع واحد
+افترض أن لدينا جدولًا دلاليًا قابلًا للإرضاء، أي !!a{tableau} له فرع واحد
 قابل للإرضاء على الأقل. فتطبيق قاعدة استدلال إما أن يضيف
 !!{signed formula}s إلى فرع، وإما أن يقسم فرعًا إلى اثنين. وإذا كان في
-ال!!{tableau} فرع قابل للإرضاء لا يوسعه تطبيق القاعدة المعني، فإنه يظل
-فرعًا قابلًا للإرضاء في ال!!{tableau} الموسع، ولذلك يكون الجدول الدلالي
+الجدول الدلالي فرع قابل للإرضاء لا يوسعه تطبيق القاعدة المعني، فإنه يظل
+فرعًا قابلًا للإرضاء في الجدول الدلالي الموسع، ولذلك يكون الجدول الدلالي
 الموسع قابلًا للإرضاء. فلا يبقى علينا إلا النظر في الحالة التي تُطبّق فيها
 قاعدة على فرع قابل للإرضاء.
 
-لتكن $\Gamma$ مجموعة ال!!{signed formula}s الواقعة على ذلك الفرع،
-ولتكن $\sFmla{S}{!A} \in \Gamma$ هي ال!!{signed formula} التي تُطبّق
+لتكن $\Gamma$ مجموعة الصيغ الموقّعة الواقعة على ذلك الفرع،
+ولتكن $\sFmla{S}{!A} \in \Gamma$ هي الصيغة الموقّعة التي تُطبّق
 عليها القاعدة. فإذا لم تنتج القاعدة فرعًا منقسمًا، فعلينا أن نبين أن الفرع
 الموسع، أي $\Gamma$ مع نتائج القاعدة، يظل قابلًا للإرضاء. وإذا أنتجت القاعدة
 فرعًا منقسمًا، فعلينا أن نبين أن واحدًا على الأقل من الفرعين الناتجين قابل
@@ -86,36 +86,36 @@ $!A$ ولا ترضيها في آن واحد.
 \begin{enumerate}
 \item يُوسَّع الفرع بتطبيق $\TRule{\True}{\lnot}$ على
   $\sFmla{\True}{\lnot !B} \in \Gamma$. عندئذ يحتوي الفرع الموسع على
-  ال!!{signed formula}s $\Gamma \cup
+  الصيغ الموقّعة $\Gamma \cup
   \{\sFmla{\False}{!B}\}$. افترض
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$. وبوجه خاص
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$. ومن ثم
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$، أي
-  تُرضي $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+  \iftag{FOL}{تُرضي}{يُرضي} $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
   $\sFmla{\False}{!B}$.
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\lnot}$ على
   $\sFmla{\False}{\lnot !B} \in \Gamma$: تمرين.
 \item يُوسَّع الفرع بتطبيق $\TRule{\True}{\land}$ على
   $\sFmla{\True}{!B \land !C} \in \Gamma$، وينتج من ذلك
-  !!{signed formula}s جديدتان على الفرع: $\sFmla{\True}{!B}$ و
+  صيغتان موقّعتان جديدتان على الفرع: $\sFmla{\True}{!B}$ و
   $\sFmla{\True}{!C}$. افترض
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، وبوجه خاص
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B \land !C}$. ومن ثم
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ و
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. وهذا يعني أن
-  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ تُرضي كلًا من
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ \iftag{FOL}{تُرضي}{يُرضي} كلًا من
   $\sFmla{\True}{!B}$ و$\sFmla{\True}{!C}$.
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\lor}$ على
   $\sFmla{\False}{!B \lor !C} \in \Gamma$: تمرين.
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\lif}$ على
   $\sFmla{\False}{!B \lif !C} \in \Gamma$: وينتج من ذلك
-  !!{signed formula}s جديدتان على الفرع: $\sFmla{\True}{!B}$ و
+  صيغتان موقّعتان جديدتان على الفرع: $\sFmla{\True}{!B}$ و
   $\sFmla{\False}{!C}$. افترض
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، وبوجه خاص
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \lif !C}$. ومن ثم
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ و
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. وهذا يعني أن
-  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ تُرضي كلًا من
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ \iftag{FOL}{تُرضي}{يُرضي} كلًا من
   $\sFmla{\True}{!B}$ و$\sFmla{\False}{!C}$.
 
 \iftag{FOL}{%
@@ -163,13 +163,13 @@ $!A$ ولا ترضيها في آن واحد.
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، وبوجه خاص
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \land !C}$. ومن ثم إما
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$ أو
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. ففي الحالة الأولى تُرضي
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. ففي الحالة الأولى \iftag{FOL}{تُرضي}{يُرضي}
   $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ الصيغة
   $\sFmla{\False}{!B}$، أي إن $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
-  ترضي الصيغ الواقعة على الفرع الأيسر. وفي الحالة الثانية تُرضي
+  \iftag{FOL}{ترضي}{يرضي} الصيغ الواقعة على الفرع الأيسر. وفي الحالة الثانية \iftag{FOL}{تُرضي}{يُرضي}
   $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ الصيغة
   $\sFmla{\False}{!C}$، أي إن $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
-  ترضي الصيغ الواقعة على الفرع الأيمن.
+  \iftag{FOL}{ترضي}{يرضي} الصيغ الواقعة على الفرع الأيمن.
 \item يُوسَّع الفرع بتطبيق $\TRule{\True}{\lor}$ على
   $\sFmla{\True}{!B \lor !C} \in \Gamma$: تمرين.
 \item يُوسَّع الفرع بتطبيق $\TRule{\True}{\lif}$ على
@@ -179,7 +179,7 @@ $!A$ ولا ترضيها في آن واحد.
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، وإما
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ أو
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$,
-  فإن $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ تُرضي إما الفرع الأيسر
+  فإن $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ \iftag{FOL}{تُرضي}{يُرضي} إما الفرع الأيسر
   وإما الفرع الأيمن.
 \end{enumerate}
 \end{proof}
@@ -212,7 +212,7 @@ $!A$ ولا ترضيها في آن واحد.
   \sFmla{\True}{!B_n}\}$ !!{tableau} مغلق. وبحسب
   \olref{thm:tableau-soundness}، فإن كل
   \iftag{FOL}{!!{structure}}{!!{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
-  تجعل بعض $!B_i$ كاذبة أو تجعل $!A$ صادقة. ومن ثم، إذا كان
+  \iftag{FOL}{تجعل}{يجعل} بعض $!B_i$ كاذبة أو \iftag{FOL}{تجعل}{يجعل} $!A$ صادقة. ومن ثم، إذا كان
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، كان أيضًا
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
 \end{proof}
@@ -223,10 +223,10 @@ $!A$ ولا ترضيها في آن واحد.
 \end{cor}
 
 \begin{proof}
-نبرهن المقابل بالنقيض. افترض أن $\Gamma$ غير متسقة. عندئذ توجد $!B_1$،
+نبرهن عكس النقيض. افترض أن $\Gamma$ غير متسقة. عندئذ توجد $!B_1$،
 \dots، $!B_n \in \Gamma$ و!!{tableau} مغلق لــ
 $\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$. وبحسب
-\olref{thm:tableau-soundness}، لا توجد
+\olref{thm:tableau-soundness}، لا \iftag{FOL}{توجد}{يوجد}
 $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ بحيث
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B_i}$ لكل $i=1$، \dots،~$n$.
 لكن هذا يعني أن $\Gamma$ غير قابلة للإرضاء.

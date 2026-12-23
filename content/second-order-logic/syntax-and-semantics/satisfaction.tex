@@ -13,14 +13,14 @@
 \begin{explain}
 لكي نعرّف علاقة الإرضاء~$\Sat{M}{!A}[s]$ لـ!!{formula}s الرتبة
 الثانية، علينا أن نوسع التعريفات لتشمل !!{variable}s الرتبة الثانية.
-ومفهوم~!!a{structure} واحد في منطقي الرتبة الأولى والثانية. ولا يظهر
-الفرق إلا في تعيينات المتغيرات~$s$: إذ يجب عليها الآن ألا تعطي قيمًا
+ومفهوم ال!!{structure} واحد في منطقي الرتبة الأولى والثانية. ولا يظهر
+الفرق إلا في إسنادات المتغيرات~$s$: إذ يجب عليها الآن ألا تعطي قيمًا
 لـ!!{variable}s الرتبة الأولى فحسب، بل لـ!!{variable}s الرتبة الثانية
 أيضًا.
 \end{explain}
 
-\begin{defn}[تعيين المتغيرات]
-يكون \emph{تعيين المتغيرات}~$s$ لـ!!a{structure}~$\Struct{M}$ دالة
+\begin{defn}[إسناد المتغيرات]
+يكون \emph{إسناد المتغيرات}~$s$ لـ!!a{structure}~$\Struct{M}$ دالة
 ترسل كل:
 \begin{enumerate}
 \item !!{variable} أفراد~$\Obj{v_i}$ إلى عنصر من~$\Domain M$؛ أي
@@ -36,15 +36,15 @@
 
 \begin{explain}
 تسند~!!^a{structure} !!a{value} إلى كل~!!{constant} و!!{function}،
-وعلاقة إلى كل محمول؛ ويسند تعيين متغيرات الرتبة الثانية أفرادًا ودوال
-وعلاقات إلى كل متغير أفراد ودالي ومحمولي. ويتيحان معًا إسناد قيمة إلى
+ويسند إسناد متغيرات الرتبة الثانية أفرادًا ودوال
+إلى كل متغير أفراد وكل متغير دالي. ويتيحان معًا إسناد قيمة إلى
 كل حد.
 \end{explain}
 
 \begin{defn}[\usetoken{S}{value} حد]
 إذا كان~$t$ حدًا من اللغة~$\Lang L$، وكانت~$\Struct M$
-!!a{structure} للغة~$\Lang L$، وكان~$s$ تعيين~!!a{variable}
-لـ$\Struct M$، عرّفت \emph{!!{value}}~$\Value{t}{M}[s]$ كما تعرف
+!!a{structure} للغة~$\Lang L$، وكان~$s$ إسناد متغيرات
+لـ$\Struct M$، عرّفت \emph{ال!!{value}}~$\Value{t}{M}[s]$ كما تعرف
 قيمة حدود الرتبة الأولى، مع إضافة البند الآتي:
 \begin{quote}
 \indcase{t}{\Atom{u}{t_1, \ldots, t_n}}{
@@ -56,34 +56,33 @@
 \end{defn}
 
 \begin{defn}[المغاير في~$x$]
-إذا كان~$s$ تعيين~!!a{variable} لـ!!a{structure}~$\Struct M$، سمي كل
-تعيين~!!{variable}~$s'$ لـ$\Struct M$ لا يختلف عن~$s$ إلا، على
+إذا كان~$s$ إسناد متغيرات لـ!!a{structure}~$\Struct M$، سمي كل
+إسناد متغيرات~$s'$ لـ$\Struct M$ لا يختلف عن~$s$ إلا، على
 الأكثر، فيما يسنده إلى~$x$ \emph{مغايرًا في~$x$} لـ$s$. وإذا كان
 $s'$ مغايرًا في~$x$ لـ$s$ كتبنا~$\varAssign{s'}{s}{x}$. (ويصدق
 الأمر نفسه على متغيرات الرتبة الثانية~$X$ أو~$u$.)
 \end{defn}
 
 \begin{defn}
-  إذا كان~$s$ تعيين~!!a{variable} لـ!!a{structure}~$\Struct M$،
-  وكان~$m \in \Domain{M}$، فإن التعيين~$\Subst{s}{m}{x}$ هو
-  تعيين~!!{variable} المعرّف بـ
+  إذا كان~$s$ إسناد متغيرات لـ!!a{structure}~$\Struct M$،
+  وكان~$m \in \Domain{M}$، فإن الإسناد~$\Subst{s}{m}{x}$ هو
+  إسناد المتغيرات المعرّف بـ
   \[\Subst{s}{m}{y} = \begin{cases}
-    m & \text{إذا كان } y \ident x\\
+    m & \text{إذا كان $y \ident x$}\\
     s(y) & \text{فيما عدا ذلك،}
   \end{cases}\]
   وإذا كان~$X$ !!{variable} علاقة ذا~$n$ مواضع، وكانت~$M \subseteq
-  \Domain{M}^n$، فإن~$\Subst{s}{M}{X}$ هو تعيين~!!{variable}
-  المعرّف بـ
+  \Domain{M}^n$، فإن~$\Subst{s}{M}{X}$ هو إسناد المتغيرات المعرّف بـ
   \[\Subst{s}{M}{y} = \begin{cases}
-    M & \text{إذا كان } y \ident X\\
-    s(y) & \text{فيما عدا ذلك}.
+    M & \text{إذا كان $y \ident X$}\\
+    s(y) & \text{فيما عدا ذلك.}
   \end{cases}\]
   وإذا كان~$u$ !!{variable} دالة ذا~$n$ مواضع، وكانت
   $f\colon \Domain{M}^n \to \Domain{M}$، فإن~$\Subst{s}{f}{u}$ هو
-  تعيين~!!{variable} المعرّف بـ
+  إسناد المتغيرات المعرّف بـ
   \[\Subst{s}{f}{y} = \begin{cases}
-    f & \text{إذا كان } y \ident u\\
-    s(y) & \text{فيما عدا ذلك}.
+    f & \text{إذا كان $y \ident u$}\\
+    s(y) & \text{فيما عدا ذلك.}
   \end{cases}\]
   وفي كل حالة يجوز أن يكون~$y$ أي~!!{variable} من الرتبة الأولى أو
   الثانية.
@@ -120,18 +119,18 @@ $s'$ مغايرًا في~$x$ لـ$s$ كتبنا~$\varAssign{s'}{s}{x}$. (ويص�
 \end{defn}
 
 \begin{ex}
-  تأمل الـ!!{formula}~$\lforall[z][(\Atom{X}{z} \liff \lnot
+  تأمل ال!!{formula}~$\lforall[z][(\Atom{X}{z} \liff \lnot
     \Atom{Y}{z})]$. لا تحتوي هذه الصيغة على مكممات من الرتبة الثانية،
-  لكنها تحتوي !!{variable}s الرتبة الثانية~$X$ و$Y$ (ويفهمان هنا على
-  أنهما أحاديا الموضع). وتقول الـ!!{sentence} المناظرة من الرتبة الأولى
-  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ إن ما يقع
+  لكنها تحتوي متغيري الرتبة الثانية~$X$ و$Y$ (ويفهمان هنا على
+  أنهما أحاديا الموضع). وتقول ال!!{sentence} المناظرة من الرتبة الأولى
+  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ إن كل ما يقع
   تحت تأويل~$P$ لا يقع تحت تأويل~$R$ والعكس بالعكس. وفي~!!a{structure} يعطى
   تأويل~!!a{predicate}~$P$ بالتأويل~$\Assign{P}{M}$. أما
   !!{variable}s الرتبة الثانية مثل~$X$ و$Y$، فلا توفر تأويلها
-  الـ!!{structure} نفسها، بل يوفره تعيين~!!a{variable}. ولما كانت
+  ال!!{structure} نفسها، بل يوفره إسناد متغيرات. ولما كانت
   !!{formula} الرتبة الثانية ليست~!!a{sentence} (فهي تحتوي
-  !!{variable}s حرة~$X$ و$Y$)، فإنها لا تُرضى إلا بالنسبة إلى
-  !!a{structure}~$\Struct{M}$ مع تعيين~!!a{variable}~$s$.
+  المتغيرين الحرين~$X$ و$Y$)، فإنها لا تُرضى إلا بالنسبة إلى
+  !!a{structure}~$\Struct{M}$ مع إسناد متغيرات~$s$.
 
   تصدق~$\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot
     \Atom{Y}{z})]}[s]$ متى كانت~!!{element}s~$s(X)$ ليست من
@@ -165,23 +164,23 @@ $s'$ مغايرًا في~$x$ لـ$s$ كتبنا~$\varAssign{s'}{s}{x}$. (ويص�
   تصدق~$\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
   \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$ إذا
   وفقط إذا كانت~$\Domain{M} \setminus s(X)$ غير خالية؛ أي
-  $s(X) \neq \Domain{M}$. ولذلك تُرضى الـ!!{formula}، مثلًا، إذا كان
+  $s(X) \neq \Domain{M}$. ولذلك تُرضى ال!!{formula}، مثلًا، إذا كان
   $\Domain{M} = \{1, 2, 3\}$ و$s(X) = \{1, 2\}$، ولا تُرضى إذا كان
   $s(X) = \{1, 2, 3\} = \Domain{M}$.
 
-  ولما كانت الـ!!{formula} لا تُرضى متى كان~$s(X) = \Domain{M}$، فإن
-  الـ!!{sentence}
+  ولما كانت ال!!{formula} لا تُرضى متى كان~$s(X) = \Domain{M}$، فإن
+  ال!!{sentence}
   \[
   \lforall[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
       \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
   \]
-  لا تُرضى أبدًا: فلكل~!!{structure}~$\Struct{M}$، يجعل التعيين
-  $s(X) = \Domain{M}$ الـ!!{sentence} كاذبة. ومن جهة أخرى، فإن الجملة
+  لا تُرضى أبدًا: فلكل~!!{structure}~$\Struct{M}$، يجعل الإسناد
+  $s(X) = \Domain{M}$ ال!!{sentence} كاذبة. ومن جهة أخرى، فإن الجملة
   \[
   \lexists[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
       \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
   \]
-  تُرضى بالنسبة إلى أي تعيين~$s$، إذ يمكننا دائمًا أن نجد
+  تُرضى بالنسبة إلى أي إسناد~$s$، إذ يمكننا دائمًا أن نجد
   $M \subseteq \Domain{M}$ لكن~$M \neq \Domain{M}$ (مثلًا
   $M = \emptyset$).
 \end{ex}
@@ -190,7 +189,7 @@ $s'$ مغايرًا في~$x$ لـ$s$ كتبنا~$\varAssign{s'}{s}{x}$. (ويص�
   تقول~!!{sentence} الرتبة الثانية
   $\lforall[X][\lforall[y][X(y)]]$ إن كل علاقة ذات~$1$ موضع، أي كل
   خاصية، تصدق على كل شيء. ومن الواضح أن ذلك لا يصدق أبدًا، لأنه في كل
-  $\Struct{M}$، ومع تعيين متغيرات~$s$ بحيث~$s(X) = \emptyset$ و
+  $\Struct{M}$، ومع إسناد متغيرات~$s$ بحيث~$s(X) = \emptyset$ و
   $s(y) = a \in \Domain{M}$، يكون
   $\Sat/{M}{X(y)}[s]$. وهذا يعني أن
   $!A \lif \lforall[X][\lforall[y][X(y)]]$ تكافئ~$\lnot !A$ في منطق
@@ -205,7 +204,7 @@ $s'$ مغايرًا في~$x$ لـ$s$ كتبنا~$\varAssign{s'}{s}{x}$. (ويص�
   $\lforall$ و$\lif$:
   \begin{enumerate}
     \item أثبت أن~$!A \land !B$ تكافئ في منطق الرتبة الثانية
-    to $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
+    $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
     \lforall[x][X(x)])]$.
     \item أوجد صيغة من الرتبة الثانية لا تستعمل إلا~$\lforall$
     و$\lif$ وتكافئ~$!A \lor !B$.

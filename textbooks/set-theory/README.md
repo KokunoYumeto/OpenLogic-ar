@@ -23,7 +23,7 @@ _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_، وهو
 - [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/settheory-print-machrek-ar.pdf)
 
 الترجمة من عمل الذكاء الاصطناعي، ولم يراجعها أي إنسان. ترجم النصوص الخاصة
-بهذا الكتاب Gemini 4 Neon (Google) at extra high effort؛ أما الفصول فهي فصول
+بهذا الكتاب Gemini 4 Neon (Google, effort extra high)؛ أما الفصول فهي فصول
 [الترجمة العربية لنص المنطق المفتوح](https://github.com/KokunoYumeto/OpenLogic-ar/blob/main/README.md)
 (مجموعة KokunoYumeto)، ويذكر ملف README لتلك الترجمة النماذج التي ترجمتها.
 

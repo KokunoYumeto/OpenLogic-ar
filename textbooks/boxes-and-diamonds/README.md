@@ -2,9 +2,9 @@
 
 «الصناديق والماسات» هو الترجمة العربية لكتاب
 _[Boxes and Diamonds](https://bd.openlogicproject.org/)_، الكتاب الدراسي في
-المنطق الجهوي وسائر المنطقات القصدية من تأليف ريتشارد زاك، المبني على
+المنطق الجهوي وسائر المنطقات المفهومية من تأليف ريتشارد زاك، المبني على
 مشروع المنطق المفتوح (Open Logic Project). يتناول الكتاب المنطقات الجهوية
-السوية، والدلالة العلائقية، وأنظمة البرهان البديهية وأنظمة الجداول الدلالية،
+النظامية، والدلالة العلائقية، وأنظمة البرهان البديهية وأنظمة الجداول الدلالية،
 والمنطق الحدسي، والشرطيات المخالفة للواقع.
 
 [![الصناديق والماسات](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/bd-ar.png)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/bd-screen-ar.pdf)
@@ -16,7 +16,7 @@ _[Boxes and Diamonds](https://bd.openlogicproject.org/)_، الكتاب الدر
 - [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/bd-print-machrek-ar.pdf)
 
 الترجمة من عمل الذكاء الاصطناعي، ولم يراجعها أي إنسان. ترجم النصوص الخاصة
-بهذا الكتاب Gemini 4 Neon (Google) at extra high effort؛ أما الفصول فهي فصول
+بهذا الكتاب Gemini 4 Neon (Google, effort extra high)؛ أما الفصول فهي فصول
 [الترجمة العربية لنص المنطق المفتوح](https://github.com/KokunoYumeto/OpenLogic-ar/blob/main/README.md)
 (مجموعة KokunoYumeto)، ويذكر ملف README لتلك الترجمة النماذج التي ترجمتها.
 
@@ -71,5 +71,5 @@ author:
 - Richard Zach
 - Open Logic Project
 description: |
-  ترجمة عربية، من عمل الذكاء الاصطناعي، لكتاب Boxes and Diamonds، الكتاب الدراسي المفتوح في المنطق الجهوي وسائر المنطقات القصدية من تأليف ريتشارد زاك
+  ترجمة عربية، من عمل الذكاء الاصطناعي، لكتاب Boxes and Diamonds، الكتاب الدراسي المفتوح في المنطق الجهوي وسائر المنطقات المفهومية من تأليف ريتشارد زاك
 ---

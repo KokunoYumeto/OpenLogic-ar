@@ -13,45 +13,45 @@
 \olsection{السلامة}
 
 \begin{explain}
-يكون نسق !!^a{derivation}، مثل الاستنتاج الطبيعي، \emph{سليمًا} إذا لم
+يكون نظام !!^a{derivation}، مثل الاستنتاج الطبيعي، \emph{سليمًا} إذا لم
 يستطع !!{derive} أمورًا لا تلزم في الواقع. ولذلك فالسلامة ضرب من خصائص
-الأمان المضمونة لأنساق ال!!{derivation}. وبحسب الخاصية المتعلقة بنظرية
+الأمان المضمونة لأنظمة ال!!{derivation}. وبحسب الخاصية المتعلقة بنظرية
 البرهان التي تكون موضع البحث، نود أن نعرف مثلًا أن:
 \begin{enumerate}
-\item كل ما هو !!{derivable} من نوع !!{sentence} يكون \iftag{FOL}{صالحًا}{تحصيل حاصل}؛
+\item كل !!{sentence} !!{derivable} هي \iftag{FOL}{صالحة}{تحصيل حاصل}؛
 \item إذا كانت !!a{sentence} !!{derivable} من جمل أخرى، فهي أيضًا
   نتيجة لها؛
 \item إذا كانت مجموعة من ال!!{sentence}s غير متسقة، فهي غير قابلة
   للإرضاء.
 \end{enumerate}
-هذه خصائص مهمة لنسق !!a{derivation}. فإذا لم تتحقق أي منها، كان نسق
+هذه خصائص مهمة لنظام !!a{derivation}. فإذا لم تتحقق أي منها، كان نظام
 ال!!{derivation} معيبًا---إذ يكون قادرًا على !!{derive} أكثر مما ينبغي.
-ولذلك فإن إثبات سلامة نسق ال!!{derivation} في غاية الأهمية.
+ولذلك فإن إثبات سلامة نظام ال!!{derivation} في غاية الأهمية.
 \end{explain}
 
 \begin{thm}[السلامة]
 \ollabel{thm:soundness}
-إذا كانت~$!A$ !!{derivable} من الافتراضات ال!!{undischarged}
+إذا كانت~$!A$ !!{derivable} من الافتراضات غير المسقطة
 $\Gamma$، فإن~$\Gamma \Entails !A$.
 \end{thm}
 
 \begin{proof}
-ليكن~$\delta$ !!a{derivation} لـ~$!A$. ونسير بالاستقراء على عدد
+ليكن~$\delta$ !!a{derivation}ًا لـ~$!A$. ونسير بالاستقراء على عدد
 الاستدلالات في~$\delta$.
 
 في أساس الاستقراء، نبين الدعوى عندما يكون عدد الاستدلالات~$0$. وفي
 هذه الحالة، يتألف~$\delta$ من !!{sentence} واحدة فقط هي~$!A$، أي من
-افتراض. وذلك الافتراض !!{undischarged}، لأن الافتراضات لا يمكن أن
+افتراض. وذلك الافتراض غير مسقط، لأن الافتراضات لا يمكن أن
 تكون !!{discharged} إلا باستدلالات، ولا توجد استدلالات هنا. ولذلك فإن
-كل \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-ترضي كل الافتراضات ال!!{undischarged} في البرهان ترضي~$!A$ أيضًا.
+كل \iftag{FOL}{!!{structure}~$\Struct{M}$ ترضي}{!!{valuation}~$\pAssign{v}$ يرضي}
+كل الافتراضات غير المسقطة في البرهان \iftag{FOL}{ترضي}{يرضي}~$!A$ أيضًا.
 
 والآن خطوة الاستقراء. افترض أن~$\delta$ يحتوي على~$n$ من الاستدلالات.
-يمكن !!{derive} مقدمة أو مقدمات الاستدلال الأدنى باستعمال
+وتُشتق مقدمة أو مقدمات الاستدلال الأدنى باستعمال
 !!{derivation}s جزئية، يحتوي كل منها على أقل من~$n$ من الاستدلالات.
 ونفترض فرض الاستقراء: تلزم مقدمات الاستدلال الأدنى عن الافتراضات
-ال!!{undischarged} في ال!!{derivation}s الجزئية المنتهية بتلك المقدمات.
-وعلينا أن نبين أن النتيجة~$!A$ تلزم عن الافتراضات ال!!{undischarged}
+غير المسقطة في ال!!{derivation}s الجزئية المنتهية بتلك المقدمات.
+وعلينا أن نبين أن النتيجة~$!A$ تلزم عن الافتراضات غير المسقطة
 في البرهان كله.
 
 نميّز الحالات بحسب نوع الاستدلال الأدنى. وننظر أولًا في الاستدلالات
@@ -67,14 +67,14 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
     \DischargeRule{\Intro{\lnot}}{n}
     \UnaryInfC{$\lnot !A$}
   \end{prooftree}
-  وبفرض الاستقراء، يلزم~$\lfalse$ عن الافتراضات ال!!{undischarged}
+  وبفرض الاستقراء، يلزم~$\lfalse$ عن الافتراضات غير المسقطة
   $\Gamma \cup \{!A\}$ في~$\delta_1$. اعتبر
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
   علينا أن نبين أنه إذا كان~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$،
   فإن~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$. وافترض، طلبًا للخلف،
   أن~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، لكن
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$، أي أن
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. وهذا يعني أن
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. وهذا كان سيعني أن
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$، وهو ما يناقض
   فرض الاستقراء. ولذلك~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$.
 
@@ -89,7 +89,7 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
     \UnaryInfC{$!A$}
   \end{prooftree}
   وبفرض الاستقراء، تلزم~$!A \land !B$ عن الافتراضات
-  ال!!{undischarged}~$\Gamma$ في~$\delta_1$. اعتبر
+  غير المسقطة~$\Gamma$ في~$\delta_1$. اعتبر
   !!a{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}.
   علينا أن نبين أنه إذا كان~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$،
   فإن~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. افترض
@@ -111,7 +111,7 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
     \RightLabel{\Intro{\lor}}
     \UnaryInfC{$!A \lor !B$}
   \end{prooftree}
-  وبفرض الاستقراء، تلزم~$!A$ عن الافتراضات ال!!{undischarged}
+  وبفرض الاستقراء، تلزم~$!A$ عن الافتراضات غير المسقطة
   $\Gamma$ في~$\delta_1$. اعتبر
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
   علينا أن نبين أنه إذا كان~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$،
@@ -131,14 +131,14 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
     \DischargeRule{\Intro{\lif}}{n}
     \UnaryInfC{$!A \lif !B$}
   \end{prooftree}
-  وبفرض الاستقراء، تلزم~$!B$ عن الافتراضات ال!!{undischarged} في
+  وبفرض الاستقراء، تلزم~$!B$ عن الافتراضات غير المسقطة في
   $\delta_1$، أي إن~$\Gamma \cup \{!A\} \Entails !B$. اعتبر
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
-  والافتراضات ال!!{undischarged} في~$\delta$ هي~$\Gamma$ وحدها، لأن
+  والافتراضات غير المسقطة في~$\delta$ هي~$\Gamma$ وحدها، لأن
   $!A$ تُسقط في الاستدلال الأخير. ولذلك علينا أن نبين أن
-  $\Gamma \Entails !A \lif !B$. وافترض، طلبًا للخلف، أنه لبعض
-  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}،
-  يكون~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، لكن
+  $\Gamma \Entails !A \lif !B$. وافترض، طلبًا للخلف، أن هناك
+  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
+  بحيث يكون~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، لكن
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. ومن ثم يكون
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ و
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. لكن بفرضنا تكون~$!B$ نتيجة
@@ -159,7 +159,7 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
   $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ يكون
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ و
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. لكن يكون دائمًا
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$، ولذلك يعني هذا أن
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$، ولذلك كان هذا سيعني أن
   $\Gamma \Entails/ \lfalse$، خلافًا لفرض الاستقراء.
 
 \item الاستدلال الأخير هو~\FalseCl: تمرين.
@@ -174,7 +174,7 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
     \RightLabel{\Intro{\lforall}}
     \UnaryInfC{$\lforall[x][!A(x)]$}
   \end{prooftree}
-  تكون المقدمة~$!A(a)$ نتيجةً للافتراضات ال!!{undischarged}~$\Gamma$
+  تكون المقدمة~$!A(a)$ نتيجةً للافتراضات غير المسقطة~$\Gamma$
   بفرض الاستقراء. اعتبر بنية~$\Struct{M}$ بحيث~$\Sat{M}{\Gamma}$.
   وعلينا أن نبين أن~$\Sat{M}{\lforall[x][!A(x)]}$. وبما أن
   $\lforall[x][!A(x)]$ !!a{sentence}، يعني هذا أن علينا أن نبين أنه لكل
@@ -218,10 +218,10 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
     \RightLabel{\Intro{\land}}
     \BinaryInfC{$!A \land !B$}
   \end{prooftree}
-  وبفرض الاستقراء، تلزم~$!A$ عن الافتراضات ال!!{undischarged}
+  وبفرض الاستقراء، تلزم~$!A$ عن الافتراضات غير المسقطة
   $\Gamma_1$ في~$\delta_1$، وتلزم~$!B$ عن الافتراضات
-  ال!!{undischarged}~$\Gamma_2$ في~$\delta_2$. والافتراضات
-  ال!!{undischarged} في
+  غير المسقطة~$\Gamma_2$ في~$\delta_2$. والافتراضات
+  غير المسقطة في
   $\delta$ هي~$\Gamma_1 \cup \Gamma_2$، ولذلك علينا أن نبين أن
   $\Gamma_1 \cup \Gamma_2 \Entails !A \land !B$. اعتبر
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
@@ -230,7 +230,7 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ لأن~$\Gamma_1 \Entails !A$،
   وبما أن~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$، يكون
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ لأن~$\Gamma_2 \Entails !B$.
-  ويكونان معًا~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
+  ومنهما معًا يكون~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
   
 \item الاستدلال الأخير هو~\Elim{\lor}: تمرين.
 
@@ -246,9 +246,9 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
     \RightLabel{\Elim{\lif}}
     \BinaryInfC{$!B$}
   \end{prooftree}
-  وبفرض الاستقراء، تلزم~$!A \lif !B$ عن الافتراضات ال!!{undischarged}
+  وبفرض الاستقراء، تلزم~$!A \lif !B$ عن الافتراضات غير المسقطة
   $\Gamma_1$ في~$\delta_1$، وتلزم~$!A$ عن الافتراضات
-  ال!!{undischarged}~$\Gamma_2$ في~$\delta_2$. اعتبر
+  غير المسقطة~$\Gamma_2$ في~$\delta_2$. اعتبر
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
   علينا أن نبين أنه إذا كان
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$، فإن
@@ -292,14 +292,14 @@ $\Gamma$، فإن~$\Gamma \Entails !A$.
 \end{cor}
 
 \begin{proof}
-نبرهن المقابل بالنقيض. افترض أن~$\Gamma$ غير متسقة. عندئذ
+نبرهن عكس النقيض. افترض أن~$\Gamma$ غير متسقة. عندئذ
 $\Gamma \Proves \lfalse$، أي إنه يوجد !!a{derivation} لـ~$\lfalse$ من
 افتراضات !!{undischarged} في~$\Gamma$. ومن \olref{thm:soundness}، كل
-\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-ترضي~$\Gamma$ يجب أن ترضي~$\lfalse$. وبما أن
+\iftag{FOL}{!!{structure}~$\Struct{M}$ ترضي}{!!{valuation}~$\pAssign{v}$ يرضي}~$\Gamma$
+يجب أن \iftag{FOL}{ترضي}{يرضي}~$\lfalse$. وبما أن
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ لكل
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}،
-فلا يمكن لأي \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} أن ترضي
+فلا يمكن لأي \iftag{FOL}{$\Struct{M}$ أن ترضي}{$\pAssign{v}$ أن يرضي}
 $\Gamma$، أي إن~$\Gamma$ غير قابلة للإرضاء.
 \end{proof}
 

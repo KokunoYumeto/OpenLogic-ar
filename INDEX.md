@@ -19,7 +19,7 @@
 [![](textbooks/sets-logic-computation/slc.png)](textbooks/sets-logic-computation/)«المجموعات، المنطق، الحساب» هو الترجمة العربية لكتاب
 _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_، الكتاب
 الدراسي التمهيدي في المنطق الفوقي من تأليف ريتشارد زاك. يتناول الكتاب
-نظرية المجموعات الساذجة، ومنطق الرتبة الأولى، وحساب التتابعيات والاستنتاج
+نظرية المجموعات الساذجة، ومنطق الرتبة الأولى، وحساب المتتابعات والاستنتاج
 الطبيعي، ومبرهنات الاكتمال والتراص ولوفنهايم–سكولم، وآلات تورنغ، وعدم
 قابلية مسألة التوقف ومنطق الرتبة الأولى للقرار. وهو موجّه إلى طلاب
 المرحلة الجامعية الأولى الذين لهم بعض الإلمام بالمنطق الصوري، كالذي
@@ -38,7 +38,7 @@ _[Incompleteness and Computability](https://ic.openlogicproject.org/)_،
 الكتاب الدراسي في مبرهنات عدم الاكتمال لغودل ونظرية قابلية الحساب من تأليف
 ريتشارد زاك، المُعدّ لمقرر Logic III بجامعة كالغاري والمبني على مشروع
 المنطق المفتوح (Open Logic Project). يتناول الكتاب نظرية الدوال العودية،
-وحوسبة التركيب، ومبرهنتي عدم الاكتمال الأولى والثانية، ونماذج الحساب، ومنطق
+وترميز التركيب عدديًا، ومبرهنتي عدم الاكتمال الأولى والثانية، ونماذج الحساب، ومنطق
 الرتبة الثانية، وحساب لامبدا.
 
 - [نسخة للقراءة على الشاشة (PDF)](textbooks/incompleteness-computability/ic-screen-ar.pdf)
@@ -51,9 +51,9 @@ _[Incompleteness and Computability](https://ic.openlogicproject.org/)_،
 
 [![](textbooks/boxes-and-diamonds/bd.png)](textbooks/boxes-and-diamonds/)«الصناديق والماسات» هو الترجمة العربية لكتاب
 _[Boxes and Diamonds](https://bd.openlogicproject.org/)_، الكتاب الدراسي في
-المنطق الجهوي وسائر المنطقات القصدية من تأليف ريتشارد زاك، المبني على
+المنطق الجهوي وسائر المنطقات المفهومية من تأليف ريتشارد زاك، المبني على
 مشروع المنطق المفتوح (Open Logic Project). يتناول الكتاب المنطقات الجهوية
-السوية، والدلالة العلائقية، وأنظمة البرهان البديهية وأنظمة الجداول الدلالية،
+النظامية، والدلالة العلائقية، وأنظمة البرهان البديهية وأنظمة الجداول الدلالية،
 والمنطق الحدسي، والشرطيات المخالفة للواقع.
 
 - [نسخة للقراءة على الشاشة (PDF)](textbooks/boxes-and-diamonds/bd-screen-ar.pdf)
@@ -105,9 +105,9 @@ _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_، الكت�
 - [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/wi-print-machrek-ar.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-ar/tree/main/textbooks/what-if): `textbooks/what-if`
 
-### [*المتتاليات، البراهين، الأنماط (Sequents, Proofs, Types)*](textbooks/sequents-proofs-types/)
+### [*المتتابعات، البراهين، الأنماط (Sequents, Proofs, Types)*](textbooks/sequents-proofs-types/)
 
-[![](textbooks/sequents-proofs-types/spt.png)](textbooks/sequents-proofs-types/)«المتتاليات، البراهين، الأنماط» هو الترجمة العربية لكتاب
+[![](textbooks/sequents-proofs-types/spt.png)](textbooks/sequents-proofs-types/)«المتتابعات، البراهين، الأنماط» هو الترجمة العربية لكتاب
 _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequents-proofs-types/)_،
 الكتاب الدراسي في نظرية البرهان المبني على مشروع المنطق المفتوح
 (Open Logic Project). والكتاب لا يزال عملًا قيد التطوير!

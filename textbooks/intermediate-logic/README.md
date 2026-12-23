@@ -17,7 +17,7 @@ Intermediate Logic بجامعة مكغيل والمبني على مشروع ال
 
 الترجمة من عمل الذكاء الاصطناعي، ولم يراجعها أي إنسان. ترجم النصوص الخاصة
 بهذا الكتاب وملخصات الفصول المأخوذة من «عدم الاكتمال وقابلية الحساب»
-(الفصول 14 و16 و17 و19) Gemini 4 Neon (Google) at extra high effort؛ أما
+(الفصول 14 و16 و17 و19) Gemini 4 Neon (Google, effort extra high)؛ أما
 ملخصات الفصول المأخوذة من «المجموعات، المنطق، الحساب» (الفصول 1–12) فترجمها
 Claude Opus 5.5 (Anthropic, effort max). والفصول هي فصول
 [الترجمة العربية لنص المنطق المفتوح](https://github.com/KokunoYumeto/OpenLogic-ar/blob/main/README.md)

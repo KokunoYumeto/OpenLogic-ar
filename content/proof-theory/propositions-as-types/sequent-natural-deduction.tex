@@ -8,19 +8,19 @@
 
 \olfileid[ar]{int}{pty}{snd}
 
-\olsection{الاستنباط الطبيعي بالمتتاليات}
+\olsection{الاستنتاج الطبيعي بالمتتابعات}
 
-نكتب~$\Gamma \Sequent !A$ إذا وُجد~!!{derivation} استنباط طبيعي تكون
-$\Gamma$ فروضه~!!{undischarged} و$!A$ نتيجته؛ ونكتب~$\Sequent !A$ إذا كانت
+نكتب~$\Gamma \Sequent !A$ إذا وُجد~!!{derivation} في الاستنتاج الطبيعي تكون
+$\Gamma$ افتراضاته غير المسقطة و$!A$ نتيجته؛ ونكتب~$\Sequent !A$ إذا كانت
 $\Gamma$ خالية.
 
 ونكتب~$\Gamma,!A_1,\dots,!A_n$ بدل~$\Gamma\cup\{!A_1,\dots,!A_n\}$،
 و$\Gamma,\Delta$ بدل~$\Gamma\cup\Delta$.
 
 لاحظ أننا حين نحصل على~$\Gamma \Sequent !A \land !A$، أي حين يكون لدينا
-!!a{derivation} فروضه~$\Gamma$~!!{undischarged} وصيغته النهائية
-!!{formula}~$!A \land !A$، نستطيع بتطبيق~$\Elim{\land}$ في الأسفل الحصول على
-!!a{derivation} له الفروض~!!{undischarged} نفسها ونتيجته~$!A$. وبعبارة
+!!a{derivation} افتراضاته غير المسقطة هي~$\Gamma$ وصيغته النهائية
+هي~$!A \land !A$، نستطيع بتطبيق~$\Elim{\land}$ في الأسفل الحصول على
+!!a{derivation} له الافتراضات غير المسقطة نفسها ونتيجته~$!A$. وبعبارة
 أخرى، إذا كان~$\Gamma\Sequent !A\land !B$، كان~$\Gamma\Sequent !A$.
 \begin{prooftree}
   \Axiom$\Gamma \fCenter !A \land !B$
@@ -32,14 +32,13 @@ $\Gamma$ خالية.
   \UnaryInf$\Gamma \fCenter !B$
 \end{prooftree}
 ويشير الوسم~$\Elim{\land}$ إلى الصلة بالقاعدة التي تحمل الاسم نفسه في
-الاستنباط الطبيعي.
+الاستنتاج الطبيعي.
 
 وبالمثل، افترض أن لدينا~$\Gamma,!A\Sequent !B$، أي لدينا~!!a{derivation}
-فروضه~$\Gamma,!A$~!!{undischarged} وصيغته النهائية~!!{formula}~$!B$. فإذا طبقنا قاعدة
-$\Intro{\lif}$ حصلنا على~!!a{derivation} تكون~$\Gamma$ فروضه
-!!{undischarged} و$!A\lif !B$ صيغته النهائية~!!{formula}، أي
-$\Gamma\Sequent !A\lif !B$. ولاحظ كيف جعل ذلك~!!{discharge} الفروض أكثر
-صراحة.
+افتراضاته غير المسقطة هي~$\Gamma,!A$ وصيغته النهائية هي~$!B$. فإذا طبقنا قاعدة
+$\Intro{\lif}$ حصلنا على~!!a{derivation} تكون~$\Gamma$ افتراضاته
+غير المسقطة و$!A\lif !B$ صيغته النهائية، أي
+$\Gamma\Sequent !A\lif !B$. ولاحظ كيف جعل ذلك~!!{discharge} الافتراضات أظهر.
 \begin{prooftree}
   \Axiom $\Gamma, !A \fCenter !B$
   \RightLabel{$\Intro{\lif}$}
@@ -95,7 +94,7 @@ $\Gamma\Sequent !A\lif !B$. ولاحظ كيف جعل ذلك~!!{discharge} الف
   \DisplayProof
 \end{gather*}
 
-وكل فرض بمفرده~!!a{derivation} لـ~$!A$ من~$!A$؛ أي إن لدينا دائمًا
+وكل افتراض بمفرده~!!a{derivation} لـ~$!A$ من~$!A$؛ أي إن لدينا دائمًا
 $!A\Sequent !A$.
 
 \begin{prooftree}
@@ -103,10 +102,10 @@ $!A\Sequent !A$.
   \UnaryInfC{$!A \fCenter !A$}
 \end{prooftree}
 
-يمكن اتخاذ هذه القواعد مجتمعةً حسابًا لما يوجد من~!!{derivation}s الاستنباط
-الطبيعي. ويمكن أيضًا اتخاذها تنويعًا ترميزيًا للاستنباط الطبيعي تسجل فيه كل
-خطوة لا~!!{formula} الناتجة من~!!{derive} فحسب، بل كذلك الفروض
-!!{undischarged} التي انطلق منها ذلك~!!{derive}.
+يمكن اتخاذ هذه القواعد مجتمعةً حسابًا يبيّن ما يوجد من~!!{derivation}s الاستنتاج
+الطبيعي. ويمكن أيضًا اتخاذها تنويعًا ترميزيًا للاستنتاج الطبيعي تسجل فيه كل
+خطوة لا ال!!{formula} التي اشتُقّت فحسب، بل كذلك الافتراضات
+غير المسقطة التي اشتُقّت منها.
 
 \begin{prooftree}
   \Axiom$!A \fCenter !A$

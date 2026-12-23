@@ -25,9 +25,9 @@
   أن ذلك يجعل كل ال!!{sentence}s الذرية في~$\Gamma^*$ صادقة في
   $\Struct{M(\Gamma^*)}$. وتكون بقيتها صادقة متى كانت $\Gamma^*$ التي
   بدأنا بها متسقة وكاملة ومشبعة.}{نحن الآن مستعدون لتعريف !!a{valuation}
-  تجعل كل $!A \in \Gamma$ صادقة. ولنفعل ذلك نطبق أولًا لمّة ليندنبوم،
+  يجعل كل $!A \in \Gamma$ صادقة. ولنفعل ذلك نطبق أولًا قضية ليندنبوم المساعدة،
   فنحصل على مجموعة متسقة كاملة $\Gamma^* \supseteq \Gamma$. ونجعل
-  ال!!{propositional variable}s في~$\Gamma^*$ تحدد
+  المتغيرات القضوية في~$\Gamma^*$ تحدد
   ~$\pAssign v(\Gamma^*)$.}
 \end{explain}
 
@@ -40,15 +40,15 @@ $\Gamma^*$ هو ال!!{structure} المعرّفة كما يأتي:
 \begin{enumerate}
 \item ال!!{domain}~$\Domain{M(\Gamma^*)}$ هو مجموعة جميع الحدود المغلقة
   في~$\Lang L$.
-\item تفسير !!a{constant} $c$ هو $c$ نفسه:
+\item تأويل !!a{constant} $c$ هو $c$ نفسه:
   $\Assign{c}{M(\Gamma^*)} = c$.
-\item يُسند إلى ال!!{function}~$f$ الدالة التي تكون حججها الحدود المغلقة
+\item يُسند إلى ال!!{function}~$f$ الدالة التي تكون وسائطها الحدود المغلقة
   $t_1$، \dots، $t_n$، وتكون قيمتها الحد المغلق
   $f(t_1, \dots, t_n)$:
 \[
 \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) = f(t_1,\dots, t_n)
 \]
-\item إذا كان $R$ !!{predicate} ذا $n$ مواضع، فإن
+\item إذا كان $R$ !!{predicate}ًا ذا $n$ مواضع، فإن
   \[
   \tuple{t_1, \dots,
   t_n} \in \Assign{R}{M(\Gamma^*)} \text{ إذا وفقط إذا } \Atom{R}{t_1, \dots,
@@ -78,9 +78,9 @@ $\Gamma^*$ هو ال!!{structure} المعرّفة كما يأتي:
 \end{lem}
 \begin{proof}
  البرهان بالاستقراء في $t$. أما حالة الأساس، حيث يكون $t$
- !!a{constant}، فتلزم مباشرة من تعريف نموذج الحدود. وفي خطوة الاستقراء
+ رمزًا ثابتًا، فتلزم مباشرة من تعريف نموذج الحدود. وفي خطوة الاستقراء
  افترض أن $t_1, \ldots, t_n$ حدود مغلقة بحيث
- $\Value{t_i}{M(\Gamma^*)} = t_i$، وأن $f$ !!{function} ذات $n$ حجج.
+ $\Value{t_i}{M(\Gamma^*)} = t_i$، وأن $f$ !!{function} ذات $n$ وسائط.
  عندئذ
 \begin{align*}
 \Value{f(t_1,\ldots,t_n)}{M(\Gamma^*)} &= \Assign{f}{M(\Gamma^*)}(\Value{t_1}
@@ -102,7 +102,7 @@ $\Gamma^*$ هو ال!!{structure} المعرّفة كما يأتي:
     غير أن تجعل~$\lforall[x][!A(x)]$ صادقة.}{} والسبب هو أنه ليس كل
   !!{element} من~$\Domain{M}$، بوجه عام، قيمة لحد مغلق (فقد لا تكون
   $\Struct{M}$ مغطاة). ولهذا تُعرّف علاقة الإرضاء بواسطة إسنادات
-  المتغيرات. أما في نموذج الحدود~$\Struct{M(\Gamma^*)}$ فلا يلزم ذلك،
+  المتغيرات. أما في نموذج الحدود لدينا~$\Struct{M(\Gamma^*)}$ فما كان ذلك ليلزم،
   لأنه مغطى. وهذا مضمون النتيجة الآتية.
 \end{explain}
 
@@ -155,7 +155,7 @@ $\Gamma^*$ هو ال!!{structure} المعرّفة كما يأتي:
 \end{prob}
 \tagendprob
 
-\begin{lem}[لمّة الصدق]
+\begin{lem}[قضية الصدق المساعدة]
 \ollabel{lem:truth} \iftag{FOL}{افترض أن $!A$ لا تحتوي~$\eq$. عندئذ}{}
 $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ إذا وفقط إذا
 كان $!A \in \Gamma^*$.
@@ -198,10 +198,10 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ إذا وفقط إذا
   \indcase!{!A}{!B \land !C}{}}{%
   \indcase{!A}{!B \land
     !C}{$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
-    إذا وفقط إذا كان كل من
+    إذا وفقط إذا تحقق كل من
     $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ و
-    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ متحققًا
-    (بحسب تعريف الإرضاء)، وذلك إذا وفقط إذا كان كل من
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$
+    (بحسب تعريف الإرضاء)، وذلك إذا وفقط إذا تحقق كل من
     $!B \in \Gamma^*$ و$!C \in \Gamma^*$ (بحسب فرض الاستقراء). وبحسب
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and}، يتحقق ذلك إذا وفقط
     إذا كان $(!B \land !C) \in \Gamma^*$.}}}{}

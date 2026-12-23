@@ -5,7 +5,7 @@ _[Incompleteness and Computability](https://ic.openlogicproject.org/)_،
 الكتاب الدراسي في مبرهنات عدم الاكتمال لغودل ونظرية قابلية الحساب من تأليف
 ريتشارد زاك، المُعدّ لمقرر Logic III بجامعة كالغاري والمبني على مشروع
 المنطق المفتوح (Open Logic Project). يتناول الكتاب نظرية الدوال العودية،
-وحوسبة التركيب، ومبرهنتي عدم الاكتمال الأولى والثانية، ونماذج الحساب، ومنطق
+وترميز التركيب عدديًا، ومبرهنتي عدم الاكتمال الأولى والثانية، ونماذج الحساب، ومنطق
 الرتبة الثانية، وحساب لامبدا.
 
 [![عدم الاكتمال وقابلية الحساب](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/ic-ar.png)](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/ic-screen-ar.pdf)
@@ -17,7 +17,7 @@ _[Incompleteness and Computability](https://ic.openlogicproject.org/)_،
 - [نسخة للطباعة (PDF)، بأرقام المشرق (٠–٩) في الصيغ](https://github.com/KokunoYumeto/OpenLogic-ar/releases/latest/download/ic-print-machrek-ar.pdf)
 
 الترجمة من عمل الذكاء الاصطناعي، ولم يراجعها أي إنسان. ترجم النصوص الخاصة
-بهذا الكتاب Gemini 4 Neon (Google) at extra high effort؛ أما الفصول فهي فصول
+بهذا الكتاب Gemini 4 Neon (Google, effort extra high)؛ أما الفصول فهي فصول
 [الترجمة العربية لنص المنطق المفتوح](https://github.com/KokunoYumeto/OpenLogic-ar/blob/main/README.md)
 (مجموعة KokunoYumeto)، ويذكر ملف README لتلك الترجمة النماذج التي ترجمتها.
 
