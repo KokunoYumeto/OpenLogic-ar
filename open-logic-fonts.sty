@@ -160,6 +160,19 @@
   \AddToHook{env/sidewaysfigure/after}{\OLReadableGraphicLTRAfter}%
 }
 
+% \rotatebox in text from right to left: the spine of the print covers. Without the
+% change below the turned box is drawn beside its place, off the page. These are the
+% lines of babel's option layout=graphics for turned boxes; the rest of that option
+% is not used here, because the diagrams have their own directions (above).
+\newcommand*{\OLTurnedBoxDirections}{%
+  \ifdefined\Grot@box
+    \bbl@exp{%
+      \\\bbl@sreplace\\\Grot@box@std{\hbox{{\string##2}}}%
+        {\hbox bdir\z@{\hbox bdir\<ifcase>\bbl@thetextdir\z@\<else>\@ne\<fi>{{\string##2}}}}%
+      \\\bbl@sreplace\\\Grot@box{\hbox}{\hbox bdir\z@}}%
+  \fi}
+\AddToHook{begindocument/before}{\OLTurnedBoxDirections}
+
 \AddToHook{begindocument/end}{%
   % The entries of the bibliography are in English, from left to right.
   \def\bibpreamble{\selectlanguage{english}}%
