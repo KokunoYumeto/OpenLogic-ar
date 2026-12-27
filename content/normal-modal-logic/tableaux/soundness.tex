@@ -65,14 +65,14 @@
 
 \begin{prop}
   إذا احتوت ${\OLId{greek-variable}{Gamma}}$ كلًا من $\sFmla{\True}{!A}[\sigma]$ و
-  $\sFmla{\False}{!A}[\sigma]$، لبعض !!{formula}~$!A$ وبادئة~$\sigma$،
+  $\sFmla{\False}{!A}[\sigma]$، لبعض !!{formula}~$!A$ وبادئة~$\sigma$\iftag{prvFalse}{، أو احتوت~$\sFmla{\True}{\lfalse}[\sigma]$}{}\iftag{prvTrue}{، أو احتوت~$\sFmla{\False}{\ltrue}[\sigma]$}{}،
   فإن ${\OLId{greek-variable}{Gamma}}$ غير قابلة للإرضاء.
 \end{prop}
 
 \begin{proof}
   لا يمكن أن يوجد نموذج~$\mModel{{\OLId{latin-looped}{M}}}$ وتأويل~${\OLId{latin-ordinary}{f}}$ لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ بحيث
   يتحقق كل من $\mSat{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma)]$ و
-  $\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma)]$.
+  $\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{f}}(\sigma)]$.\iftag{prvFalse}{ ثم إن~$\mSat/{{\OLId{latin-looped}{M}}}{\lfalse}[{\OLId{latin-ordinary}{f}}(\sigma)]$ على كل حال، فلا يمكن أن يرضي~$\mModel{{\OLId{latin-looped}{M}}}$ الصيغة~$\sFmla{\True}{\lfalse}[\sigma]$ أيضًا.}{}\iftag{prvTrue}{ ثم إن~$\mSat{{\OLId{latin-looped}{M}}}{\ltrue}[{\OLId{latin-ordinary}{f}}(\sigma)]$ على كل حال، فلا يمكن أن يرضي~$\mModel{{\OLId{latin-looped}{M}}}$ الصيغة~$\sFmla{\False}{\ltrue}[\sigma]$ أيضًا.}{}
 \end{proof}
 
 \begin{thm}[السلامة]
@@ -104,8 +104,7 @@
 التي أُجريت عليها القاعدة. فإن لم تشعّب القاعدة الفرع، وجب إثبات أن الفرع الممتد، أي
 ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة، ما زال قابلًا للإرضاء؛ وإن شعّبته، وجب إثبات أن أحد الفرعين
 الناتجين على الأقل قابل للإرضاء.
-\tagfalse{prvDiamond}
-أولًا، ننظر في الاستدلالات الممكنة ذات المقدمة الواحدة فقط.
+أولًا، ننظر في القواعد التي لا تشعّب الفرع.
 \begin{enumerate}
 \item إذا أُجريت~$\TRule{\True}{\lnot}$ على
   $\sFmla{\True}{\lnot !B}[\sigma] \in {\OLId{greek-variable}{Gamma}}$،
@@ -127,7 +126,7 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة، ما زال ق
   كلاًّ من~$\sFmla{\True}{!B}[\sigma]$
   و$\sFmla{\True}{!C}[\sigma]$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$.
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\lor}$ على
-  $\sFmla{\False}{!B \lor !C} \in {\OLId{greek-variable}{Gamma}}$: تمرين.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$: تمرين.
 \item وإذا أُجريت~$\TRule{\False}{\lif}$ على
   $\sFmla{\False}{!B \lif !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$،
   نتجت في الفرع صيغتان موقّعتان جديدتان:
@@ -153,7 +152,7 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة، ما زال ق
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\Box}$ على
   $\sFmla{\False}{\Box !B}[\sigma] \in {\OLId{greek-variable}{Gamma}}$:
   \iftag{probBox}{تمرين.}{وينتج من ذلك !!{signed
-      formula}~$\sFmla{\False}{!A}[\sigma.{\OLId{latin-ordinary}{n}}]$ جديدة، حيث $\sigma.{\OLId{latin-ordinary}{n}}$
+      formula}~$\sFmla{\False}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$ جديدة، حيث $\sigma.{\OLId{latin-ordinary}{n}}$
     بادئة جديدة على الفرع، أي $\sigma.{\OLId{latin-ordinary}{n}} \notin {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$.
     ولأن ${\OLId{greek-variable}{Gamma}}$ قابلة للإرضاء، يوجد نموذج~$\mModel{{\OLId{latin-looped}{M}}}$ وتأويل~${\OLId{latin-ordinary}{f}}$
     لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ بحيث $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، وبوجه خاص
@@ -176,7 +175,7 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة، ما زال ق
 \item يُوسَّع الفرع بتطبيق $\TRule{\True}{\Diamond}$ على
   $\sFmla{\True}{\Diamond !B}[\sigma] \in {\OLId{greek-variable}{Gamma}}$:
   \iftag{probDiamond}{تمرين.}{وينتج من ذلك !!{signed
-      formula}~$\sFmla{\True}{!A}[\sigma.{\OLId{latin-ordinary}{n}}]$ جديدة، حيث $\sigma.{\OLId{latin-ordinary}{n}}$
+      formula}~$\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$ جديدة، حيث $\sigma.{\OLId{latin-ordinary}{n}}$
     بادئة جديدة على الفرع، أي $\sigma.{\OLId{latin-ordinary}{n}} \notin {\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$.
     ولأن ${\OLId{greek-variable}{Gamma}}$ قابلة للإرضاء، يوجد نموذج~$\mModel{{\OLId{latin-looped}{M}}}$ وتأويل~${\OLId{latin-ordinary}{f}}$
     لـ${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Gamma}})$ بحيث $\mSat{{\OLId{latin-looped}{M}}}{{\OLId{greek-variable}{Gamma}}}[{\OLId{latin-ordinary}{f}}]$، وبوجه خاص
@@ -205,7 +204,7 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة، ما زال ق
     أي إن $\mModel{{\OLId{latin-looped}{M}}}, {\OLId{latin-ordinary}{f}}$ يرضيان $\sFmla{\False}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$.}
   }{}
 \end{enumerate}
-والآن ننظر في الاستدلالات الممكنة ذات المقدمتين.
+والآن ننظر في القواعد التي تشعّب الفرع.
 \begin{enumerate}
 \item إذا أُجريت~$\TRule{\False}{\land}$ على
   $\sFmla{\False}{!B \land !C}[\sigma] \in {\OLId{greek-variable}{Gamma}}$،
@@ -244,7 +243,7 @@ ${\OLId{greek-variable}{Gamma}}$ مع نتائج القاعدة، ما زال ق
   $\mSat/{{\OLId{latin-looped}{M}}}{!A}[{\OLId{latin-ordinary}{w}}]$. نضع~${\OLId{latin-ordinary}{f}}({\OLMathNumeral{1}}) = {\OLId{latin-ordinary}{w}}$، فتكون~${\OLId{latin-ordinary}{f}}$ تأويلًا
   لـ~${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})$ في~$\mModel{{\OLId{latin-looped}{M}}}$، ويرضي~$\mModel{{\OLId{latin-looped}{M}}}$ المجموعة~${\OLId{greek-variable}{Delta}}$ بالنسبة إلى~${\OLId{latin-ordinary}{f}}$. وهذا خلاف
   \olref{thm:tableau-soundness}، فإن~${\OLId{greek-variable}{Delta}}$ لا تقبل الإرضاء لوجود
-  !!{tableau} مغلق لها. فثبت إذن~${\OLId{greek-variable}{Gamma}} \Proves !A$.
+  !!{tableau} مغلق لها. فثبت إذن~${\OLId{greek-variable}{Gamma}} \Entails !A$.
 \end{proof}
 
 \begin{cor}

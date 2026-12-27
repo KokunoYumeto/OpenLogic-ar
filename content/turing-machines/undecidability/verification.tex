@@ -43,7 +43,7 @@ $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\Entails !E({\OLId{latin
 !!{structure} تصدق فيها $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$. فننشئ
 !!a{structure}~$\Struct{{\OLId{latin-looped}{M}}}$ تحقق $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$، مجالها $\Nat$؛ ومن تهيئات~${\OLId{latin-looped}{M}}$ في تشغيلها عند المدخل~${\OLId{latin-ordinary}{w}}$
 نأخذ تأويلات $\Obj Q_{\OLId{latin-ordinary}{q}}$ و$\Obj S_\sigma$. فيكون، مثلًا،
-$\Sat{{\OLId{latin-looped}{M}}}{\Obj Q_{\OLId{latin-ordinary}{q}}(\num{{\OLId{latin-ordinary}{m}}},\num{{\OLId{latin-ordinary}{n}}})}$ إذا وفقط إذا كانت ${\OLId{latin-looped}{T}}$
+$\Sat{{\OLId{latin-looped}{M}}}{\Obj Q_{\OLId{latin-ordinary}{q}}(\num{{\OLId{latin-ordinary}{m}}},\num{{\OLId{latin-ordinary}{n}}})}$ إذا وفقط إذا كانت ${\OLId{latin-looped}{M}}$
 عند المدخل~${\OLId{latin-ordinary}{w}}$، بعد ${\OLId{latin-ordinary}{n}}$ خطوة، في الحالة~${\OLId{latin-ordinary}{q}}$ ماسحةً الخانة~${\OLId{latin-ordinary}{m}}$.
 فلدينا $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\Entails !E({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$ بالفرض،
 و$\Sat{{\OLId{latin-looped}{M}}}{!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})}$ بالبناء؛ فيلزم $\Sat{{\OLId{latin-looped}{M}}}{!E({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})}$.
@@ -60,8 +60,8 @@ $\Sat{{\OLId{latin-looped}{M}}}{\Obj Q_{\OLId{latin-ordinary}{q}}(\num{{\OLId{la
 \]
 وفيها ${\OLId{latin-ordinary}{q}}$ حالة ${\OLId{latin-looped}{M}}$ في الزمن~${\OLId{latin-ordinary}{n}}$، وتكون ${\OLId{latin-looped}{M}}$ على الخانة~${\OLId{latin-ordinary}{m}}$
 في الزمن~${\OLId{latin-ordinary}{n}}$؛ وتحمل الخانة~${\OLId{latin-ordinary}{i}}$ الرمز~$\sigma_{\OLId{latin-ordinary}{i}}$ في الزمن~${\OLId{latin-ordinary}{n}}$
-لكل ${\OLMathNumeral{0}}\le {\OLId{latin-ordinary}{i}}\le {\OLId{latin-ordinary}{k}}$. وأما ${\OLId{latin-ordinary}{k}}$ فهو أقصى خانة غير خالية يمينًا في الشريط عند
-الزمن~${\OLMathNumeral{0}}$، أو أقصى خانة يمينًا زارها رأس الشريط بعد ${\OLId{latin-ordinary}{n}}$ خطوة، أيهما أكبر.
+لكل ${\OLMathNumeral{0}}\le {\OLId{latin-ordinary}{i}}\le {\OLId{latin-ordinary}{k}}$. وأما ${\OLId{latin-ordinary}{k}}$ فهو أكبر الاثنين: طول كلمة المدخل التامة~${\OLId{latin-ordinary}{w}}$،
+وأقصى خانة يمينًا زارها رأس الشريط إلى الزمن~${\OLId{latin-ordinary}{n}}$ (ويدخل في ذلك موضعه الابتدائي~${\OLMathNumeral{1}}$).
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -84,11 +84,10 @@ $\Obj Q_{\OLId{latin-ordinary}{q}}(\num{{\OLId{latin-ordinary}{m}}},\num{{\OLId{
 \lexists[{\OLId{latin-ordinary}{x}}][\lexists[{\OLId{latin-ordinary}{y}}][(\bigvee_{\tuple{{\OLId{latin-ordinary}{q}}, \sigma} \in
       {\OLId{latin-looped}{X}}}(\Obj Q_{\OLId{latin-ordinary}{q}}({\OLId{latin-ordinary}{x}}, {\OLId{latin-ordinary}{y}}) \land \Obj S_\sigma({\OLId{latin-ordinary}{x}}, {\OLId{latin-ordinary}{y}})))]]
 \]
-ووجه اللزوم أن $\Obj Q_{{\OLId{latin-ordinary}{q}}'}(\num{{\OLId{latin-ordinary}{m}}},\num{{\OLId{latin-ordinary}{n}}})\land
-{\OLId{latin-looped}{S}}_{\sigma'}(\num{{\OLId{latin-ordinary}{m}}},\num{{\OLId{latin-ordinary}{n}}})\Entails
-\bigvee_{\tuple{{\OLId{latin-ordinary}{q}},\sigma}\in {\OLId{latin-looped}{X}}}(\Obj Q_{\OLId{latin-ordinary}{q}}(\num{{\OLId{latin-ordinary}{m}}},\num{{\OLId{latin-ordinary}{n}}})\land
-\Obj S_\sigma(\num{{\OLId{latin-ordinary}{m}}},\num{{\OLId{latin-ordinary}{n}}}))$، وذلك لأن
-$\tuple{{\OLId{latin-ordinary}{q}}',\sigma'}\in {\OLId{latin-looped}{X}}$.
+ووجه اللزوم أن $\Obj Q_{\OLId{latin-ordinary}{q}}(\num{{\OLId{latin-ordinary}{m}}}, \num{{\OLId{latin-ordinary}{n}}}) \land \Obj S_\sigma(\num{{\OLId{latin-ordinary}{m}}}, \num{{\OLId{latin-ordinary}{n}}}) \Entails
+\bigvee_{\tuple{{\OLId{latin-ordinary}{q}}', \sigma'} \in {\OLId{latin-looped}{X}}} (\Obj Q_{{\OLId{latin-ordinary}{q}}'}(\num{{\OLId{latin-ordinary}{m}}}, \num{{\OLId{latin-ordinary}{n}}}) \land
+\Obj S_{\sigma'}(\num{{\OLId{latin-ordinary}{m}}}, \num{{\OLId{latin-ordinary}{n}}}))$، وذلك لأن
+$\tuple{{\OLId{latin-ordinary}{q}},\sigma} \in {\OLId{latin-looped}{X}}$.
 \end{proof}
 
 \begin{explain}
@@ -99,19 +98,23 @@ $!C({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}},{\OLId{latin-ordinary}{n
 
 \begin{lem}
 \ollabel{lem:config}
-لكل ${\OLId{latin-ordinary}{n}}$، إذا لم تتوقف ${\OLId{latin-looped}{M}}$ بعد ${\OLId{latin-ordinary}{n}}$ خطوة، كان
+لكل ${\OLId{latin-ordinary}{n}}$، إذا لم تتوقف ${\OLId{latin-looped}{M}}$ قبل الخطوة رقم~${\OLId{latin-ordinary}{n}}$، كان
 $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\Entails !C({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}},{\OLId{latin-ordinary}{n}})$.
 \end{lem}
 
 \begin{proof}
-أساس الاستقراء: إذا كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{0}}$، كانت معطوفات
+أساس الاستقراء: إذا كان~${\OLId{latin-ordinary}{n}}={\OLMathNumeral{0}}$ ولم يكن~${\OLId{latin-ordinary}{w}}$ خاليًا، كانت معطوفات
 $!C({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}},{\OLMathNumeral{0}})$ معطوفات في~$!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$ أيضًا، ومن ثم فهي لازمة منها.
+وأما إذا كان~${\OLId{latin-ordinary}{w}}$ خاليًا، فإن~$!C({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}},{\OLMathNumeral{0}})$ تتضمن~$\Obj S_\TMblank(\num{{\OLMathNumeral{1}}}, \num{{\OLMathNumeral{0}}})$
+و$\lforall[{\OLId{latin-ordinary}{x}}][(\num{{\OLMathNumeral{1}}} < {\OLId{latin-ordinary}{x}} \lif \Obj S_\TMblank({\OLId{latin-ordinary}{x}}, \num{{\OLMathNumeral{0}}}))]$، في حين تتضمن~$!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$
+الجملة~$\lforall[{\OLId{latin-ordinary}{x}}][(\num{{\OLMathNumeral{0}}} < {\OLId{latin-ordinary}{x}} \lif \Obj S_\TMblank({\OLId{latin-ordinary}{x}}, \num{{\OLMathNumeral{0}}}))]$. وهذه الأخيرة تستلزم الأوليين؛
+إذ تقضي بديهيات~$<$ بأن~$\num{{\OLMathNumeral{0}}} < \num{{\OLMathNumeral{1}}}$، وبأن~$\num{{\OLMathNumeral{0}}} < {\OLId{latin-ordinary}{x}}$ كلما كان~$\num{{\OLMathNumeral{1}}} < {\OLId{latin-ordinary}{x}}$.
 
 وأما فرض الاستقراء فهو: إن لم تتوقف ${\OLId{latin-looped}{M}}$ قبل الخطوة رقم ${\OLId{latin-ordinary}{n}}$،
 كان $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\Entails !C({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}},{\OLId{latin-ordinary}{n}})$. والمطلوب أن نبين، ما دامت
 $!C({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}},{\OLId{latin-ordinary}{n}})$ ليست وصف توقف، أن $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\Entails !C({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}},{\OLId{latin-ordinary}{n}}+{\OLMathNumeral{1}})$.
 
-افرض أن ${\OLId{latin-ordinary}{n}}>{\OLMathNumeral{0}}$، وأن ${\OLId{latin-looped}{M}}$ بعد ${\OLId{latin-ordinary}{n}}$ خطوة من ابتدائها عند ${\OLId{latin-ordinary}{w}}$ في الحالة~${\OLId{latin-ordinary}{q}}$
+افرض أن ${\OLId{latin-looped}{M}}$ بعد ${\OLId{latin-ordinary}{n}}$ خطوة من ابتدائها عند ${\OLId{latin-ordinary}{w}}$ في الحالة~${\OLId{latin-ordinary}{q}}$
 على الخانة~${\OLId{latin-ordinary}{m}}$. فإن ${\OLId{latin-looped}{M}}$، ما دامت لم تتوقف بعد~${\OLId{latin-ordinary}{n}}$ خطوة،
 لا بد أن يحتوي برنامج~${\OLId{latin-looped}{M}}$ تعليمة من إحدى الصور الثلاث:
 
@@ -189,24 +192,24 @@ $\lforall[{\OLId{latin-ordinary}{x}}][(\num{{\OLId{latin-ordinary}{k}}}'<{\OLId{
 \item وأما التعليمة من الصورة~\olref{left}، فبحسب
   \olref[rep]{defn:tm-descr}\olref[rep]{rep-left}،
 \begin{align*}
-& \lforall[{\OLId{latin-ordinary}{x}}][\lforall[{\OLId{latin-ordinary}{y}}][((\Obj Q_{{\OLId{latin-ordinary}{q}}}({\OLId{latin-ordinary}{x}}', {\OLId{latin-ordinary}{y}}) \land \Obj
+& \lforall[{\OLId{latin-ordinary}{x}}][\lforall[{\OLId{latin-ordinary}{y}}][((\Obj Q_{\OLId{latin-ordinary}{q}}({\OLId{latin-ordinary}{x}}', {\OLId{latin-ordinary}{y}}) \land \Obj
     S_{\sigma}({\OLId{latin-ordinary}{x}}', {\OLId{latin-ordinary}{y}})) \lif {}]]\\
 & \qquad (\Obj Q_{{\OLId{latin-ordinary}{q}}'}({\OLId{latin-ordinary}{x}}, {\OLId{latin-ordinary}{y}}') \land \Obj
-  S_{\sigma'}({\OLId{latin-ordinary}{x}}', {\OLId{latin-ordinary}{y}}') \land !A({\OLId{latin-ordinary}{x}}, {\OLId{latin-ordinary}{y}}))) \land {}\\
-& \lforall[{\OLId{latin-ordinary}{y}}][((\Obj Q_{{\OLId{latin-ordinary}{q}}_{\OLId{latin-ordinary}{i}}}(\num{{\OLMathNumeral{0}}}, {\OLId{latin-ordinary}{y}}) \land \Obj S_{\sigma}(\num{{\OLMathNumeral{0}}},
+  S_{\sigma'}({\OLId{latin-ordinary}{x}}', {\OLId{latin-ordinary}{y}}') \land !A({\OLId{latin-ordinary}{x}}', {\OLId{latin-ordinary}{y}}))) \land {}\\
+& \lforall[{\OLId{latin-ordinary}{y}}][((\Obj Q_{\OLId{latin-ordinary}{q}}(\num{{\OLMathNumeral{0}}}, {\OLId{latin-ordinary}{y}}) \land \Obj S_{\sigma}(\num{{\OLMathNumeral{0}}},
     {\OLId{latin-ordinary}{y}})) \lif {}]\\
-& \qquad (\Obj Q_{{\OLId{latin-ordinary}{q}}_{\OLId{latin-ordinary}{j}}}(\num{{\OLMathNumeral{0}}}, {\OLId{latin-ordinary}{y}}') \land \Obj S_{\sigma'}(\num{{\OLMathNumeral{0}}}, {\OLId{latin-ordinary}{y}}')
+& \qquad (\Obj Q_{{\OLId{latin-ordinary}{q}}'}(\num{{\OLMathNumeral{0}}}, {\OLId{latin-ordinary}{y}}') \land \Obj S_{\sigma'}(\num{{\OLMathNumeral{0}}}, {\OLId{latin-ordinary}{y}}')
   \land !A(\num{{\OLMathNumeral{0}}}, {\OLId{latin-ordinary}{y}})))
 \intertext{أحد معطوفات $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$. فإذا كان ${\OLId{latin-ordinary}{m}}>{\OLMathNumeral{0}}$، فليكن ${\OLId{latin-ordinary}{l}}={\OLId{latin-ordinary}{m}}-{\OLMathNumeral{1}}$
   (أي ${\OLId{latin-ordinary}{m}}={\OLId{latin-ordinary}{l}}+{\OLMathNumeral{1}}$). ويستلزم المعطوف الأول من ال!!{sentence} السابقة ما يأتي:}
-& (\Obj Q_{{\OLId{latin-ordinary}{q}}}(\num{{\OLId{latin-ordinary}{l}}}', \num{{\OLId{latin-ordinary}{n}}}) \land \Obj S_{\sigma}(\num{{\OLId{latin-ordinary}{l}}}', \num{{\OLId{latin-ordinary}{n}}}))
+& (\Obj Q_{\OLId{latin-ordinary}{q}}(\num{{\OLId{latin-ordinary}{l}}}', \num{{\OLId{latin-ordinary}{n}}}) \land \Obj S_{\sigma}(\num{{\OLId{latin-ordinary}{l}}}', \num{{\OLId{latin-ordinary}{n}}}))
 \lif {} \\
 & \qquad (\Obj Q_{{\OLId{latin-ordinary}{q}}'}(\num{{\OLId{latin-ordinary}{l}}}, \num{{\OLId{latin-ordinary}{n}}}') \land \Obj S_{\sigma'}(\num{{\OLId{latin-ordinary}{l}}}',
-\num{{\OLId{latin-ordinary}{n}}}') \land !A(\num{{\OLId{latin-ordinary}{l}}}, \num{{\OLId{latin-ordinary}{n}}}))
+\num{{\OLId{latin-ordinary}{n}}}') \land !A(\num{{\OLId{latin-ordinary}{l}}}', \num{{\OLId{latin-ordinary}{n}}}))
 \intertext{وإلا فليكن ${\OLId{latin-ordinary}{l}}={\OLId{latin-ordinary}{m}}={\OLMathNumeral{0}}$، وانظر إلى ال!!{sentence} الآتية التي
   يستلزمها المعطوف الثاني:}
-& ((\Obj Q_{{\OLId{latin-ordinary}{q}}_{\OLId{latin-ordinary}{i}}}(\num{{\OLMathNumeral{0}}}, \num{{\OLId{latin-ordinary}{n}}}) \land \Obj S_{\sigma}(\num{{\OLMathNumeral{0}}}, \num{{\OLId{latin-ordinary}{n}}})) \lif {}\\
-& \qquad   (\Obj Q_{{\OLId{latin-ordinary}{q}}_{\OLId{latin-ordinary}{j}}}(\num{{\OLMathNumeral{0}}}, \num{{\OLId{latin-ordinary}{n}}}') \land \Obj S_{\sigma'}(\num{{\OLMathNumeral{0}}}, \num{{\OLId{latin-ordinary}{n}}}') \land
+& ((\Obj Q_{\OLId{latin-ordinary}{q}}(\num{{\OLMathNumeral{0}}}, \num{{\OLId{latin-ordinary}{n}}}) \land \Obj S_{\sigma}(\num{{\OLMathNumeral{0}}}, \num{{\OLId{latin-ordinary}{n}}})) \lif {}\\
+& \qquad   (\Obj Q_{{\OLId{latin-ordinary}{q}}'}(\num{{\OLMathNumeral{0}}}, \num{{\OLId{latin-ordinary}{n}}}') \land \Obj S_{\sigma'}(\num{{\OLMathNumeral{0}}}, \num{{\OLId{latin-ordinary}{n}}}') \land
 !A(\num{{\OLMathNumeral{0}}}, \num{{\OLId{latin-ordinary}{n}}})))
 \intertext{وتستلزم كل من العبارتين}
 &  \Obj Q_{{\OLId{latin-ordinary}{q}}'}(\num{{\OLId{latin-ordinary}{l}}}, \num{{\OLId{latin-ordinary}{n}}}') \land \Obj S_{\sigma'}(\num{{\OLId{latin-ordinary}{m}}},
@@ -233,7 +236,7 @@ $!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})\Entails !C({\OLId{latin
 
 \begin{prob}
 أنشئ !!a{derivation} نتيجته $\Obj S_{\sigma_{\OLId{latin-ordinary}{i}}}(\num{{\OLId{latin-ordinary}{i}}},\num{{\OLId{latin-ordinary}{n}}}')$، ومقدماته
-$\Obj S_{\sigma_{\OLId{latin-ordinary}{i}}}(\num{{\OLId{latin-ordinary}{i}}},\num{{\OLId{latin-ordinary}{n}}})$ و$!A({\OLId{latin-ordinary}{m}},{\OLId{latin-ordinary}{n}})$ (على فرض
+$\Obj S_{\sigma_{\OLId{latin-ordinary}{i}}}(\num{{\OLId{latin-ordinary}{i}}},\num{{\OLId{latin-ordinary}{n}}})$ و$!A(\num{{\OLId{latin-ordinary}{m}}},\num{{\OLId{latin-ordinary}{n}}})$، ومعهما بديهيات~$<$ التي في~$!T({\OLId{latin-looped}{M}},{\OLId{latin-ordinary}{w}})$ (على فرض
 ${\OLId{latin-ordinary}{i}}\neq {\OLId{latin-ordinary}{m}}$؛ أي إما ${\OLId{latin-ordinary}{i}}<{\OLId{latin-ordinary}{m}}$ وإما ${\OLId{latin-ordinary}{m}}<{\OLId{latin-ordinary}{i}}$).
 \end{prob}
 

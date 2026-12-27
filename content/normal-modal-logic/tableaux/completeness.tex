@@ -33,24 +33,25 @@
 \begin{explain}
 فمن ذلك أن الفرع الكامل يحتوي~$\sFmla{\True}{!B}[\sigma]$
 و$\sFmla{\True}{!C}[\sigma]$ متى احتوى
-$\sFmla{\True}{!B \land !C}$. ومتى احتوى
+$\sFmla{\True}{!B
+  \land !C}[\sigma]$. ومتى احتوى
 $\sFmla{\True}{!B \lor !C}[\sigma]$ لم يخل من واحدة على الأقل من
-$\sFmla{\False}{!B}[\sigma]$ و$\sFmla{\True}{!C}[\sigma]$.
+$\sFmla{\True}{!B}[\sigma]$ و$\sFmla{\True}{!C}[\sigma]$.
 وإن احتوى
-\iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma]$}
-{$\sFmla{\True}{\Diamond}[\sigma]$} وجب أن يحتوي
-\iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.{\OLId{latin-ordinary}{n}}]$}
-{$\sFmla{\True}{\Diamond}[\sigma.{\OLId{latin-ordinary}{n}}]$} لعدد~${\OLId{latin-ordinary}{n}}$ واحد على الأقل.
+\iftag{prvBox} {$\sFmla{\False}{\Box !B}[\sigma]$}
+{$\sFmla{\True}{\Diamond !B}[\sigma]$} وجب أن يحتوي
+\iftag{prvBox} {$\sFmla{\False}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$}
+{$\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$} لعدد~${\OLId{latin-ordinary}{n}}$ واحد على الأقل.
 وأما إذا احتوى
-\iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
-{$\sFmla{\False}{\Diamond}[\sigma]$} فيجب أن يحتوي
-\iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma.{\OLId{latin-ordinary}{n}}]$}
-{$\sFmla{\False}{\Diamond}[\sigma.{\OLId{latin-ordinary}{n}}]$} لكل~${\OLId{latin-ordinary}{n}}$ تكون~$\sigma.{\OLId{latin-ordinary}{n}}$
+\iftag{prvBox} {$\sFmla{\True}{\Box!B}[\sigma]$}
+{$\sFmla{\False}{\Diamond !B}[\sigma]$} فيجب أن يحتوي
+\iftag{prvBox} {$\sFmla{\True}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$}
+{$\sFmla{\False}{!B}[\sigma.{\OLId{latin-ordinary}{n}}]$} لكل~${\OLId{latin-ordinary}{n}}$ تكون~$\sigma.{\OLId{latin-ordinary}{n}}$
 مستعملة في الفرع.
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
-  لكل ${\OLId{greek-variable}{Gamma}}$ منتهية !!a{tableau} يكون كل فرع فيه كاملًا.
+  لكل ${\OLId{greek-variable}{Gamma}}$ منتهية !!a{tableau} يكون كل فرع فيه مغلقًا أو كاملًا.
 \end{prop}
 
 \begin{proof}
@@ -62,18 +63,18 @@ $\sFmla{\False}{!B}[\sigma]$ و$\sFmla{\True}{!C}[\sigma]$.
   ناتج، مستوفين ال!!{formula}s الباقية. ولتناهي عدد ال!!{formula}s
   ذات البادئات وعدد البادئات المستعملة في هذه المرحلة، تنتهي هذه
   الدورة إلى فروع تمدّ الفرع الأول، وإن كثرت. ثم نعيد العمل في كل
-  واحد منها، ونكرر ذلك. ولكن بمقتضى البناء، يكون كل فرع مغلقًا.
+  واحد منها، ونكرر ذلك. وبمقتضى البناء، يكون كل فرع بقي مفتوحًا كاملًا.
 \end{proof}
 
 \begin{thm}[الاكتمال]
   \ollabel{thm:tableau-completeness}
-  إذا لم يكن لـ${\OLId{greek-variable}{Gamma}}$ !!{tableau} مغلق، فإن ${\OLId{greek-variable}{Gamma}}$
+  إذا كانت ${\OLId{greek-variable}{Gamma}}$ منتهية ولم يكن لها !!{tableau} مغلق، فإن ${\OLId{greek-variable}{Gamma}}$
   قابلة للإرضاء.
 \end{thm}
 
 \begin{proof}
-بمقتضى القضية يوجد لـ~${\OLId{greek-variable}{Gamma}}$ !!a{tableau} كل فرع فيه كامل. ولما لم يوجد
-لها !!{tableau} مغلق، كان لها !!a{tableau} فيه فرع مفتوح وكامل.
+بمقتضى القضية يوجد لـ~${\OLId{greek-variable}{Gamma}}$ !!a{tableau} كل فرع فيه مغلق أو كامل. ولما لم يوجد
+لها !!{tableau} مغلق، كان فيه فرع واحد على الأقل مفتوح وكامل.
 نأخذ~${\OLId{greek-variable}{Delta}}$ مجموعة ال!!{formula}s ذات البادئات في هذا الفرع،
 و${\OLId{latin-looped}{P}}({\OLId{greek-variable}{Delta}})$ مجموعة ما ورد فيه من البادئات.
 
@@ -94,6 +95,10 @@ $\sFmla{\False}{!A}[\sigma] \in {\OLId{greek-variable}{Delta}}$ كان
 $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!A}[\sigma]$.
 
 \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\sFmla{\True}{\indfrm}[\sigma] \notin {\OLId{greek-variable}{Delta}}$،
+    وإلا كان الفرع مغلقًا. ويكون $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$ بالتعريف.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\sFmla{\False}{\indfrm}[\sigma] \notin {\OLId{greek-variable}{Delta}}$،
+    وإلا كان الفرع مغلقًا. ويكون $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$ بالتعريف.}}{}
   \item \indcase{!A}{{\OLId{latin-ordinary}{p}}}{إذا كان $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$،
     فإن $\sigma \in {\OLId{latin-looped}{V}}({\OLId{latin-ordinary}{p}})$ (بحسب تعريف~${\OLId{latin-looped}{V}}$)، ومن ثم
     $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.
@@ -124,7 +129,7 @@ $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!A}[\sigma]$.
       أن يكون $\sFmla{\False}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ أو يكون
       $\sFmla{\False}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، إما $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$ أو
-      $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$. ومن ثم
+      $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!C}[\sigma]$. ومن ثم
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{تمرين.}{إذا كان
       $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإما أن يكون
@@ -138,7 +143,7 @@ $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!A}[\sigma]$.
       كلًا من $\sFmla{\False}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ و
       $\sFmla{\False}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، يتحقق كل من $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$ و
-      $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$. ومن ثم
+      $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!C}[\sigma]$. ومن ثم
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{تمرين.}{إذا كان
       $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإما أن يكون
@@ -152,7 +157,7 @@ $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!A}[\sigma]$.
       كلًا من $\sFmla{\True}{!B}[\sigma] \in {\OLId{greek-variable}{Delta}}$ و
       $\sFmla{\False}{!C}[\sigma] \in {\OLId{greek-variable}{Delta}}$ لأن الفرع كامل. وبفرض
       الاستقراء، يتحقق كل من $\mSat{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$ و
-      $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!B}[\sigma]$. ومن ثم
+      $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!C}[\sigma]$. ومن ثم
       $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{تمرين.}{إذا كان
       $\sFmla{\True}{\indfrm}[\sigma] \in {\OLId{greek-variable}{Delta}}$، فإن
@@ -193,7 +198,7 @@ $\mSat/{{\OLId{latin-looped}{M}}({\OLId{greek-variable}{Delta}})}{!A}[\sigma]$.
 
 \begin{cor}
 \ollabel{cor:entailment-completeness}
-إذا كان ${\OLId{greek-variable}{Gamma}} \Entails !A$، فإن
+إذا كانت ${\OLId{greek-variable}{Gamma}}$ منتهية وكان ${\OLId{greek-variable}{Gamma}} \Entails !A$، فإن
 ${\OLId{greek-variable}{Gamma}} \Proves !A$.
 \end{cor}
 

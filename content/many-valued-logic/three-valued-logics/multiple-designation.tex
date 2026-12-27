@@ -19,7 +19,7 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$، فنحصل على منطق آ
 \begin{defn}
 مصفوفة \emph{منطق المفارقة}~$\LogLP$ هي:
 \begin{enumerate}
-  \item لغة القضايا القياسية~$\Lang L_{\OLMathNumeral{0}}$ ذات الروابط
+  \item اللغة الجزئية من~$\Lang L_{\OLMathNumeral{0}}$ التي ليس فيها إلا الروابط
   $\lnot$ و$\land$ و$\lor$ و$\lif$.
   \item مجموعة قيم الصدق~${\OLId{latin-looped}{V}} = \{\True, \Undef, \False\}$.
   \item القيمتان~$\True$ و$\Undef$ مميزتان؛ أي
@@ -31,8 +31,8 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$، فنحصل على منطق آ
 \begin{defn}
 ومصفوفة \emph{منطق اللامعنى} لهالدين~$\LogHal$ هي:
 \begin{enumerate}
-  \item لغة القضايا القياسية~$\Lang L_{\OLMathNumeral{0}}$ ذات الروابط
-  $\lnot$ و$\land$ و$\lor$ و$\lif$ والرابط ذي~${\OLMathNumeral{1}}$ موضع~$+$.
+  \item اللغة الجزئية من~$\Lang L_{\OLMathNumeral{0}}$ التي ليس فيها إلا الروابط
+  $\lnot$ و$\land$ و$\lor$ و$\lif$، ويزاد عليها رابط ذو~${\OLMathNumeral{1}}$ موضع، وهو~$+$.
   \item مجموعة قيم الصدق~${\OLId{latin-looped}{V}} = \{\True, \Undef, \False\}$.
   \item القيمتان~$\True$ و$\Undef$ مميزتان؛ أي
   ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$.
@@ -88,7 +88,8 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$، فنحصل على منطق آ
   \begin{enumerate}
     \item أساس الاستقراء هو~$!A \ident {\OLId{latin-ordinary}{p}}$. وبحسب
     \olref[syn][val]{defn:pValue}، يكون
-    $\pValue {\OLId{latin-ordinary}{v}}(!A)[\LogKs] = \pAssign {\OLId{latin-ordinary}{v}}({\OLId{latin-ordinary}{p}}) = \pValue {{\OLId{latin-ordinary}{v}}'}(!A)[\LogCL]$،
+    $\pValue {\OLId{latin-ordinary}{v}}(!A)[\LogKs] = \pAssign {\OLId{latin-ordinary}{v}}({\OLId{latin-ordinary}{p}})$ و$\pValue {{\OLId{latin-ordinary}{v}}'}(!A)[\LogCL] = \pAssign {{\OLId{latin-ordinary}{v}}'}({\OLId{latin-ordinary}{p}})$،
+    ويكون~$\pAssign {{\OLId{latin-ordinary}{v}}'}({\OLId{latin-ordinary}{p}}) = \pAssign {\OLId{latin-ordinary}{v}}({\OLId{latin-ordinary}{p}})$ إذا كان~$\pAssign {\OLId{latin-ordinary}{v}}({\OLId{latin-ordinary}{p}}) \in \{\True,\False\}$،
     ومن ذلك يثبت كل من (أ) و(ب).
     
     وأما خطوة الاستقراء فتفصل إلى الحالات الآتية:
@@ -111,14 +112,14 @@ ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$، فنحصل على منطق آ
       \item إذا كان~$\pValue {\OLId{latin-ordinary}{v}}(!B \land !C)[\LogKs] = \False$،
       أفاد تعريف~$\tf{\land}[\LogKs]$ أن
       $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \False$ أو
-      $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \False$. وبالحالة~(أ) من فرض
+      $\pValue {\OLId{latin-ordinary}{v}}(!C)[\LogKs]  = \False$. وبالحالة~(أ) من فرض
       الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}(!B)[\LogCL] = \False$ أو
       $\pValue {{\OLId{latin-ordinary}{v}}'}(!C)[\LogCL] = \False$؛ ومن ثم
       $\pValue {{\OLId{latin-ordinary}{v}}'}(!B \land !C)[\LogCL] = \False$.
       \item وإذا كان~$\pValue {\OLId{latin-ordinary}{v}}(!B \land !C)[\LogKs] = \True$،
       أفاد تعريف~$\tf{\land}[\LogKs]$ أن
       $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \True$ و
-      $\pValue {\OLId{latin-ordinary}{v}}(!B)[\LogKs] = \True$. وبالحالة~(ب) من فرض
+      $\pValue {\OLId{latin-ordinary}{v}}(!C)[\LogKs]  = \True$. وبالحالة~(ب) من فرض
       الاستقراء يكون~$\pValue {{\OLId{latin-ordinary}{v}}'}(!B)[\LogCL] = \True$ و
       $\pValue {{\OLId{latin-ordinary}{v}}'}(!C)[\LogCL] = \True$؛ ومن ثم
       $\pValue {{\OLId{latin-ordinary}{v}}'}(!B \land !C)[\LogCL] = \True$.
@@ -162,7 +163,7 @@ $!A$ و$!B$، كأن تكون~$!B$ تحصيلًا منطقيًا.)
   \end{enumerate}
 \end{prob}
 
-فماذا يكون إذا جعلنا~$\Undef$ مميزة في~$\LogLuk[{\OLMathNumeral{3}}]$؟
+وثمة منطقات أخرى جديرة بالنظر تكون فيها~$\Undef$ مميزة، مثل~$\LogRM[{\OLMathNumeral{3}}]$.
 
 \begin{defn}
   مصفوفة \emph{منطق R-Mingle الثلاثي القيم}~$\LogRM[{\OLMathNumeral{3}}]$ هي:
@@ -172,7 +173,17 @@ $!A$ و$!B$، كأن تكون~$!B$ تحصيلًا منطقيًا.)
     \item مجموعة قيم الصدق~${\OLId{latin-looped}{V}} = \{\True, \Undef, \False\}$.
     \item القيمتان~$\True$ و$\Undef$ مميزتان؛ أي
     ${\OLId{latin-looped}{V}}^+ = \{\True, \Undef\}$.
-    \item دوال الصدق هي نفسها في منطق~\foreignlanguage{english}{Łukasiewicz}~$\LogLuk[{\OLMathNumeral{3}}]$.
+    \item دالة الصدق للرابط~$\lif$ هي
+    \[
+    \begin{array}{c|ccc}
+      \tf{\lif} & \True & \Undef & \False\\
+      \hline
+      \True & \True & \False & \False\\
+      \Undef & \True & \Undef & \False\\
+      \False & \True & \True & \True
+    \end{array}
+    \]
+    وأما سائر دوال الصدق فهي نفسها في منطق~\foreignlanguage{english}{Łukasiewicz}~$\LogLuk[{\OLMathNumeral{3}}]$ (مع~$\tf{\lfalse} = \False$).
   \end{enumerate}
 \end{defn}
 
