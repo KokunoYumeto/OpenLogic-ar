@@ -27,7 +27,7 @@
   للإرضاء من ال!!{formula}s ذات البادئات أن يشتمل على فرع مفتوح واحد
   على الأقل.
 
-  ولتطبيق هذه الاستراتيجية في الحالة الجهوية، علينا أن نوسّع تعريف
+  ولتطبيق هذه الاستراتيجية في الحالة الحدسية، علينا أن نوسّع تعريف
   «قابل للإرضاء» ليشمل النماذج العلائقية والبادئات. وبعد ذلك يكون البرهان
   مباشرًا.
 \end{explain}
@@ -37,7 +37,8 @@
   $P \subseteq (\PosInt)^* \setminus \{\emptyseq\}$، وليكن
   $\mModel{M}$ نموذجًا. تكون الدالة~$f\colon P \to W$
   \emph{تأويلًا لـ}~$P$ في~$\mModel{M}$ إذا تحقق
-  $Rf(\sigma)f(\sigma.n)$ كلما كانت~$\sigma$ و$\sigma.n$ كلتاهما في~$P$.
+  $Rf(\sigma)f(\sigma')$ كلما كانت~$\sigma$ و$\sigma'$ كلتاهما في~$P$
+  وكانت~$\sigma'$ امتدادًا لـ~$\sigma$.
 
   وبالنسبة إلى تأويل للبادئات~$P$، يمكننا أن نعرّف:
   \begin{enumerate}
@@ -48,9 +49,9 @@
   \end{enumerate}
 \end{defn}
 
-لاحظ أنه لما كانت~$R$ انعكاسية ومتعدية، وكانت~$\sigma.{*}$ تدل على
-$\sigma$ و$\sigma.n_1$ و$\sigma.n_1.n_2$، \dots، كان لدينا أيضًا
-$Rf(\sigma)f(\sigma.{*})$.
+ومن ثم، كلما انتمت~$\sigma$ و$\sigma.{*}$ إلى~$P$، كان لدينا
+$Rf(\sigma)f(\sigma.{*})$؛ كما أن حالة الامتداد الخالي تنتج أيضًا من
+انعكاسية~$R$.
 
 \begin{defn}
   لتكن~$\Gamma$ مجموعة من ال!!{formula}s ذات البادئات، ولتكن~$P(\Gamma)$
@@ -71,12 +72,13 @@ $Rf(\sigma)f(\sigma.{*})$.
 
 \begin{proof}
   بما أن~$\mSat/{M}{\lfalse}[f(\sigma)]$ دائمًا، فإن كل~$\Gamma$
-  تحتوي~$\sFmla{\True}{\lfalse}$ غير قابلة للإرضاء.
+  تحتوي~$\sFmla{\True}{\lfalse}[\sigma]$ غير قابلة للإرضاء.
 
   كذلك لا يمكن أن يوجد نموذج~$\mModel{M}$ وتأويل~$f$ لـ$P(\Gamma)$ بحيث
-  يجتمع كلا الأمرين: إذا كان~$\mSat{M}{!A}[f(\sigma)]$، فبموجب
-  \olref[sem][rel]{prop:true-monotonic}، ولأن~$Rf(\sigma)(\sigma.{*})$،
-  يكون~$\mSat{M}{!A}[f(\sigma)]$. فلا يمكن أن يجتمع
+  يجتمع~$\mSat{M}{!A}[f(\sigma)]$ و$\mSat/{M}{!A}[f(\sigma.{*})]$.
+  فإذا كان~$\mSat{M}{!A}[f(\sigma)]$، فبموجب
+  \olref[sem][rel]{prop:true-monotonic}، ولأن~$Rf(\sigma)f(\sigma.{*})$،
+  يكون~$\mSat{M}{!A}[f(\sigma.{*})]$. فلا يمكن أن يجتمع
   $\mSat{M}{!A}[f(\sigma)]$ و$\mSat/{M}{!A}[f(\sigma.{*})]$.
 \end{proof}
 
@@ -134,7 +136,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هي الصيغة الموقّعة التي �
   $\mModel{M}$ يرضي كلًا من~$\sFmla{\True}{!B}[\sigma]$
   و$\sFmla{\True}{!C}[\sigma]$ بالنسبة إلى~$f$.
 \item يُوسّع الفرع بتطبيق~$\TRule{\False}{\lor}$ على
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$: تمرين.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: تمرين.
 \item يُوسّع الفرع بتطبيق~$\TRule{\False}{\lif}$ على
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$. وينتج من ذلك
   صيغتان موقّعتان جديدتان على الفرع:
@@ -145,22 +147,28 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هي الصيغة الموقّعة التي �
   لما كانت~$\Gamma$ قابلة للإرضاء، وجد نموذج~$\mModel{M}$ وتأويل~$f$
   لـ$P(\Gamma)$ بحيث~$\mSat{M}{\Gamma}[f]$، وبوجه خاص
   $\mSat/{M}{!B \lif !C}[f(\sigma)]$. وعلينا أن نبيّن أن
-  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ قابلة للإرضاء. ولأجل ذلك نعرّف
+  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n],
+  \sFmla{\False}{!C}[\sigma.n]\}$ قابلة للإرضاء. ولأجل ذلك نعرّف
   تأويلًا لـ$P(\Gamma) \cup \{\sigma.n\}$ على النحو الآتي:
 
   بما أن~$\mSat/{M}{!B \lif !C}[f(\sigma)]$، يوجد عالم~$w \in W$
   بحيث~$Rf(\sigma)w$ و$\mSat{M}{!B}[w]$ و$\mSat/{M}{!C}[w]$.
   ولتكن~$f'$ مثل~$f$، إلا أن~$f'(\sigma.n) = w$. وبما أن
   $f'(\sigma) = f(\sigma)$ و$Rf(\sigma)w$، فإن
-  $Rf'(\sigma)f'(\sigma.n)$. ومن ثم تكون~$f'$ تأويلًا لـ
+  $Rf'(\sigma)f'(\sigma.n)$. وإذا كانت~$\sigma$ امتدادًا
+  لبادئة ما~$\sigma' \in P(\Gamma)$، فإن~$Rf(\sigma')f(\sigma)$، ومن ثم
+  يكون أيضًا~$Rf'(\sigma')f'(\sigma.n)$، لأن~$R$ متعدية. ولا توجد
+  في~$P(\Gamma)$ بادئة هي امتداد لـ~$\sigma.n$: فلما كانت لجميع
+  الافتراضات البادئة نفسها، لا يمكن إدخال بادئة~$\sigma.n.k$ إلا على فرع
+  ترد فيه~$\sigma.n$ من قبل، لكن~$\sigma.n$ جديدة. ومن ثم تكون~$f'$ تأويلًا لـ
   $P(\Gamma) \cup \{\sigma.n\}$. ومن الواضح أن
   $\mSat{M}{!B}[f'(\sigma.n)]$ و$\mSat/{M}{!C}[f'(\sigma.n)]$.
   ولأن~$f(\sigma') = f'(\sigma')$ لكل البادئات
   $\sigma' \in P(\Gamma)$، يكون~$\mSat{M}{\Gamma}[f']$. لذلك يرضي
   $\mModel{M}, f'$ المجموعة
-  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$.
+  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n], \sFmla{\False}{!C}[\sigma.n]\}$.
 \end{enumerate}
-والآن لننظر في الاستدلالات الممكنة ذات المقدمتين.
+والآن لننظر في الاستدلالات الممكنة التي تقسم فرعًا إلى فرعين.
 \begin{enumerate}
 \item يُوسّع الفرع بتطبيق~$\TRule{\False}{\land}$ على
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$، فينتج من ذلك
@@ -200,7 +208,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هي الصيغة الموقّعة التي �
   بالنسبة إلى~$f$.
   لكن وفق \olref{thm:tableau-soundness} تكون
   $\Delta$ غير قابلة للإرضاء لأنها تملك جدولًا دلاليًا مغلقًا، وهذا تناقض.
-  ومن ثم يلزم بالفعل أن~$\Gamma \Proves !A$.
+  ومن ثم يلزم بالفعل أن~$\Gamma \Entails !A$.
 \end{proof}
 
 \begin{cor}

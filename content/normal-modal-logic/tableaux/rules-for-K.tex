@@ -15,8 +15,10 @@
 القاعدة المطبقة على !!{formula} موقّعة~$\sFmla{S}{!A}[\sigma]$
 !!{formula}s جديدة تحمل هي أيضًا البادئة~$\sigma$. وهذا واضح حدسيًا:
 فمثلًا، إذا كانت~$!A \land !B$ صادقة عند العالم الذي تسميه~$\sigma$،
-كانت~$!A$ و$!B$ صادقتين عند~$\sigma$ (وليس عند أي عالم آخر). ونجمع القواعد
-القضوية في~\olref{tab:prop-rules}.
+كانت~$!A$ و$!B$ صادقتين عند~$\sigma$ (ولا تقول القاعدة شيئًا عن العوالم
+الأخرى). ونجمع القواعد
+القضوية في~\olref{tab:prop-rules}.\iftag{prvIff}{ (ونعدّ~$!A \liff !B$
+اختصارًا لـ~$(!A \lif !B) \land (!B \lif !A)$.)}{}
 
 \begin{table}
   \[\def\arraystretch{3}\begin{array}{|c|c|}
@@ -85,7 +87,9 @@
 \[
 \sFmla{\True}{!A}[\sigma] \quad\text{و}\quad \sFmla{\False}{!A}[\sigma]
 \]
-لبادئة ما~$\sigma$ و!!{formula}~$!A$.
+لبادئة ما~$\sigma$ و!!{formula}~$!A$\iftag{prvFalse}{، أو إذا
+احتوى~$\sFmla{\True}{\lfalse}[\sigma]$}{}\iftag{prvTrue}{، أو إذا
+احتوى~$\sFmla{\False}{\ltrue}[\sigma]$}{}.
 
 وقواعد وضع الافتراضات هي أيضًا قواعد الجداول الدلالية المعتادة نفسها، عدا
 أننا نستعمل البادئة~$1$ دائمًا مع الافتراضات. (ولا يهم أي بادئة نستعمل ما
@@ -194,7 +198,7 @@ $\False$.
             [\pFmla{\False}{\lnot\formula{A}}{1.1},
               just = {\TRule{\False}{\Diamond}[4]}
               [\pFmla{\True}{\formula{A}}{1.1},
-                  just ={\TRule{\True}{\lnot}[5]}, close]
+                  just ={\TRule{\False}{\lnot}[5]}, close]
             ]
           ]
         ]
@@ -222,7 +226,7 @@ $\False$.
   \begin{oltableau}
     [\pFmla{\True}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
       [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss
-        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[2]}
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\False}{\Box}[2]}
           [\pFmla{\False}{\Box\lnot\formula{A}}{1},
             just ={\TRule{\True}{\lnot}[1]}
             [\pFmla{\False}{\lnot\formula{A}}{1.1},

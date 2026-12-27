@@ -21,10 +21,12 @@
 $\Obj p_i$ الواردة في~$!A$.
 
 \begin{defn}
-  تُعرّف \emph{الترجمة القياسية}~$\ST_x(!A)$ استقرائيًا كما يأتي:
+  تُعرّف \emph{الترجمة القياسية}~$\ST_x(!A)$ استقرائيًا كما يأتي. وفي
+  البنود الجهوية، اختر~$y$ جديدًا، مع إعادة تسمية المتغيرات المقيدة عند
+  الحاجة:
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$.}}{}
-  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_x(\indfrm) = \ltrue$.}}{}
   \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$.}
   \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$.}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
@@ -84,8 +86,9 @@ $V(\Obj p_i)$. وليس من المستغرب أن يتفق تحقق~$!A$ في �
 \end{prop}
 
 \begin{proof}
-  يكون~$\Sat{F'}{!A'}$ إذا وفقط إذا كان، لكل !!{structure}
-  $\mModel{M'}$ بحيث~$\Assign{P_i}{M'} \subseteq W$ لكل
+  يكون~$\Sat{F'}{!A'}$ إذا وفقط إذا كان، لكل توسيع~$\Struct{M'}$
+  لـ~$\Struct{F'}$ فيه~$\Domain{M'}=W$ و$\Assign{Q}{M'}=R$،
+  بحيث~$\Assign{P_i}{M'} \subseteq W$ لكل
   $i = 1$، و\dots، و$n$، ولكل~$s$ يحقق~$s(x) \in W$، لدينا
   $\Sat{M'}{\ST_x(!A)}[s]$. وبحسب~\olref{prop:st}، يتحقق ذلك إذا
   وفقط إذا كان، لجميع النماذج~$\mModel{M}$ المبنية على~$\mModel{F}$
@@ -96,7 +99,7 @@ $V(\Obj p_i)$. وليس من المستغرب أن يتفق تحقق~$!A$ في �
 \begin{defn}
   تكون فئة الأطر~$\mClass{F}$ \emph{قابلة للتعريف من الرتبة
   الثانية} إذا وُجدت !!a{sentence}~$!A$ في لغة الرتبة الثانية ذات
-  !!{predicate} ثنائي واحد~$P$ وذات مكممات لا تقع إلا على متغيرات
+  !!{predicate} ثنائي واحد~$P$ وذات مكممات من الرتبة الثانية لا تقع إلا على متغيرات
   مجموعات أحادية، بحيث~$\mModel{F} = \tuple{W, R} \in \mClass{F}$
   إذا وفقط إذا كان~$\Sat{M}{!A}$ في ال!!{structure}~$\Struct{M}$ ذات
   $\Domain{M} = W$ و$\Assign{P}{M} = R$.
@@ -125,9 +128,10 @@ $V(\Obj p_i)$. وليس من المستغرب أن يتفق تحقق~$!A$ في �
 !!a{structure}~$\Struct{M}$. ولما كان~$x$ و$X$ مكممين كليًا، وجب أن
 يصدق الباقي لأي~$x \in W$ ومجموعة~$X \subseteq W$، ومنها مثلًا
 المجموعة~$\Setabs{z}{Rxz}$ حيث~$R = \Assign{Q}{M}$. ومن ثم، لأي~$s$
-يحقق~$s(x) \in W$ و$s(X) = \Setabs{z}{Rxz}$، يكون
+يحقق~$s(x) \in W$ و$s(X) =
+\Setabs{z}{R s(x) z}$، يكون
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
-    \Atom{X}{y})] \lif \Atom{X}{x}}$. لكن طريقة اختيارنا لـ$s(X)$
+    \Atom{X}{y})] \lif \Atom{X}{x}}[s]$. لكن طريقة اختيارنا لـ$s(X)$
 تعني أن~$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
     \Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[s]$، وهذا يكافئ
 $\Atom{Q}{x,x}$ لأن المقدَّم صالح. ولما كان~$s(x)$ اعتباطيًا، كان

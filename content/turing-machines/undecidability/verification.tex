@@ -45,7 +45,7 @@ $!E(M,w)$ صادقة في كل !!{structure} تصدق فيها $!T(M,w)$. ولذ
 !!a{structure}~$\Struct{M}$ تصدق فيها $!T(M,w)$: سيكون مجالها
 $\Nat$، وتحدد تهيئات~$M$ أثناء تشغيلها عند المدخل~$w$ تأويل جميع
 $\Obj Q_q$ و$\Obj S_\sigma$. فمثلًا يكون
-$\Sat{M}{\Obj Q_q(\num{m},\num{n})}$ إذا وفقط إذا كانت $T$، حين
+$\Sat{M}{\Obj Q_q(\num{m},\num{n})}$ إذا وفقط إذا كانت $M$، حين
 تشغل عند المدخل~$w$ مدة $n$ خطوة، في الحالة~$q$ وتمسح الخانة~$m$.
 ولما كان $!T(M,w)\Entails !E(M,w)$ بحسب الفرض، وكان
 $\Sat{M}{!T(M,w)}$ بحسب البناء، كان $\Sat{M}{!E(M,w)}$. لكن
@@ -62,9 +62,9 @@ $M$، حين تشغل عند المدخل~$w$، في تهيئة توقف بعد~
 \]
 حيث $q$ حالة $M$ عند الزمن~$n$، وتمسح $M$ الخانة~$m$ عند الزمن~$n$،
 وتحتوي الخانة~$i$ الرمز~$\sigma_i$ عند الزمن~$n$ لكل
-$0\le i\le k$، و$k$ إما رقم الخانة غير الفارغة الواقعة في أقصى يمين
-الشريط عند الزمن~$0$، وإما رقم الخانة الواقعة في أقصى اليمين التي
-زارها رأس الشريط بعد $n$ خطوة، أيهما أكبر.
+$0\le i\le k$، و$k$ هو الأكبر بين طول كلمة المدخل الكاملة~$w$ ورقم
+الخانة الواقعة في أقصى اليمين من بين الخانات التي زارها رأس الشريط حتى
+الزمن~$n$ (بما فيها موضعه الابتدائي~$1$).
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -88,10 +88,10 @@ $!E(M,w)$:
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
       X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
 \]
-لأن $\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m},
-\num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
-\num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$، إذ
-$\tuple{q',\sigma'} \in X$.
+لأن $\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m},
+\num{n}) \Entails \bigvee_{\tuple{q', \sigma'} \in X} (\Obj Q_{q'}(\num{m},
+\num{n}) \land \Obj S_{\sigma'}(\num{m}, \num{n}))$، إذ
+$\tuple{q,\sigma} \in X$.
 \end{proof}
 
 \begin{explain}
@@ -102,20 +102,26 @@ $!C(M,w,n)\Entails !E(M,w)$. وسنبين الآن أنه لكل زمن~$n$،
 
 \begin{lem}
 \ollabel{lem:config}
-لكل $n$، إذا لم تكن $M$ قد توقفت بعد $n$ خطوة، فإن
+لكل $n$، إذا لم تكن $M$ قد توقفت قبل الخطوة رقم~$n$، فإن
 $!T(M,w)\Entails !C(M,w,n)$.
 \end{lem}
 
 \begin{proof}
-أساس الاستقراء: إذا كان $n=0$، كانت معطوفات $!C(M,w,0)$ معطوفات
-أيضًا في $!T(M,w)$، ولذلك تستلزمها.
+أساس الاستقراء: إذا كان $n=0$ ولم تكن $w$ خالية، كانت معطوفات $!C(M,w,0)$ معطوفات
+أيضًا في $!T(M,w)$، ولذلك تستلزمها. وإذا كانت $w$ خالية، فإن
+$!C(M, w, 0)$ تحتوي $\Obj S_\TMblank(\num{1}, \num{0})$ و
+$\lforall[x][(\num{1} < x \lif \Obj S_\TMblank(x, \num{0}))]$، في حين
+تحتوي $!T(M, w)$ ال!!{sentence}
+$\lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{0}))]$. وهذه
+الأخيرة تستلزم السابقتين، إذ لدينا بحسب بديهيات~$<$ أن
+$\num{0} < \num{1}$، وأن $\num{0} < x$ كلما كان $\num{1} < x$.
 
 فرض الاستقراء: إذا لم تكن $M$ قد توقفت قبل الخطوة رقم $n$، فإن
 $!T(M,w)\Entails !C(M,w,n)$. وعلينا أن نبين أنه (ما لم تكن
 $!C(M,w,n)$ تصف تهيئة توقف) يكون
 $!T(M,w)\Entails !C(M,w,n+1)$.
 
-افترض أن $n>0$ وأن $M$، بعد $n$ خطوة من بدئها عند $w$، في الحالة~$q$ وتمسح
+افترض أن $M$، بعد $n$ خطوة من بدئها عند $w$، في الحالة~$q$ وتمسح
 الخانة~$m$. ولما كانت $M$ لا تتوقف بعد~$n$ خطوة، فلا بد أن يشتمل
 برنامج~$M$ على تعليمة من إحدى الصور الثلاث الآتية:
 
@@ -196,22 +202,22 @@ $\lforall[x][(\num{k}'<x\lif\Obj S_\TMblank(x,\num{n}'))]$. (ونترك
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
     S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x, y') \land \Obj
-  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\
-& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
+& \lforall[y][((\Obj Q_q(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
-& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
   \land !A(\num{0}, y)))
 \intertext{معطوفة في $!T(M,w)$. فإذا كان $m>0$، فليكن $l=m-1$
   (أي $m=l+1$). ويستلزم المعطوف الأول من ال!!{sentence} السابقة ما يأتي:}
 & (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
 \lif {} \\
 & \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
-\num{n}') \land !A(\num{l}, \num{n}))
+\num{n}') \land !A(\num{l}', \num{n}))
 \intertext{وإلا فليكن $l=m=0$، وانظر إلى ال!!{sentence} الآتية التي
   يستلزمها المعطوف الثاني:}
-& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
-& \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
-!A(\num{0}, \num{n}))) 
+& ((\Obj Q_q(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+!A(\num{0}, \num{n})))
 \intertext{وتستلزم كل من العبارتين}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
@@ -237,7 +243,8 @@ $!T(M,w)\Entails !C(M,w,n)$.
 
 \begin{prob}
 أعط !!a{derivation}ًا لـ$\Obj S_{\sigma_i}(\num{i},\num{n}')$ من
-$\Obj S_{\sigma_i}(\num{i},\num{n})$ و$!A(m,n)$ (بافتراض
+$\Obj S_{\sigma_i}(\num{i},\num{n})$ و$!A(\num{m}, \num{n})$، مع
+بديهيات~$<$ الواردة في~$!T(M, w)$ (بافتراض
 $i\neq m$؛ أي إما $i<m$ وإما $m<i$).
 \end{prob}
 

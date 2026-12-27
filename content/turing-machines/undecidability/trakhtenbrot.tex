@@ -31,7 +31,7 @@
   الآلة~$M$ حين تبدأ عند المدخل~$w$. وكان مجال ذلك النموذج~$\Nat$، أي
   غير منته. لكن إذا كانت $M$ تتوقف بالفعل عند المدخل~$w$، أمكننا بناء
   نموذج منته~$\Struct M'$ بالطريقة نفسها. افترض أن $M$ تبدأ عند
-  المدخل~$w$ وتتوقف بعد~$k$ خطوات. خذ المجموعة $\{0,\dots,n\}$ مجالًا~$\Domain{M'}$، حيث $n$ هو الأكبر بين~$k$ وطول~$w$، واجعل
+  المدخل~$w$ وتتوقف بعد~$k$ خطوات. خذ المجموعة $\{0,\dots,n\}$ مجالًا~$\Domain{M'}$، حيث $n$ هو حاصل إضافة~$1$ إلى الأكبر بين~$k$ وطول~$w$، واجعل
   \[
     \Assign{\prime}{M'}(x) =
     \begin{cases}
@@ -62,9 +62,10 @@
 
   \begin{prob}
     لتكن $M$ آلة تورنغ ذات الحالة الوحيدة $q_0$ والتعليمة الوحيدة
-    $\delta(q_0,\TMblank)=\tuple{q,\TMblank,\TMstay}$. ولْيكن
+    $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$. ولْيكن
     $\Domain{M''}=\{0,1,2\}$، و
-    $\Assign{\prime}{M''}(0)=\Assign{\prime}{M'}(1)=1$، و
+    $\Assign{\prime}{M''}(0) =
+    \Assign{\prime}{M''}(1) = 1$، و
     $\Assign{\prime}{M''}(2)=2$، و
     $\Assign{<}{M''}=\{\tuple{0,1},\tuple{1,1},\tuple{2,2}\}$.
     عرّف $\Assign{\Obj Q_{q_0}}{M''}$، و$\Assign{\Obj
@@ -108,7 +109,7 @@ $w=\sigma_{i_1}\dots\sigma_{i_k}$:
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x, y))) \land {}\\
+!A(x', y) \land !B(y'))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
@@ -171,14 +172,14 @@ $w=\sigma_{i_1}\dots\sigma_{i_k}$:
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{إذا وفقط إذا كان $x < y$ أو $x = y = n$،}
   \end{align*}
-  حيث $n=\max(k,\len{w})$، و$k$ أصغر عدد بحيث تتوقف $M$ بعد~$k$
+  حيث $n = \max(k,\len{w}) + 1$، و$k$ أصغر عدد بحيث تتوقف $M$ بعد~$k$
   خطوات حين تبدأ عند المدخل~$w$. ونترك تمرينًا التحقق من أن
   $\Sat{M'}{!T'(M,w)\land !E(M,w)}$.
 \end{proof}
 
 \begin{prob}
   أكمل برهان \olref[tur][und][tra]{lem:halts-sat} بإثبات أن
-  $\Sat{M'}{!T(M,w) \land E(M,w)}$.
+  $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -189,14 +190,15 @@ $w=\sigma_{i_1}\dots\sigma_{i_k}$:
 \begin{proof}
   نبرهن عكس النقيض. افترض أن $M$ لا تتوقف حين تبدأ عند~$w$. فإذا
   لم يكن لـ$!T'(M,w)\land !E(M,w)$ أي نموذج أصلًا، تم المطلوب. فافترض
-  أن $\Struct{M}$ نموذج لـ~$!T(M,w)\land !E(M,w)$. وعلينا أن نبين
+  أن $\Struct{M}$ نموذج لـ~$!T'(M,w) \land !E(M, w)$. وعلينا أن نبين
   أنه لا يمكن أن يكون منتهيًا.
 
   يمكننا أن نثبت، كما في \olref[ver]{lem:config}، أنه إذا لم تتوقف
   $M$، حين تبدأ عند المدخل~$w$، بعد~$n$ خطوات، فإن
-  $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$. ولما كانت $M$ لا
+  $!T'(M,w) \Entails !C(M, w, n)$، وكذلك
+  $!T'(M,w) \Entails !B(\num{n})$ إذا كان $n > 0$. ولما كانت $M$ لا
   تتوقف حين تبدأ عند~$w$، كان
-  $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$ لكل~$n\in\Nat$.
+  $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$ لكل~$n > 0$.
   ولاحظ أن \olref[rep]{prop:mlessk} يفيد بأن
   $!T'(M,w)\Entails\num{k}<\num{n}$ لكل~$k<n$. وكذلك
   $!B(\num{n})\Entails\num{k}<\num{n}\lif
@@ -210,7 +212,7 @@ $w=\sigma_{i_1}\dots\sigma_{i_k}$:
 
 \begin{prob}
   أكمل برهان \olref[tur][und][tra]{lem:sat-halts} بإثبات أنه إذا لم
-  تتوقف~$M$، حين تبدأ عند المدخل~$w$، بعد~$n$ خطوات، فإن
+  تتوقف~$M$، حين تبدأ عند المدخل~$w$، بعد~$n$ خطوات، وكان $n > 0$، فإن
   $!T'(M,w)\Entails !B(\num{n})$.
 \end{prob}
 

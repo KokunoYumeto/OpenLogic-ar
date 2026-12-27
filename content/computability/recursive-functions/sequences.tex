@@ -138,7 +138,10 @@ $(s)_0$، …،~$(s)_{k-1}$.
 يتجاوز أي منها~$p_{k-1}$، ولا يتجاوز أس أي منها $x+1$ في التحليل
 الأولي لـ~$s$. وبعبارة أخرى، إذا عرّفنا
 \[
-\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
+\fn{sequenceBound}(x,k) = \begin{cases}
+1 & \text{إذا كان $k=0$،}\\
+p_{k-1}^{k \cdot (x+1)} & \text{إذا كان $k>0$،}
+\end{cases}
 \]
 كان الرمز العددي للمتتالية~$s$ الموصوفة أعلاه على الأكثر~$\fn{sequenceBound}(x,k)$.
 
@@ -150,8 +153,9 @@ $(s)_0$، …،~$(s)_{k-1}$.
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
+    & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {} \\
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
 
 \begin{prob}
@@ -172,7 +176,8 @@ $(s)_0$، …،~$(s)_{k-1}$.
 \begin{prop}
   \ollabel{prop:subseq}
   الدالة $\fn{subseq}(s,i,n)$ التي تعيد المتتالية الجزئية من $s$ ذات
-  الطول~$n$، ابتداء من العنصر ذي الرتبة $i$، عودية بدائية.
+  الطول~$n$، ابتداء من العنصر ذي الرتبة $i$، أو تعيد $0$ إن لم توجد
+  متتالية كهذه، عودية بدائية.
 \end{prop}
 
 \begin{proof}

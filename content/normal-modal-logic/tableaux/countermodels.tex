@@ -22,7 +22,7 @@
   $\sFmla{S}{!A}[\sigma]$. ولا تنتج البادئات الجديدة إلا من
   \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     و}\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}
-  \iftag{notprvBox,notprvDiamond}{، ولا يلزم تطبيقها}{، ولا يلزم تطبيقهما}
+  \iftag{notprvBox,notprvDiamond}{، ولا يلزم تطبيقها}{، ولا يلزم تطبيق كل منهما}
   إلا مرةً واحدةً أيضًا (وتنتج من كل تطبيق
   بادئةٌ جديدةٌ واحدةٌ).
   وقد يلزم تطبيق
@@ -37,7 +37,7 @@
   الأصلية من ال!!{formula}s ذات البادئات. ولذلك، ليس الأمر مجرد أنه إذا
   كان $\Gamma \Entails !A$، وُجد !!{tableau} مغلق وكان
   $\Gamma \Proves !A$؛ بل إننا، إذا بحثنا عن الجدول الدلالي المغلق
-  بالطريقة المناسبة وانتهينا إلى !!{tableau} «كامل»، فلن نعلم فقط أن
+  بالطريقة المناسبة حين تكون $\Gamma$ منتهية وحصلنا على فرع مفتوح كامل، فلن نعلم فقط أن
   $\Gamma \Entails/ !A$، بل سنتمكن فعلًا من بناء نموذج مضاد.
 \end{explain}
 
@@ -49,16 +49,16 @@
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Box(p \lor q)}{1},
-        just = {\TRule{\False}{\lif}[1]}, 
+        just = {\TRule{\False}{\lif}[1]},
         [\pFmla{\False}{\Box p \lor \Box q}{1},
           just = {\TRule{\False}{\lif}[1]}, checked
           [\pFmla{\False}{\Box p}{1},
             just = {\TRule{\False}{\lor}[3]}, checked
             [\pFmla{\False}{\Box q}{1},
               just = {\TRule{\False}{\lor}[3]}, checked
-              [\pFmla{\False}{p}{1.1}, 
+              [\pFmla{\False}{p}{1.1},
                 just = {\TRule{\False}{\Box}[4]}, checked
-                [\pFmla{\False}{q}{1.2}, 
+                [\pFmla{\False}{q}{1.2},
                   just = {\TRule{\False}{\Box}[5]}, checked
                 ]
               ]
@@ -71,26 +71,26 @@
   لم يكتمل الجدول الدلالي بعدُ بالطبع. وفي الخطوة التالية ننظر في السطر
   الوحيد الذي لا يحمل علامة صح: ال!!{formula} ذات البادئة
   $\sFmla{\True}{\Box(p \lor q)}[1]$ في السطر~$2$. ويقتضي بناء
-  الجدول الدلالي المغلق تطبيق قاعدة $\TRule{\True}{\Box}$ على كل بادئة
+  الجدول الدلالي الكامل تطبيق قاعدة $\TRule{\True}{\Box}$ على كل بادئة
   مستعملة على الفرع، أي على كل من $1.1$ و$1.2$:
   \begin{oltableau}
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Box(p \lor q)}{1},
-        just = {\TRule{\False}{\lif}[1]}, 
+        just = {\TRule{\False}{\lif}[1]},
         [\pFmla{\False}{\Box p \lor \Box q}{1},
           just = {\TRule{\False}{\lif}[1]}, checked
           [\pFmla{\False}{\Box p}{1},
             just = {\TRule{\False}{\lor}[3]}, checked
             [\pFmla{\False}{\Box q}{1},
               just = {\TRule{\False}{\lor}[3]}, checked
-              [\pFmla{\False}{p}{1.1}, 
+              [\pFmla{\False}{p}{1.1},
                 just = {\TRule{\False}{\Box}[4]}, checked
-                [\pFmla{\False}{q}{1.2}, 
+                [\pFmla{\False}{q}{1.2},
                   just = {\TRule{\False}{\Box}[5]}, checked
-                  [\pFmla{\True}{p \lor q}{1.1}, 
+                  [\pFmla{\True}{p \lor q}{1.1},
                     just = {\TRule{\True}{\Box}[2]}
-                    [\pFmla{\True}{p \lor q}{1.2}, 
+                    [\pFmla{\True}{p \lor q}{1.2},
                       just = {\TRule{\True}{\Box}[2]}
                     ]
                   ]
@@ -116,13 +116,13 @@
             just = {\TRule{\False}{\lor}[3]}, checked
             [\pFmla{\False}{\Box q}{1},
               just = {\TRule{\False}{\lor}[3]}, checked
-              [\pFmla{\False}{p}{1.1}, 
+              [\pFmla{\False}{p}{1.1},
                 just = {\TRule{\False}{\Box}[4]}, checked
-                [\pFmla{\False}{q}{1.2}, 
+                [\pFmla{\False}{q}{1.2},
                   just = {\TRule{\False}{\Box}[5]}, checked
-                  [\pFmla{\True}{p \lor q}{1.1}, 
+                  [\pFmla{\True}{p \lor q}{1.1},
                     just = {\TRule{\True}{\Box}[2]}, checked
-                    [\pFmla{\True}{p \lor q}{1.2}, 
+                    [\pFmla{\True}{p \lor q}{1.2},
                       just = {\TRule{\True}{\Box}[2]}, checked
                       [\pFmla{\True}{p}{1.1},
                         just = {\TRule{\True}{\lor}[8]}, checked, close
@@ -156,9 +156,9 @@
   \begin{figure}
   \begin{center}
     \begin{tikzpicture}[modal]
-      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$};
       \node[world] (w2) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
-        above left=of w1]{$1.1$}; 
+        above left=of w1]{$1.1$};
       \node[world] (w3) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
         above right=of w1] {$1.2$};
       \draw[->] (w1) to (w2);
@@ -168,7 +168,7 @@
   \caption{نموذج مضاد لـ$\Box(p \lor q) \lif (\Box p \lor \Box q)$.}
   \ollabel{fig:counter-Box}
 \end{figure}
-\end{ex}          
+\end{ex}
 }
 {
 \begin{ex}
@@ -185,9 +185,9 @@
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
               just = {\TRule{\True}{\land}[2]}, checked
-              [\pFmla{\True}{p}{1.1}, 
+              [\pFmla{\True}{p}{1.1},
                 just = {\TRule{\True}{\Diamond}[4]}, checked
-                [\pFmla{\True}{q}{1.2}, 
+                [\pFmla{\True}{q}{1.2},
                   just = {\TRule{\True}{\Diamond}[5]}, checked
                 ]
               ]
@@ -199,11 +199,11 @@
   \end{oltableau}
   لم يكتمل الجدول الدلالي بعدُ بالطبع. وفي الخطوة التالية ننظر في السطر
   الوحيد الذي لا يحمل علامة صح: ال!!{formula} ذات البادئة
-  $\sFmla{\True}{\Diamond(p \land q)}[1]$ في السطر~$3$. ويقتضي بناء
-  الجدول الدلالي المغلق تطبيق قاعدة $\TRule{\True}{\Diamond}$ على كل
+  $\sFmla{\False}{\Diamond(p \land q)}[1]$ في السطر~$3$. ويقتضي بناء
+  الجدول الدلالي الكامل تطبيق قاعدة $\TRule{\False}{\Diamond}$ على كل
   بادئة مستعملة على الفرع، أي على كل من $1.1$ و$1.2$:
   \begin{oltableau}
-    [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
         just = {\TRule{\False}{\lif}[1]}, checked
@@ -213,13 +213,13 @@
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
               just = {\TRule{\True}{\land}[2]}, checked
-              [\pFmla{\True}{p}{1.1}, 
+              [\pFmla{\True}{p}{1.1},
                 just = {\TRule{\True}{\Diamond}[4]}, checked
-                [\pFmla{\True}{q}{1.2}, 
+                [\pFmla{\True}{q}{1.2},
                   just = {\TRule{\True}{\Diamond}[5]}, checked
-                  [\pFmla{\False}{p \land q}{1.1}, 
+                  [\pFmla{\False}{p \land q}{1.1},
                     just = {\TRule{\False}{\Diamond}[3]}
-                    [\pFmla{\False}{p \land q}{1.2}, 
+                    [\pFmla{\False}{p \land q}{1.2},
                       just = {\TRule{\False}{\Diamond}[3]}
                     ]
                   ]
@@ -245,13 +245,13 @@
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
               just = {\TRule{\True}{\land}[2]}, checked
-              [\pFmla{\True}{p}{1.1}, 
+              [\pFmla{\True}{p}{1.1},
                 just = {\TRule{\True}{\Diamond}[4]}, checked
-                [\pFmla{\True}{q}{1.2}, 
+                [\pFmla{\True}{q}{1.2},
                   just = {\TRule{\True}{\Diamond}[5]}, checked
-                  [\pFmla{\False}{p \land q}{1.1}, 
+                  [\pFmla{\False}{p \land q}{1.1},
                     just = {\TRule{\False}{\Diamond}[3]}, checked
-                    [\pFmla{\False}{p \land q}{1.2}, 
+                    [\pFmla{\False}{p \land q}{1.2},
                       just = {\TRule{\False}{\Diamond}[3]}, checked
                       [\pFmla{\False}{p}{1.1},
                         just = {\TRule{\False}{\land}[8]}, checked, close
@@ -279,15 +279,15 @@
   $R = \{\tuple{1, 1.1}, \tuple{1, 1.2}\}$، وإسناده $V(p) =
   \{1.1\}$ (لأن السطر~6 يحتوي $\sFmla{\True}{p}[1.1]$) و
   $V(q) = \{1.2\}$ (لأن السطر~7 يحتوي
-  $\sFmla{\True}{q}[1.1]$). ويُرسم النموذج في
+  $\sFmla{\True}{q}[1.2]$). ويُرسم النموذج في
   \olref{fig:counter-Diamond}، ويمكنك التحقق من أنه نموذج مضاد لـ
   $(\Diamond p \land \Diamond q) \lif \Diamond (p \land q)$.
   \begin{figure}
   \begin{center}
     \begin{tikzpicture}[modal]
-      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$};
       \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
-        above left=of w1]{$1.1$}; 
+        above left=of w1]{$1.1$};
       \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
         above right=of w1] {$1.2$};
       \draw[->] (w1) to (w2);
@@ -298,7 +298,7 @@
     \Diamond (p \land q)$.}
   \ollabel{fig:counter-Diamond}
 \end{figure}
-\end{ex}          
+\end{ex}
 }
 
 \end{document}

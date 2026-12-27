@@ -68,14 +68,20 @@
 
 \begin{prop}
   إذا احتوت $\Gamma$ كلًا من $\sFmla{\True}{!A}[\sigma]$ و
-  $\sFmla{\False}{!A}[\sigma]$، لبعض !!{formula}~$!A$ وبادئة~$\sigma$،
+  $\sFmla{\False}{!A}[\sigma]$، لبعض !!{formula}~$!A$ وبادئة~$\sigma$\iftag{prvFalse}{، أو
+  احتوت~$\sFmla{\True}{\lfalse}[\sigma]$}{}\iftag{prvTrue}{، أو
+  احتوت~$\sFmla{\False}{\ltrue}[\sigma]$}{}،
   فإن $\Gamma$ غير قابلة للإرضاء.
 \end{prop}
 
 \begin{proof}
   لا يمكن أن يوجد نموذج~$\mModel{M}$ وتأويل~$f$ لـ$P(\Gamma)$ بحيث
   يتحقق كل من $\mSat{M}{!A}[f(\sigma)]$ و
-  $\mSat/{M}{!A}[f(\sigma)]$.
+  $\mSat/{M}{!A}[f(\sigma)]$.\iftag{prvFalse}{ ولدينا دائمًا
+  $\mSat/{M}{\lfalse}[f(\sigma)]$، ولذلك لا يمكن أن يرضي $\mModel{M}$
+  الصيغة $\sFmla{\True}{\lfalse}[\sigma]$ أيضًا.}{}\iftag{prvTrue}{ ولدينا
+  دائمًا $\mSat{M}{\ltrue}[f(\sigma)]$، ولذلك لا يمكن أن يرضي $\mModel{M}$
+  الصيغة $\sFmla{\False}{\ltrue}[\sigma]$ أيضًا.}{}
 \end{proof}
 
 \begin{thm}[السلامة]
@@ -111,8 +117,7 @@
   نبيّن أن الفرع الموسع، أي مجموعة~$\Gamma$ مضمومةً إليها نتائج القاعدة، يظل
 قابلًا للإرضاء. وإذا نتج منها انشطار الفرع، فعلينا أن نبيّن أن أحد
 الفرعين الناتجين على الأقل قابل للإرضاء.
-\tagfalse{prvDiamond}
-ننظر أولًا في الاستدلالات الممكنة ذات المقدمة الواحدة.
+ننظر أولًا في القواعد غير المفرِّعة.
 \begin{enumerate}
 \item يُوسَّع الفرع بتطبيق $\TRule{\True}{\lnot}$ على
   $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. عندئذ يحتوي الفرع
@@ -133,7 +138,7 @@
   $\sFmla{\True}{!B}[\sigma]$ و$\sFmla{\True}{!C}[\sigma]$ بالنسبة
   إلى~$f$.
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\lor}$ على
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$: تمرين.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: تمرين.
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\lif}$ على
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$: وتنتج من ذلك
   صيغتان موقّعتان جديدتان على الفرع: $\sFmla{\True}{!B}[\sigma]$ و
@@ -160,7 +165,7 @@
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\Box}$ على
   $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$:
   \iftag{probBox}{تمرين.}{وينتج من ذلك !!{signed
-      formula}~$\sFmla{\False}{!A}[\sigma.n]$ جديدة، حيث $\sigma.n$
+      formula}~$\sFmla{\False}{!B}[\sigma.n]$ جديدة، حيث $\sigma.n$
     بادئة جديدة على الفرع، أي $\sigma.n \notin P(\Gamma)$.
     ولأن $\Gamma$ قابلة للإرضاء، يوجد نموذج~$\mModel{M}$ وتأويل~$f$
     لـ$P(\Gamma)$ بحيث $\mSat{M}{\Gamma}[f]$، وبوجه خاص
@@ -183,7 +188,7 @@
 \item يُوسَّع الفرع بتطبيق $\TRule{\True}{\Diamond}$ على
   $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$:
   \iftag{probDiamond}{تمرين.}{وينتج من ذلك !!{signed
-      formula}~$\sFmla{\True}{!A}[\sigma.n]$ جديدة، حيث $\sigma.n$
+      formula}~$\sFmla{\True}{!B}[\sigma.n]$ جديدة، حيث $\sigma.n$
     بادئة جديدة على الفرع، أي $\sigma.n \notin P(\Gamma)$.
     ولأن $\Gamma$ قابلة للإرضاء، يوجد نموذج~$\mModel{M}$ وتأويل~$f$
     لـ$P(\Gamma)$ بحيث $\mSat{M}{\Gamma}[f]$، وبوجه خاص
@@ -212,7 +217,7 @@
     أي إن $\mModel{M}, f$ يرضيان $\sFmla{\False}{!B}[\sigma.n]$.}
   }{}
 \end{enumerate}
-والآن ننظر في الاستدلالات الممكنة ذات المقدمتين.
+والآن ننظر في القواعد المفرِّعة.
 \begin{enumerate}
 \item يُوسَّع الفرع بتطبيق $\TRule{\False}{\land}$ على
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$، فينتج فرعان:
@@ -251,7 +256,7 @@
   لـ~$P(\Delta)$ في~$\mModel{M}$، ويرضي $\mModel{M}$ المجموعة~$\Delta$
   بالنسبة إلى~$f$. لكن بحسب \olref{thm:tableau-soundness}، تكون
   $\Delta$ غير قابلة للإرضاء لأن لها !!{tableau} مغلقًا، وهذا تناقض.
-  فلا بد إذن أن يكون $\Gamma \Proves !A$.
+  فلا بد إذن أن يكون $\Gamma \Entails !A$.
 \end{proof}
 
 \begin{cor}
