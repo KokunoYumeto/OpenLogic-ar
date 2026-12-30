@@ -16,7 +16,7 @@
 
 ### [*المجموعات، المنطق، الحساب (Sets, Logic, Computation)*](textbooks/sets-logic-computation/)
 
-[![](textbooks/sets-logic-computation/slc.png)](textbooks/sets-logic-computation/)«المجموعات، المنطق، الحساب» هو الترجمة العربية لكتاب
+[<img src="textbooks/sets-logic-computation/slc.png" alt="" align="left" style="float: left">](textbooks/sets-logic-computation/)«المجموعات، المنطق، الحساب» هو الترجمة العربية لكتاب
 _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_، الكتاب
 الدراسي التمهيدي في المنطق الفوقي من تأليف ريتشارد زاك. يتناول الكتاب
 نظرية المجموعات الساذجة، ومنطق الرتبة الأولى، وحساب المتتابعات والاستنتاج
@@ -33,7 +33,7 @@ _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_، الكتاب
 
 ### [*عدم الاكتمال وقابلية الحساب (Incompleteness and Computability)*](textbooks/incompleteness-computability/)
 
-[![](textbooks/incompleteness-computability/ic.png)](textbooks/incompleteness-computability/)«عدم الاكتمال وقابلية الحساب» هو الترجمة العربية لكتاب
+[<img src="textbooks/incompleteness-computability/ic.png" alt="" align="left" style="float: left">](textbooks/incompleteness-computability/)«عدم الاكتمال وقابلية الحساب» هو الترجمة العربية لكتاب
 _[Incompleteness and Computability](https://ic.openlogicproject.org/)_،
 الكتاب الدراسي في مبرهنات عدم الاكتمال لغودل ونظرية قابلية الحساب من تأليف
 ريتشارد زاك، المُعدّ لمقرر Logic III بجامعة كالغاري والمبني على مشروع
@@ -49,7 +49,7 @@ _[Incompleteness and Computability](https://ic.openlogicproject.org/)_،
 
 ### [*الصناديق والماسات (Boxes and Diamonds)*](textbooks/boxes-and-diamonds/)
 
-[![](textbooks/boxes-and-diamonds/bd.png)](textbooks/boxes-and-diamonds/)«الصناديق والماسات» هو الترجمة العربية لكتاب
+[<img src="textbooks/boxes-and-diamonds/bd.png" alt="" align="left" style="float: left">](textbooks/boxes-and-diamonds/)«الصناديق والماسات» هو الترجمة العربية لكتاب
 _[Boxes and Diamonds](https://bd.openlogicproject.org/)_، الكتاب الدراسي في
 المنطق الجهوي وسائر المنطقات المفهومية من تأليف ريتشارد زاك، المبني على
 مشروع المنطق المفتوح (Open Logic Project). يتناول الكتاب المنطقات الجهوية
@@ -64,7 +64,7 @@ _[Boxes and Diamonds](https://bd.openlogicproject.org/)_، الكتاب الدر
 
 ### [*نظرية المجموعات (Set Theory: An Open Introduction)*](textbooks/set-theory/)
 
-[![](textbooks/set-theory/settheory.png)](textbooks/set-theory/)«نظرية المجموعات» هو الترجمة العربية لكتاب
+[<img src="textbooks/set-theory/settheory.png" alt="" align="left" style="float: left">](textbooks/set-theory/)«نظرية المجموعات» هو الترجمة العربية لكتاب
 _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_، وهو
 مدخل موجز إلى فلسفة نظرية المجموعات من تأليف تيم باتن، مكتوب للطلاب الذين
 لهم بعض الخلفية في المنطق وشيء من رياضيات المرحلة الثانوية. وتأتي معظم
@@ -78,7 +78,7 @@ _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_، وهو
 
 ### [*المنطق المتوسط (Intermediate Logic)*](textbooks/intermediate-logic/)
 
-[![](textbooks/intermediate-logic/il.png)](textbooks/intermediate-logic/)«المنطق المتوسط» هو الترجمة العربية لكتاب
+[<img src="textbooks/intermediate-logic/il.png" alt="" align="left" style="float: left">](textbooks/intermediate-logic/)«المنطق المتوسط» هو الترجمة العربية لكتاب
 _[Intermediate Logic](https://builds.openlogicproject.org/textbooks/intermediate-logic/)_،
 الكتاب الدراسي في نظرية المجموعات الأساسية ومنطق الرتبة الأولى ومبرهنات عدم
 الاكتمال لغودل من تأليف مايكل هاليت وريتشارد زاك، المُعدّ لمقرر
@@ -93,7 +93,7 @@ Intermediate Logic بجامعة مكغيل والمبني على مشروع ال
 
 ### [*ماذا لو؟ (What If?)*](textbooks/what-if/)
 
-[![](textbooks/what-if/wi.png)](textbooks/what-if/)«ماذا لو؟» هو الترجمة العربية لكتاب
+[<img src="textbooks/what-if/wi.png" alt="" align="left" style="float: left">](textbooks/what-if/)«ماذا لو؟» هو الترجمة العربية لكتاب
 _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_، الكتاب
 الدراسي في المنطقات غير الكلاسيكية من تأليف أودري ياب وريتشارد زاك، المبني
 على مشروع المنطق المفتوح (Open Logic Project). والكتاب عملٌ قيد التطوير
@@ -107,7 +107,7 @@ _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_، الكت�
 
 ### [*المتتابعات، البراهين، الأنماط (Sequents, Proofs, Types)*](textbooks/sequents-proofs-types/)
 
-[![](textbooks/sequents-proofs-types/spt.png)](textbooks/sequents-proofs-types/)«المتتابعات، البراهين، الأنماط» هو الترجمة العربية لكتاب
+[<img src="textbooks/sequents-proofs-types/spt.png" alt="" align="left" style="float: left">](textbooks/sequents-proofs-types/)«المتتابعات، البراهين، الأنماط» هو الترجمة العربية لكتاب
 _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequents-proofs-types/)_،
 الكتاب الدراسي في نظرية البرهان المبني على مشروع المنطق المفتوح
 (Open Logic Project). والكتاب لا يزال عملًا قيد التطوير!
