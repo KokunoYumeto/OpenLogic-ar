@@ -47,6 +47,12 @@ latexmk -r ../../../latexmkrc completeness
 
 *In English:* the third column of `TERMS.tsv` says where we found a term: in the dictionary of mathematical terms of the Arab Academy of Damascus (2018), in the dictionary of mathematics of the King Abdullah Institute for Translation and Arabization, or as the title of an article in the Arabic Wikipedia. Where the column is empty, we found the term in none of them.
 
+## مسرد المصطلحات
+
+جُمعت مصطلحات هذه الترجمة في مسرد يجوز لكل أحد أن يستعمله في ترجمات أخرى: [TERMS.tsv](TERMS.tsv).
+
+مساردنا كلها: [البحث عن كلمة](https://kokunoyumeto.github.io/mathematical-glossaries/) · [كل القوائم التي فيها العربية](https://github.com/KokunoYumeto/mathematical-glossaries/blob/main/languages/arabic.md) · [المجموعة كاملة](https://github.com/KokunoYumeto/mathematical-glossaries)
+
 ## الشكر والترخيص
 
 النص الأصلي من تأليف [Open Logic Project](https://openlogicproject.org/) والمساهمين فيه. ويُذكر مصدر كل قسم في ملفات `content/`.
